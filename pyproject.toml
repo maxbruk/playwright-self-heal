@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "playwright-self-heal"
+version = "0.1.0"
+description = "Closed-loop AI-powered Playwright self-healing test runner and automated root-cause analysis framework"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Principal AI & QA Architecture Team" }
+]
+keywords = ["playwright", "self-healing", "qa-automation", "llm", "rca", "pytest", "pydantic"]
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "httpx>=0.27.0",
+    "litellm>=1.40.0",
+    "playwright>=1.45.0",
+    "pydantic>=2.8.0",
+    "pytest>=8.2.0",
+    "pytest-playwright>=0.5.0",
+    "rich>=13.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+playwright-heal = "playwright_heal.cli:main"
+playwright-self-heal = "playwright_heal.cli:main"
+playwright-auto-heal = "playwright_heal.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/playwright_heal"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "demo_tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "UP042"]

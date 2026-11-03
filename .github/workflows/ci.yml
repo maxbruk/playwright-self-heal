@@ -1,0 +1,61 @@
+name: Playwright Self-Heal CI & RCA Pipeline
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  self-healing-e2e:
+    name: Closed-Loop Self-Healing & Root Cause Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install uv & Python 3.12
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install Project Dependencies
+        run: uv sync --extra dev
+
+      - name: Run Ruff Static Analysis
+        run: uv run ruff check .
+
+      - name: Run Core Framework Unit Tests
+        run: uv run pytest tests/ -v
+
+      - name: Install Playwright Chromium Browser
+        run: uv run playwright install --with-deps chromium
+
+      - name: Execute Playwright Self-Healing Benchmark Suite
+        env:
+          PLAYWRIGHT_HEAL_MODEL: ${{ vars.PLAYWRIGHT_HEAL_MODEL || 'ollama/llama3.2' }}
+          OLLAMA_API_BASE: ${{ secrets.OLLAMA_API_BASE || 'http://127.0.0.1:11434' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: uv run playwright-heal run demo_tests/
+
+      - name: Upload Self-Healing Artifacts & Bug Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-heal-artifacts
+          path: |
+            .heal_artifacts/
+            !.heal_artifacts/backups/
+          retention-days: 14

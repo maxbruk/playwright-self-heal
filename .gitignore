@@ -1,0 +1,55 @@
+# Local notes and documentation drafts
+notes/
+../notes/
+**/notes/
+
+# Self-healing runtime artifacts & reports
+.heal_artifacts/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Python / uv / pytest caches & virtual environments
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
