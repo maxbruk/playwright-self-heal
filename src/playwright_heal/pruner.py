@@ -146,7 +146,7 @@ class DOMPruner:
 
     def _sanitize_attributes(self, tag: Tag) -> None:
         """Strip non-semantic attributes (classes, inline styles, base64 data, event hooks)."""
-        if not tag.attrs:
+        if tag.decomposed or not tag.attrs:
             return
 
         cleaned_attrs: dict[str, str] = {}
@@ -175,14 +175,21 @@ class DOMPruner:
 
         for tag_name in STRIP_TAGS:
             for tag in list(soup.find_all(tag_name)):
-                tag.decompose()
+                if isinstance(tag, Tag) and not tag.decomposed:
+                    tag.decompose()
 
         for hidden_tag in list(soup.find_all(True)):
-            if isinstance(hidden_tag, Tag) and hidden_tag.get("aria-hidden") == "true":
+            if (
+                not isinstance(hidden_tag, Tag)
+                or hidden_tag.decomposed
+                or hidden_tag.attrs is None
+            ):
+                continue
+            if str(hidden_tag.get("aria-hidden") or "").strip().lower() == "true":
                 hidden_tag.decompose()
 
         for img in list(soup.find_all("img")):
-            if not isinstance(img, Tag):
+            if not isinstance(img, Tag) or img.decomposed or img.attrs is None:
                 continue
             has_semantic_attr = any(
                 attr in img.attrs and str(img.get(attr, "")).strip()
@@ -194,7 +201,7 @@ class DOMPruner:
     def _normalize_text_nodes(self, soup: BeautifulSoup) -> None:
         """Compact whitespace and trim overly verbose non-interactive text blocks."""
         for text_node in list(soup.find_all(string=True)):
-            if not isinstance(text_node, NavigableString):
+            if not isinstance(text_node, NavigableString) or text_node.parent is None:
                 continue
             cleaned = WHITESPACE_RE.sub(" ", str(text_node)).strip()
             if not cleaned:
@@ -213,7 +220,13 @@ class DOMPruner:
             changed = False
             passes += 1
             for tag in list(soup.find_all(True)):
-                if not isinstance(tag, Tag) or tag.name in {"html", "body"}:
+                if (
+                    not isinstance(tag, Tag)
+                    or tag.decomposed
+                    or tag.attrs is None
+                    or tag.parent is None
+                    or tag.name in {"html", "body"}
+                ):
                     continue
 
                 if tag.name in COLLAPSIBLE_CONTAINERS:
@@ -251,7 +264,7 @@ class DOMPruner:
         self._prune_decorative_elements(soup)
 
         for tag in list(soup.find_all(True)):
-            if isinstance(tag, Tag):
+            if isinstance(tag, Tag) and not tag.decomposed and tag.attrs is not None:
                 self._sanitize_attributes(tag)
 
         self._normalize_text_nodes(soup)

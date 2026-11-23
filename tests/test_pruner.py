@@ -147,3 +147,27 @@ def test_pruner_preserves_footer_links_and_semantic_images_while_stripping_decor
     assert 'data-test="terms-link"' in pruned
     assert "Terms of Service" in pruned
     assert pruned.count("<img") == 1
+
+
+def test_pruner_handles_nested_elements_inside_aria_hidden_tree() -> None:
+    html = """
+    <html>
+      <body>
+        <div class="bm-menu-wrap" aria-hidden="true">
+          <nav>
+            <button id="hidden-btn">Hidden</button>
+            <span aria-hidden="true"><i>Nested Icon</i></span>
+          </nav>
+        </div>
+        <svg viewBox="0 0 10 10"><svg><path d="M0 0"/></svg></svg>
+        <button data-test="visible-cta">Continue</button>
+      </body>
+    </html>
+    """
+    pruned, _ = prune_dom(html)
+
+    assert "hidden-btn" not in pruned
+    assert "Nested Icon" not in pruned
+    assert "<svg" not in pruned
+    assert 'data-test="visible-cta"' in pruned
+    assert "Continue" in pruned

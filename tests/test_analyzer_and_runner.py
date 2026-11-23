@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -272,7 +273,6 @@ def test_reporter_writes_github_step_summary(tmp_path: Path, monkeypatch: Any) -
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", summary_md.as_posix())
 
     runner = SelfHealingRunner(target_dir=tmp_path, artifact_root=tmp_path / ".art")
-    from playwright_heal.models import SuiteSummary
 
     summary = SuiteSummary(
         target_dir="demo_tests",
@@ -288,6 +288,19 @@ def test_reporter_writes_github_step_summary(tmp_path: Path, monkeypatch: Any) -
     assert "Playwright Self-Heal — CI Execution & RCA Summary" in content
     assert "`heuristic`" in content
     assert runner.model_name == "ollama/llama3.2"
+
+
+def test_unit_tests_isolate_ci_github_step_summary() -> None:
+    assert os.environ.get("GITHUB_STEP_SUMMARY") is None
+    summary = SuiteSummary(
+        target_dir="demo_tests",
+        model_name="ollama/llama3.2",
+        max_attempts=3,
+        inference_mode="heuristic",
+        total_tests=1,
+        passed_initially=1,
+    )
+    assert HealingReporter.write_github_step_summary(summary) is None
 
 
 def test_analyzer_bug_report_extracts_nested_quote_steps_and_masks_passwords(
