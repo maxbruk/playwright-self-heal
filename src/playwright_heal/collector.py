@@ -2,18 +2,34 @@
 
 from __future__ import annotations
 
+import hashlib
 import inspect
+import logging
 import re
 from pathlib import Path
 from typing import Any
 
+from pydantic import ValidationError
+
 from playwright_heal.models import FailureManifest, NetworkEvent, TokenReductionStats
 from playwright_heal.pruner import DOMPruner
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_ARTIFACT_ROOT = Path(".heal_artifacts")
 LOCATOR_CALL_RE = re.compile(
     r"""page\.(?:locator|get_by_role|get_by_test_id|get_by_text|get_by_placeholder|get_by_label)\(\s*(['"`].*?['"`])\s*\)"""
 )
+
+
+def artifact_key_for_nodeid(nodeid: str) -> str:
+    """Build a collision-free, filesystem-safe artifact directory name for a pytest nodeid."""
+    normalized = nodeid.replace("::", "__").replace("/", "__").replace("\\", "__")
+    slug = re.sub(r"[^a-zA-Z0-9_.-]", "_", normalized).strip("_.")
+    digest = hashlib.sha256(nodeid.encode("utf-8")).hexdigest()[:8]
+    if not slug:
+        return f"test_{digest}"
+    return f"{slug[:80]}_{digest}"
 
 
 class FailureCollector:
@@ -25,61 +41,35 @@ class FailureCollector:
 
     @staticmethod
     def capture_full_dom(page: Any) -> str:
-        """Capture full HTML DOM from a Playwright Page, inlining active stylesheet rules."""
+        """Capture the genuine live HTML DOM from a Playwright Page via page.content()."""
         try:
-            raw_html: str = page.evaluate(
-                """() => {
-                    try {
-                        const clone = document.documentElement.cloneNode(true);
-                        let cssDump = "";
-                        for (const sheet of Array.from(document.styleSheets || [])) {
-                            try {
-                                for (const rule of Array.from(sheet.cssRules || [])) {
-                                    cssDump += rule.cssText + "\\n";
-                                }
-                            } catch (_) {}
-                        }
-                        if (cssDump) {
-                            const styleTag = document.createElement("style");
-                            styleTag.setAttribute("data-captured-runtime-css", "true");
-                            styleTag.textContent = cssDump;
-                            const head = clone.querySelector("head") || clone;
-                            head.appendChild(styleTag);
-                        }
-                        return "<!DOCTYPE html>\\n" + clone.outerHTML;
-                    } catch (_) {
-                        return document.documentElement.outerHTML;
-                    }
-                }"""
-            )
-            if raw_html and len(raw_html) > 50:
-                return raw_html
-        except Exception:
-            pass
-
-        try:
-            return str(page.content())
-        except Exception:
-            return "<html><body></body></html>"
+            content = str(page.content())
+            if content.strip():
+                return content
+        except Exception as exc:
+            logger.debug("Unable to capture page.content() from Playwright Page: %s", exc)
+        return "<html><body></body></html>"
 
     @staticmethod
     def extract_test_source(test_callable: Any, test_file: Path) -> tuple[str, int]:
-        """Extract the full source code of the failing test function or file."""
+        """Extract the full source code of the failing test file and starting line number."""
         line_number = 1
         try:
             _, line_number = inspect.getsourcelines(test_callable)
-        except Exception:
+        except (OSError, TypeError) as exc:
+            logger.debug("Could not resolve source line number: %s", exc)
             line_number = 1
 
         try:
             if test_file.exists():
                 return test_file.read_text(encoding="utf-8"), line_number
-        except Exception:
-            pass
+        except OSError as exc:
+            logger.debug("Could not read test file %s: %s", test_file, exc)
 
         try:
             return inspect.getsource(test_callable), line_number
-        except Exception:
+        except (OSError, TypeError) as exc:
+            logger.debug("Could not inspect callable source: %s", exc)
             return "", line_number
 
     def save_failure_artifact(
@@ -98,8 +88,8 @@ class FailureCollector:
         console_logs: list[str] | None = None,
     ) -> FailureManifest:
         """Prune DOM and write raw_dom.html, pruned_dom.html, and manifest.json."""
-        safe_name = re.sub(r"[^a-zA-Z0-9_.-]", "_", test_name)
-        test_artifact_dir = self.artifact_root / safe_name
+        artifact_key = artifact_key_for_nodeid(nodeid or test_name)
+        test_artifact_dir = self.artifact_root / artifact_key
         test_artifact_dir.mkdir(parents=True, exist_ok=True)
 
         pruned_dom, token_stats = self.pruner.prune(raw_dom)
@@ -134,14 +124,23 @@ class FailureCollector:
         )
         return manifest
 
-    def load_manifest(self, test_name: str) -> FailureManifest | None:
-        """Load a persisted FailureManifest for the given test name."""
-        safe_name = re.sub(r"[^a-zA-Z0-9_.-]", "_", test_name)
-        manifest_path = self.artifact_root / safe_name / "manifest.json"
-        if not manifest_path.exists():
-            return None
-        raw_json = manifest_path.read_text(encoding="utf-8")
-        return FailureManifest.model_validate_json(raw_json)
+    def load_manifest(self, key: str) -> FailureManifest | None:
+        """Load a persisted FailureManifest by full nodeid (preferred) or test_name fallback."""
+        direct_path = self.artifact_root / artifact_key_for_nodeid(key) / "manifest.json"
+        if direct_path.exists():
+            try:
+                return FailureManifest.model_validate_json(direct_path.read_text(encoding="utf-8"))
+            except (OSError, ValidationError) as exc:
+                logger.debug("Failed to load manifest %s: %s", direct_path, exc)
+
+        manifests = self.list_manifests()
+        for manifest in manifests:
+            if manifest.nodeid == key:
+                return manifest
+        for manifest in manifests:
+            if manifest.test_name == key:
+                return manifest
+        return None
 
     def list_manifests(self) -> list[FailureManifest]:
         """Load all FailureManifest objects found under the artifact root directory."""
@@ -152,7 +151,8 @@ class FailureCollector:
             try:
                 raw_json = manifest_file.read_text(encoding="utf-8")
                 manifests.append(FailureManifest.model_validate_json(raw_json))
-            except Exception:
+            except (OSError, ValidationError) as exc:
+                logger.debug("Skipping invalid manifest %s: %s", manifest_file, exc)
                 continue
         return manifests
 

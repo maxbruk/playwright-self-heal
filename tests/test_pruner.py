@@ -121,3 +121,29 @@ def test_pruner_collapses_empty_containers_and_handles_empty_input() -> None:
     nested_empty = "<div><div><span>   </span></div><button id='ok'>OK</button></div>"
     pruned, _ = pruner.prune(nested_empty)
     assert pruned == '<button id="ok">OK</button>'
+
+
+def test_pruner_preserves_footer_links_and_semantic_images_while_stripping_decorative_imgs() -> None:
+    base64_blob = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA"
+    html = f"""
+    <html>
+      <body>
+        <main>
+          <img src="{base64_blob}" class="hero-bg" />
+          <img alt="Product Preview" data-test="prod-img" src="{base64_blob}" class="thumb" />
+        </main>
+        <footer data-test="site-footer">
+          <a href="/terms" data-test="terms-link">Terms of Service</a>
+        </footer>
+      </body>
+    </html>
+    """
+    pruned, _ = prune_dom(html)
+
+    assert "data:image/png;base64" not in pruned
+    assert 'alt="Product Preview"' in pruned
+    assert 'data-test="prod-img"' in pruned
+    assert 'data-test="site-footer"' in pruned
+    assert 'data-test="terms-link"' in pruned
+    assert "Terms of Service" in pruned
+    assert pruned.count("<img") == 1

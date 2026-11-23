@@ -3,11 +3,20 @@
 from __future__ import annotations
 
 import ast
+import copy
 import difflib
+import hashlib
+import json
+import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
 from playwright_heal.models import PatchPlan
+
+TRIVIAL_CATCHALL_SELECTORS: frozenset[str] = frozenset(
+    {"body", "html", "*", ":root", "div", "span"}
+)
 
 
 class PatchValidationError(ValueError):
@@ -26,6 +35,18 @@ class PatchResult:
     message: str
 
 
+class _ExpectTargetReplacer(ast.NodeTransformer):
+    """Replace the inner expect(...) call with a placeholder to compare outer matcher contracts."""
+
+    def __init__(self, target_call: ast.Call) -> None:
+        self._target_call = target_call
+
+    def visit_Call(self, node: ast.Call) -> ast.AST:
+        if node is self._target_call:
+            return ast.Name(id="__EXPECT_TARGET__", ctx=ast.Load())
+        return self.generic_visit(node)
+
+
 class CodePatcher:
     """Safely applies LLM-generated code patches with AST syntax and assertion preservation guards."""
 
@@ -34,7 +55,105 @@ class CodePatcher:
         self._original_snapshots: dict[Path, str] = {}
 
     @staticmethod
-    def count_assertions(source_code: str) -> tuple[int, int]:
+    def _is_expect_call(node: ast.AST) -> bool:
+        if not isinstance(node, ast.Call):
+            return False
+        func = node.func
+        if isinstance(func, ast.Name) and func.id == "expect":
+            return True
+        return isinstance(func, ast.Attribute) and func.attr == "expect"
+
+    @classmethod
+    def _unwrap_expect_root(cls, expr: ast.AST) -> ast.Call | None:
+        """Return the root expect(...) Call node if expr is rooted in expect(...)."""
+        if cls._is_expect_call(expr):
+            return expr  # type: ignore[return-value]
+        if isinstance(expr, ast.Attribute):
+            return cls._unwrap_expect_root(expr.value)
+        if isinstance(expr, ast.Call) and isinstance(expr.func, ast.Attribute):
+            return cls._unwrap_expect_root(expr.func.value)
+        return None
+
+    @staticmethod
+    def _is_tautological_assert(node: ast.Assert) -> bool:
+        """Detect trivially true assert statements such as `assert True`, `assert 1`, or `assert 1 == 1`."""
+        test = node.test
+        if isinstance(test, ast.Constant) and bool(test.value):
+            return True
+        return (
+            isinstance(test, ast.Compare)
+            and len(test.ops) == 1
+            and isinstance(test.ops[0], (ast.Eq, ast.Is))
+            and len(test.comparators) == 1
+            and ast.dump(test.left) == ast.dump(test.comparators[0])
+        )
+
+    @classmethod
+    def _extract_assert_dumps(cls, tree: ast.AST, *, reject_tautologies: bool) -> list[str]:
+        """Extract canonical AST dumps for all `assert` statements in the tree."""
+        asserts: list[str] = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assert):
+                if reject_tautologies and cls._is_tautological_assert(node):
+                    raise PatchValidationError(
+                        "Safety violation: Patch introduces a tautological assert statement."
+                    )
+                asserts.append(ast.dump(node))
+        return asserts
+
+    @classmethod
+    def _extract_expect_contracts(cls, tree: ast.AST) -> tuple[list[str], list[str]]:
+        """Extract (matcher_signatures, trivial_catchall_selectors_used) for Playwright expect() calls."""
+        parent_map: dict[int, ast.AST] = {}
+        for owner in ast.walk(tree):
+            for child in ast.iter_child_nodes(owner):
+                parent_map[id(child)] = owner
+
+        signatures: list[str] = []
+        catchalls: list[str] = []
+
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            if not isinstance(node.func, ast.Attribute):
+                continue
+            expect_root = cls._unwrap_expect_root(node.func.value)
+            if expect_root is None:
+                continue
+
+            # Only process the outermost Call in a chain (skip intermediate attribute links)
+            parent = parent_map.get(id(node))
+            if isinstance(parent, ast.Attribute) and isinstance(
+                parent_map.get(id(parent)), ast.Call
+            ):
+                continue
+
+            cloned = copy.deepcopy(node)
+            if isinstance(cloned.func, ast.Attribute):
+                root_in_clone = cls._unwrap_expect_root(cloned.func.value)
+                if root_in_clone is not None:
+                    normalized = _ExpectTargetReplacer(root_in_clone).visit(cloned)
+                    signatures.append(ast.dump(normalized))
+
+            for subnode in ast.walk(expect_root):
+                if (
+                    isinstance(subnode, ast.Call)
+                    and isinstance(subnode.func, ast.Attribute)
+                    and subnode.func.attr == "locator"
+                    and subnode.args
+                ):
+                    first_arg = subnode.args[0]
+                    if isinstance(first_arg, ast.Constant) and isinstance(
+                        first_arg.value, str
+                    ):
+                        sel = first_arg.value.strip().lower()
+                        if sel in TRIVIAL_CATCHALL_SELECTORS:
+                            catchalls.append(sel)
+
+        return signatures, catchalls
+
+    @classmethod
+    def count_assertions(cls, source_code: str) -> tuple[int, int]:
         """Return (assert_stmt_count, playwright_expect_call_count) using Python AST."""
         tree = ast.parse(source_code)
         assert_count = 0
@@ -43,24 +162,22 @@ class CodePatcher:
         for node in ast.walk(tree):
             if isinstance(node, ast.Assert):
                 assert_count += 1
-            elif isinstance(node, ast.Call):
-                func = node.func
-                if isinstance(func, ast.Name) and func.id == "expect":
-                    expect_count += 1
-                elif isinstance(func, ast.Attribute) and func.attr == "expect":
-                    expect_count += 1
+            elif cls._is_expect_call(node):
+                expect_count += 1
 
         return assert_count, expect_count
 
     @classmethod
     def validate_code_safety(cls, original_code: str, patched_code: str) -> None:
-        """Verify valid Python syntax and ensure no assert/expect statements were deleted."""
+        """Verify valid Python syntax and enforce strict AST assertion preservation."""
         try:
+            orig_tree = ast.parse(original_code)
             orig_asserts, orig_expects = cls.count_assertions(original_code)
         except SyntaxError as exc:
             raise PatchValidationError(f"Original source code has invalid syntax: {exc}") from exc
 
         try:
+            new_tree = ast.parse(patched_code)
             new_asserts, new_expects = cls.count_assertions(patched_code)
         except SyntaxError as exc:
             raise PatchValidationError(
@@ -72,6 +189,33 @@ class CodePatcher:
                 "Safety violation: Patch attempts to remove or weaken test assertions "
                 f"(original: {orig_asserts} assert / {orig_expects} expect -> "
                 f"patched: {new_asserts} assert / {new_expects} expect)."
+            )
+
+        orig_assert_dumps = Counter(cls._extract_assert_dumps(orig_tree, reject_tautologies=False))
+        new_assert_dumps = Counter(cls._extract_assert_dumps(new_tree, reject_tautologies=True))
+        for stmt_dump, count in orig_assert_dumps.items():
+            if new_assert_dumps[stmt_dump] < count:
+                raise PatchValidationError(
+                    "Safety violation: Patch attempts to remove or weaken test assertions "
+                    "(assert statement expression was altered)."
+                )
+
+        orig_sigs, orig_catchalls = cls._extract_expect_contracts(orig_tree)
+        new_sigs, new_catchalls = cls._extract_expect_contracts(new_tree)
+        orig_sig_counts = Counter(orig_sigs)
+        new_sig_counts = Counter(new_sigs)
+        for sig, count in orig_sig_counts.items():
+            if new_sig_counts[sig] < count:
+                raise PatchValidationError(
+                    "Safety violation: Patch attempts to remove or weaken test assertions "
+                    "(expect() matcher or expected value was modified)."
+                )
+
+        if Counter(new_catchalls) != Counter(orig_catchalls) and any(
+            Counter(new_catchalls)[sel] > Counter(orig_catchalls)[sel] for sel in new_catchalls
+        ):
+            raise PatchValidationError(
+                "Safety violation: Patch weakens expect() target to a catch-all selector."
             )
 
     @staticmethod
@@ -131,6 +275,38 @@ class CodePatcher:
         )
         return "".join(diff_lines)
 
+    @staticmethod
+    def _backup_filename(target_path: Path) -> str:
+        """Build a collision-free backup filename keyed by the resolved file path."""
+        resolved = target_path.resolve()
+        try:
+            rel_str = resolved.relative_to(Path.cwd().resolve()).as_posix()
+        except ValueError:
+            rel_str = resolved.as_posix()
+        slug = re.sub(r"[^a-zA-Z0-9_.-]", "_", rel_str.replace("/", "__"))
+        digest = hashlib.sha256(resolved.as_posix().encode("utf-8")).hexdigest()[:8]
+        return f"{slug[:80]}_{digest}.orig"
+
+    def _index_path(self) -> Path:
+        return self.backup_dir / "backup_index.json"
+
+    def _read_backup_index(self) -> dict[str, str]:
+        index_file = self._index_path()
+        if not index_file.exists():
+            return {}
+        try:
+            raw = json.loads(index_file.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                return {str(k): str(v) for k, v in raw.items()}
+        except (OSError, json.JSONDecodeError):
+            pass
+        return {}
+
+    def _record_backup(self, backup_filename: str, target_path: Path) -> None:
+        index = self._read_backup_index()
+        index[backup_filename] = str(target_path.resolve())
+        self._index_path().write_text(json.dumps(index, indent=2), encoding="utf-8")
+
     def apply_patch(self, plan: PatchPlan, base_dir: Path | None = None) -> PatchResult:
         """Validate and apply a PatchPlan to disk, returning a PatchResult with unified diff."""
         if not plan.can_heal:
@@ -150,9 +326,11 @@ class CodePatcher:
         if target_path not in self._original_snapshots:
             self._original_snapshots[target_path] = current_code
             self.backup_dir.mkdir(parents=True, exist_ok=True)
-            backup_file = self.backup_dir / f"{target_path.name}.orig"
+            backup_name = self._backup_filename(target_path)
+            backup_file = self.backup_dir / backup_name
             if not backup_file.exists():
                 backup_file.write_text(current_code, encoding="utf-8")
+            self._record_backup(backup_name, target_path)
 
         patched_code = self._replace_snippet_preserving_indent(
             current_code,
@@ -187,9 +365,54 @@ class CodePatcher:
             target_path.write_text(self._original_snapshots[target_path], encoding="utf-8")
             return True
 
-        backup_file = self.backup_dir / f"{target_path.name}.orig"
-        if backup_file.exists():
-            target_path.write_text(backup_file.read_text(encoding="utf-8"), encoding="utf-8")
+        keyed_backup = self.backup_dir / self._backup_filename(target_path)
+        if keyed_backup.exists():
+            target_path.write_text(keyed_backup.read_text(encoding="utf-8"), encoding="utf-8")
+            return True
+
+        legacy_backup = self.backup_dir / f"{target_path.name}.orig"
+        if legacy_backup.exists():
+            target_path.write_text(legacy_backup.read_text(encoding="utf-8"), encoding="utf-8")
             return True
 
         return False
+
+    def restore_all_backups(self, target_dir: Path | None = None) -> list[str]:
+        """Restore all backed-up test files under backup_dir (optionally scoped to target_dir)."""
+        if not self.backup_dir.exists():
+            return []
+
+        restored: list[str] = []
+        seen_backup_names: set[str] = set()
+        resolved_target = target_dir.resolve() if target_dir is not None else None
+        cwd = Path.cwd().resolve()
+
+        for backup_name, orig_path_str in sorted(self._read_backup_index().items()):
+            backup_file = self.backup_dir / backup_name
+            if not backup_file.exists():
+                continue
+            seen_backup_names.add(backup_name)
+            orig_path = Path(orig_path_str).resolve()
+            if resolved_target is not None:
+                in_target = orig_path == resolved_target or orig_path.is_relative_to(resolved_target)
+                if not in_target:
+                    continue
+            if orig_path.exists():
+                orig_path.write_text(backup_file.read_text(encoding="utf-8"), encoding="utf-8")
+                try:
+                    restored.append(orig_path.relative_to(cwd).as_posix())
+                except ValueError:
+                    restored.append(orig_path.as_posix())
+
+        # Support legacy *.orig files when target_dir is given
+        if target_dir is not None:
+            for backup_file in sorted(self.backup_dir.glob("*.orig")):
+                if backup_file.name in seen_backup_names:
+                    continue
+                orig_name = backup_file.name.removesuffix(".orig")
+                candidate = target_dir / orig_name
+                if candidate.exists():
+                    candidate.write_text(backup_file.read_text(encoding="utf-8"), encoding="utf-8")
+                    restored.append(candidate.as_posix())
+
+        return restored

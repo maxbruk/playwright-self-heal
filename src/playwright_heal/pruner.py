@@ -43,8 +43,6 @@ STRIP_TAGS: Final[frozenset[str]] = frozenset(
         "map",
         "area",
         "template",
-        "img",
-        "footer",
     }
 )
 
@@ -75,6 +73,21 @@ PRESERVED_ATTRIBUTES: Final[frozenset[str]] = frozenset(
     }
 )
 
+# Semantic attributes that make an <img> worth preserving for locator matching
+SEMANTIC_IMG_ATTRIBUTES: Final[frozenset[str]] = frozenset(
+    {
+        "alt",
+        "data-test",
+        "data-testid",
+        "data-qa",
+        "data-cy",
+        "id",
+        "aria-label",
+        "role",
+        "title",
+    }
+)
+
 # Structural wrapper tags that can be collapsed or unwrapped when empty/anonymous
 COLLAPSIBLE_CONTAINERS: Final[frozenset[str]] = frozenset(
     {
@@ -94,29 +107,12 @@ COLLAPSIBLE_CONTAINERS: Final[frozenset[str]] = frozenset(
     }
 )
 
-# Interactive or form-related tags that must always be retained in the pruned DOM
-INTERACTIVE_TAGS: Final[frozenset[str]] = frozenset(
-    {
-        "button",
-        "input",
-        "select",
-        "textarea",
-        "option",
-        "a",
-        "label",
-        "form",
-        "h1",
-        "h2",
-        "h3",
-    }
-)
-
 WHITESPACE_RE: Final[re.Pattern[str]] = re.compile(r"\s+")
 INTER_TAG_WHITESPACE_RE: Final[re.Pattern[str]] = re.compile(r">\s+<")
 
 
 class DOMPruner:
-    """Aggressively sanitizes raw HTML DOM snapshots to reduce LLM token overhead by >90%."""
+    """Aggressively sanitizes raw HTML DOM snapshots to reduce LLM token overhead."""
 
     def __init__(
         self,
@@ -163,13 +159,8 @@ class DOMPruner:
                 )
                 cleaned_attrs[attr_name.lower()] = str_val
 
-        tag.attrs = cleaned_attrs
-
-    def _has_semantic_identity(self, tag: Tag) -> bool:
-        """Check whether a tag carries any preserved locator attributes or interactive role."""
-        if tag.name in INTERACTIVE_TAGS:
-            return True
-        return bool(tag.attrs)
+        tag.attrs.clear()
+        tag.attrs.update(cleaned_attrs)
 
     def _prune_decorative_elements(self, soup: BeautifulSoup) -> None:
         """Remove decorative images, comments, scripts, styles, SVGs, and metadata."""
@@ -186,9 +177,19 @@ class DOMPruner:
             for tag in list(soup.find_all(tag_name)):
                 tag.decompose()
 
-        for hidden_tag in list(soup.find_all(attrs={"aria-hidden": "true"})):
-            if isinstance(hidden_tag, Tag):
+        for hidden_tag in list(soup.find_all(True)):
+            if isinstance(hidden_tag, Tag) and hidden_tag.get("aria-hidden") == "true":
                 hidden_tag.decompose()
+
+        for img in list(soup.find_all("img")):
+            if not isinstance(img, Tag):
+                continue
+            has_semantic_attr = any(
+                attr in img.attrs and str(img.get(attr, "")).strip()
+                for attr in SEMANTIC_IMG_ATTRIBUTES
+            )
+            if not has_semantic_attr:
+                img.decompose()
 
     def _normalize_text_nodes(self, soup: BeautifulSoup) -> None:
         """Compact whitespace and trim overly verbose non-interactive text blocks."""
@@ -197,16 +198,6 @@ class DOMPruner:
                 continue
             cleaned = WHITESPACE_RE.sub(" ", str(text_node)).strip()
             if not cleaned:
-                text_node.extract()
-                continue
-
-            parent = text_node.parent
-            is_description_block = (
-                isinstance(parent, Tag)
-                and parent.get("data-test", "").endswith("-desc")
-                and len(cleaned) > 40
-            )
-            if is_description_block:
                 text_node.extract()
                 continue
 

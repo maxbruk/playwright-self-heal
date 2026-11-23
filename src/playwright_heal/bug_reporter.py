@@ -6,14 +6,71 @@ import json
 import logging
 import os
 import re
+import shlex
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import httpx
 
 from playwright_heal.models import BugReport, FailureAnalysis, FailureManifest, NetworkEvent
 
 logger = logging.getLogger(__name__)
+
+SENSITIVE_HEADERS: frozenset[str] = frozenset(
+    {
+        "authorization",
+        "proxy-authorization",
+        "cookie",
+        "set-cookie",
+        "x-api-key",
+        "x-auth-token",
+    }
+)
+ALLOWED_CURL_HEADERS: frozenset[str] = frozenset({"accept", "content-type", "user-agent"})
+SENSITIVE_PAYLOAD_KEYS: frozenset[str] = frozenset(
+    {
+        "password",
+        "passwd",
+        "secret",
+        "token",
+        "api_key",
+        "apikey",
+        "authorization",
+    }
+)
+FORM_SECRET_RE = re.compile(
+    r"(?i)\b(password|passwd|secret|token|api_key|apikey|authorization)=([^&\s]+)"
+)
+
+
+def _redact_json_value(obj: Any) -> Any:
+    """Recursively mask sensitive fields inside parsed JSON payloads."""
+    if isinstance(obj, dict):
+        redacted: dict[str, Any] = {}
+        for key, val in obj.items():
+            key_lower = str(key).lower()
+            if key_lower in SENSITIVE_PAYLOAD_KEYS or any(
+                sensitive in key_lower for sensitive in ("password", "secret", "token", "api_key")
+            ):
+                redacted[str(key)] = "<REDACTED>"
+            else:
+                redacted[str(key)] = _redact_json_value(val)
+        return redacted
+    if isinstance(obj, list):
+        return [_redact_json_value(item) for item in obj]
+    return obj
+
+
+def _redact_sensitive_payload(payload: str) -> str:
+    """Redact credentials/tokens from JSON or form-encoded HTTP request payloads."""
+    try:
+        parsed = json.loads(payload)
+        if isinstance(parsed, (dict, list)):
+            return json.dumps(_redact_json_value(parsed))
+    except json.JSONDecodeError:
+        pass
+    return FORM_SECRET_RE.sub(r"\1=<REDACTED>", payload)
 
 
 class BugReportGenerator:
@@ -27,17 +84,20 @@ class BugReportGenerator:
 
     @staticmethod
     def build_curl_command(event: NetworkEvent) -> str:
-        """Construct a reproducible cURL command from a captured NetworkEvent."""
+        """Construct a sanitized, shell-escaped cURL command from a captured NetworkEvent."""
         method = event.method.upper()
-        parts: list[str] = [f"curl -i -X {method} '{event.url}'"]
+        parts: list[str] = [f"curl -i -X {shlex.quote(method)} {shlex.quote(event.url)}"]
         for header_key, header_val in sorted(event.request_headers.items()):
             lower_key = header_key.lower()
-            if lower_key in {"accept", "content-type", "authorization", "user-agent"}:
-                safe_val = header_val.replace("'", "\\'")
-                parts.append(f"  -H '{header_key}: {safe_val}'")
+            if lower_key in SENSITIVE_HEADERS:
+                header_str = f"{header_key}: <REDACTED>"
+                parts.append(f"  -H {shlex.quote(header_str)}")
+            elif lower_key in ALLOWED_CURL_HEADERS:
+                header_str = f"{header_key}: {header_val}"
+                parts.append(f"  -H {shlex.quote(header_str)}")
         if event.request_post_data:
-            escaped_body = event.request_post_data.replace("'", "\\'")
-            parts.append(f"  --data-raw '{escaped_body}'")
+            redacted_body = _redact_sensitive_payload(event.request_post_data)
+            parts.append(f"  --data-raw {shlex.quote(redacted_body)}")
         return " \\\n".join(parts)
 
     def render_markdown(
@@ -59,18 +119,18 @@ class BugReportGenerator:
         if error_events:
             primary_evt = error_events[0]
             curl_cmd = self.build_curl_command(primary_evt)
-            body_preview = primary_evt.response_body.strip() or '{"status": 500}'
+            body_preview = primary_evt.response_body.strip() or "<empty response body>"
             try:
                 parsed_json = json.loads(body_preview)
                 body_preview = json.dumps(parsed_json, indent=2)
-            except Exception:
+            except json.JSONDecodeError:
                 pass
 
             network_section = f"""
 ## HTTP Network Interception & Reproduction (`cURL`)
 
 - **Request URL**: `{primary_evt.method} {primary_evt.url}`
-- **HTTP Status**: `{primary_evt.status} {primary_evt.status_text or "Internal Server Error"}`
+- **HTTP Status**: `{primary_evt.status} {primary_evt.status_text or "Error"}`
 - **Resource Type**: `{primary_evt.resource_type}`
 
 ### Reproducible `cURL` Command
@@ -133,8 +193,10 @@ class BugReportGenerator:
         report: BugReport,
         analysis: FailureAnalysis,
         manifest: FailureManifest,
+        *,
+        create_github_issue: bool = False,
     ) -> tuple[Path, str | None]:
-        """Write Markdown bug report to disk and optionally create a GitHub Issue."""
+        """Write Markdown bug report to disk and optionally create a deduplicated GitHub Issue."""
         self.output_dir.mkdir(parents=True, exist_ok=True)
         safe_test = re.sub(r"[^a-zA-Z0-9_.-]", "_", manifest.test_name)
         ts_slug = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
@@ -143,15 +205,22 @@ class BugReportGenerator:
         markdown_body = self.render_markdown(report, analysis, manifest)
         report_path.write_text(markdown_body, encoding="utf-8")
 
-        github_issue_url = self.create_github_issue_if_configured(
-            title=f"[{report.severity}] {report.title}",
-            body=markdown_body,
-        )
+        github_issue_url: str | None = None
+        if create_github_issue:
+            github_issue_url = self.create_github_issue_if_configured(
+                title=f"[{report.severity}] {report.title}",
+                body=markdown_body,
+                dedup_key=manifest.nodeid,
+            )
         return report_path, github_issue_url
 
     @staticmethod
-    def create_github_issue_if_configured(title: str, body: str) -> str | None:
-        """Create a GitHub Issue via REST API when GITHUB_TOKEN and GITHUB_REPOSITORY are set."""
+    def create_github_issue_if_configured(
+        title: str,
+        body: str,
+        dedup_key: str | None = None,
+    ) -> str | None:
+        """Create a GitHub Issue via REST API when configured, deduplicating open RCA issues."""
         token = os.environ.get("GITHUB_TOKEN", "").strip()
         repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
         if not token or not repo or "/" not in repo:
@@ -163,14 +232,37 @@ class BugReportGenerator:
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
         }
-        payload = {
-            "title": title,
-            "body": body,
-            "labels": ["bug", "automated-rca"],
-        }
 
         try:
             with httpx.Client(timeout=10.0) as client:
+                if dedup_key:
+                    existing_resp = client.get(
+                        api_url,
+                        headers=headers,
+                        params={
+                            "state": "open",
+                            "labels": "automated-rca",
+                            "per_page": 50,
+                        },
+                    )
+                    if existing_resp.status_code == 200:
+                        for issue in existing_resp.json():
+                            issue_body = str(issue.get("body") or "")
+                            issue_title = str(issue.get("title") or "")
+                            if dedup_key in issue_body or dedup_key in issue_title:
+                                existing_url = issue.get("html_url")
+                                if isinstance(existing_url, str):
+                                    logger.info(
+                                        "Reusing existing open automated-rca GitHub Issue: %s",
+                                        existing_url,
+                                    )
+                                    return existing_url
+
+                payload = {
+                    "title": title,
+                    "body": body,
+                    "labels": ["bug", "automated-rca"],
+                }
                 response = client.post(api_url, headers=headers, json=payload)
                 if response.status_code in (200, 201):
                     data = response.json()
@@ -183,6 +275,8 @@ class BugReportGenerator:
                         response.status_code,
                         response.text[:200],
                     )
+        except httpx.HTTPError as exc:
+            logger.warning("HTTP error while communicating with GitHub Issues API: %s", exc)
         except Exception as exc:
             logger.warning("Failed to publish GitHub Issue: %s", exc)
 

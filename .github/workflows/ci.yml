@@ -33,6 +33,9 @@ jobs:
       - name: Run Ruff Static Analysis
         run: uv run ruff check .
 
+      - name: Run Mypy Static Type Check
+        run: uv run mypy src/playwright_heal
+
       - name: Run Core Framework Unit Tests
         run: uv run pytest tests/ -v
 
@@ -42,6 +45,7 @@ jobs:
       - name: Execute Playwright Self-Healing Benchmark Suite
         env:
           PLAYWRIGHT_HEAL_MODEL: ${{ vars.PLAYWRIGHT_HEAL_MODEL || 'ollama/llama3.2' }}
+          PLAYWRIGHT_HEAL_CREATE_ISSUES: "false"
           OLLAMA_API_BASE: ${{ secrets.OLLAMA_API_BASE || 'http://127.0.0.1:11434' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

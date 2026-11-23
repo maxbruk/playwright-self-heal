@@ -94,3 +94,120 @@ def test_patcher_blocks_syntax_errors_and_disabled_can_heal(tmp_path: Path) -> N
     )
     with pytest.raises(PatchValidationError, match="can_heal is False"):
         patcher.apply_patch(disabled_plan)
+
+
+def test_patcher_blocks_tautological_assert_and_weakened_expect(tmp_path: Path) -> None:
+    sample_with_status = """from playwright.sync_api import Page, expect
+
+
+def test_contract(page: Page) -> None:
+    status = 200
+    assert status == 200
+    expect(page.locator("#old-badge")).to_have_text("1")
+"""
+    test_file = tmp_path / "test_contract.py"
+    test_file.write_text(sample_with_status, encoding="utf-8")
+    patcher = CodePatcher(backup_dir=tmp_path / "backups")
+
+    tautology_plan = PatchPlan(
+        can_heal=True,
+        target_file=test_file.as_posix(),
+        old_snippet="assert status == 200",
+        new_snippet="assert True",
+        explanation="Replace assertion with tautology.",
+    )
+    with pytest.raises(PatchValidationError, match="tautological assert"):
+        patcher.apply_patch(tautology_plan)
+
+    changed_matcher_plan = PatchPlan(
+        can_heal=True,
+        target_file=test_file.as_posix(),
+        old_snippet='expect(page.locator("#old-badge")).to_have_text("1")',
+        new_snippet='expect(page.locator("body")).to_be_visible()',
+        explanation="Weaken matcher to body visibility.",
+    )
+    with pytest.raises(PatchValidationError, match="remove or weaken test assertions"):
+        patcher.apply_patch(changed_matcher_plan)
+
+    changed_expected_arg_plan = PatchPlan(
+        can_heal=True,
+        target_file=test_file.as_posix(),
+        old_snippet='expect(page.locator("#old-badge")).to_have_text("1")',
+        new_snippet='expect(page.locator("#old-badge")).to_have_text("2")',
+        explanation="Change expected assertion text.",
+    )
+    with pytest.raises(PatchValidationError, match="remove or weaken test assertions"):
+        patcher.apply_patch(changed_expected_arg_plan)
+
+    catchall_target_plan = PatchPlan(
+        can_heal=True,
+        target_file=test_file.as_posix(),
+        old_snippet='expect(page.locator("#old-badge")).to_have_text("1")',
+        new_snippet='expect(page.locator("body")).to_have_text("1")',
+        explanation="Replace locator inside expect with catch-all body.",
+    )
+    with pytest.raises(PatchValidationError, match="catch-all selector"):
+        patcher.apply_patch(catchall_target_plan)
+
+    assert test_file.read_text(encoding="utf-8") == sample_with_status
+
+
+def test_patcher_allows_healing_locator_inside_expect_with_same_matcher(tmp_path: Path) -> None:
+    sample = """from playwright.sync_api import Page, expect
+
+
+def test_expect_locator_heal(page: Page) -> None:
+    expect(page.locator("#old-badge")).to_have_text("1")
+"""
+    test_file = tmp_path / "test_expect_heal.py"
+    test_file.write_text(sample, encoding="utf-8")
+    patcher = CodePatcher(backup_dir=tmp_path / "backups")
+
+    valid_plan = PatchPlan(
+        can_heal=True,
+        target_file=test_file.as_posix(),
+        old_snippet='expect(page.locator("#old-badge")).to_have_text("1")',
+        new_snippet='expect(page.locator(\'[data-test="badge"]\')).to_have_text("1")',
+        explanation="Heal drifted locator while keeping expect matcher and text intact.",
+    )
+    result = patcher.apply_patch(valid_plan)
+    assert result.applied is True
+    assert '[data-test="badge"]' in test_file.read_text(encoding="utf-8")
+
+
+def test_patcher_nested_dir_backups_do_not_collide(tmp_path: Path) -> None:
+    dir_a = tmp_path / "suite_a"
+    dir_b = tmp_path / "suite_b"
+    dir_a.mkdir()
+    dir_b.mkdir()
+    code_a = 'def test_a(page):\n    page.locator("#old_a").click()\n    assert True is not False\n'
+    code_b = 'def test_b(page):\n    page.locator("#old_b").click()\n    assert True is not False\n'
+    file_a = dir_a / "test_same.py"
+    file_b = dir_b / "test_same.py"
+    file_a.write_text(code_a, encoding="utf-8")
+    file_b.write_text(code_b, encoding="utf-8")
+
+    patcher = CodePatcher(backup_dir=tmp_path / "backups")
+    patcher.apply_patch(
+        PatchPlan(
+            can_heal=True,
+            target_file=file_a.as_posix(),
+            old_snippet='page.locator("#old_a").click()',
+            new_snippet='page.locator("#new_a").click()',
+            explanation="Heal suite_a",
+        )
+    )
+    patcher.apply_patch(
+        PatchPlan(
+            can_heal=True,
+            target_file=file_b.as_posix(),
+            old_snippet='page.locator("#old_b").click()',
+            new_snippet='page.locator("#new_b").click()',
+            explanation="Heal suite_b",
+        )
+    )
+
+    restored = patcher.restore_all_backups(target_dir=tmp_path)
+    assert len(restored) == 2
+    assert file_a.read_text(encoding="utf-8") == code_a
+    assert file_b.read_text(encoding="utf-8") == code_b

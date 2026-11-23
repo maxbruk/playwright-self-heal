@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import os
 import sys
 from pathlib import Path
@@ -27,10 +28,8 @@ def get_utf8_console() -> Console:
     for stream in (sys.stdout, sys.stderr):
         reconfigure = getattr(stream, "reconfigure", None)
         if callable(reconfigure):
-            try:
+            with contextlib.suppress(Exception):
                 reconfigure(encoding="utf-8", errors="replace")
-            except Exception:
-                pass
     return Console(highlight=True, soft_wrap=False)
 
 
@@ -54,6 +53,18 @@ class HealingReporter:
                 header,
                 title="[bold cyan]Playwright Self-Heal[/bold cyan]",
                 border_style="cyan",
+                box=ROUNDED,
+            )
+        )
+
+    def print_collection_error(self, error_text: str) -> None:
+        """Render an explicit error panel when pytest fails during collection or startup."""
+        self.console.print(
+            Panel(
+                f"[bold red]Pytest failed before completing test collection or execution.[/bold red]\n"
+                f"[dim]{escape(error_text)}[/dim]",
+                title="[bold white on red] ❌ PYTEST EXECUTION ERROR [/bold white on red]",
+                border_style="bright_red",
                 box=ROUNDED,
             )
         )
@@ -176,7 +187,7 @@ class HealingReporter:
             Panel(
                 f"[bold red]Test failed after {max_attempts} healing attempts. "
                 f"Original test code has been restored.[/bold red]\n"
-                f"[bold white]Test:[/bold white] [cyan]{nodeid}[/cyan]",
+                f"[bold white]Test:[/bold white] [cyan]{escape(nodeid)}[/cyan]",
                 title="[bold red]❌ UNRESOLVED (Max attempts exhausted)[/bold red]",
                 border_style="red",
                 box=ROUNDED,
@@ -207,7 +218,9 @@ class HealingReporter:
             if item.final_status == "PASSED":
                 final_badge = "[bold green]🟢 PASSED[/bold green]"
             elif item.final_status == "HEALED":
-                final_badge = f"[bold green]🟢 HEALED ({item.attempts_used}/3)[/bold green]"
+                final_badge = (
+                    f"[bold green]🟢 HEALED ({item.attempts_used}/{summary.max_attempts})[/bold green]"
+                )
             elif item.final_status == "APP_BUG":
                 final_badge = "[bold red]🚨 APP BUG (BYPASSED)[/bold red]"
             else:
@@ -230,12 +243,12 @@ class HealingReporter:
                 action_str = "Rolled back after max retries"
 
             details_table.add_row(
-                item.test_name,
+                escape(item.test_name),
                 init_badge,
                 final_badge,
-                cat_str,
-                token_str,
-                action_str,
+                escape(cat_str),
+                escape(token_str),
+                escape(action_str),
             )
 
         self.console.print()
@@ -250,6 +263,7 @@ class HealingReporter:
         kpi_table.add_column("Passed", justify="center", style="bold green")
         kpi_table.add_column("Auto-Healed", justify="center", style="bold cyan")
         kpi_table.add_column("True App Bugs", justify="center", style="bold red")
+        kpi_table.add_column("Inference Mode", justify="center", style="bold blue")
         kpi_table.add_column("Tokens Saved", justify="center", style="bold yellow")
 
         tokens_saved_label = (
@@ -261,6 +275,7 @@ class HealingReporter:
             str(summary.passed_initially),
             str(summary.auto_healed),
             str(summary.true_app_bugs),
+            summary.inference_mode,
             tokens_saved_label,
         )
         self.console.print()
@@ -274,14 +289,27 @@ class HealingReporter:
             return None
 
         summary_path = Path(summary_path_str)
+        if summary.collection_error:
+            markdown_payload = (
+                "## ❌ Playwright Self-Heal — Pytest Collection / Execution Error\n\n"
+                "```text\n"
+                f"{summary.collection_error}\n"
+                "```\n"
+            )
+            summary_path.parent.mkdir(parents=True, exist_ok=True)
+            with summary_path.open("a", encoding="utf-8") as handle:
+                handle.write(markdown_payload)
+            return summary_path
+
         lines: list[str] = [
             "## 🎭 Playwright Self-Heal — CI Execution & RCA Summary",
             "",
-            "| Total Tests | Passed (Control) | Auto-Healed | True App Bugs | Avg DOM Token Savings |",
-            "| :---: | :---: | :---: | :---: | :---: |",
+            "| Total Tests | Passed (Control) | Auto-Healed | True App Bugs | Inference Mode | Avg DOM Token Savings |",
+            "| :---: | :---: | :---: | :---: | :---: | :---: |",
             (
                 f"| **{summary.total_tests}** | **{summary.passed_initially}** | "
                 f"**{summary.auto_healed}** | **{summary.true_app_bugs}** | "
+                f"`{summary.inference_mode}` | "
                 f"**{summary.avg_token_savings_pct:.1f}% (~{summary.total_tokens_saved:,} tokens)** |"
             ),
             "",

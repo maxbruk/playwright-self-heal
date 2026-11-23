@@ -225,6 +225,7 @@ class TestHealingOutcome(BaseModel):
     bug_report_path: str | None = None
     github_issue_url: str | None = None
     token_stats: TokenReductionStats | None = None
+    inference_source: Literal["litellm", "heuristic", "none"] = "none"
 
 
 class SuiteSummary(BaseModel):
@@ -234,6 +235,9 @@ class SuiteSummary(BaseModel):
 
     target_dir: str
     model_name: str
+    max_attempts: int = 3
+    inference_mode: Literal["litellm", "heuristic", "mixed", "none"] = "none"
+    collection_error: str | None = None
     total_tests: int = 0
     passed_initially: int = 0
     auto_healed: int = 0

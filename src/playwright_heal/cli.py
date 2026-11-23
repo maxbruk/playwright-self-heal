@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -12,10 +13,12 @@ from rich.panel import Panel
 from rich.table import Table
 
 from playwright_heal import __version__
+from playwright_heal.analyzer import LLMRootCauseEngine
 from playwright_heal.collector import DEFAULT_ARTIFACT_ROOT, FailureCollector
 from playwright_heal.models import SuiteSummary
+from playwright_heal.patcher import CodePatcher
 from playwright_heal.reporter import HealingReporter, get_utf8_console
-from playwright_heal.runner import LLMRootCauseEngine, SelfHealingRunner
+from playwright_heal.runner import SelfHealingRunner
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -69,6 +72,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Return non-zero exit code if an application bug or unresolved test is found.",
     )
+    run_parser.add_argument(
+        "--create-github-issue",
+        action="store_true",
+        help="Opt in to creating deduplicated GitHub Issues for detected application bugs.",
+    )
 
     # 2. `analyze` command
     analyze_parser = subparsers.add_parser(
@@ -111,7 +119,7 @@ def build_parser() -> argparse.ArgumentParser:
     reset_parser.add_argument(
         "--artifact-dir",
         default=DEFAULT_ARTIFACT_ROOT.as_posix(),
-        help="Artifact directory containing .orig backups.",
+        help="Artifact directory containing backups.",
     )
 
     return parser
@@ -119,13 +127,22 @@ def build_parser() -> argparse.ArgumentParser:
 
 def handle_run(args: argparse.Namespace) -> int:
     """Execute the `playwright-heal run` subcommand."""
+    env_create_issues = os.environ.get("PLAYWRIGHT_HEAL_CREATE_ISSUES", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+    }
+    create_issue = bool(args.create_github_issue or env_create_issues)
     runner = SelfHealingRunner(
         target_dir=Path(args.target),
         model_name=args.model,
         max_attempts=args.max_attempts,
         artifact_root=Path(args.artifact_dir),
+        create_github_issue=create_issue,
     )
     summary = runner.run_suite()
+    if summary.collection_error:
+        return 1
     if args.fail_on_app_bug and (summary.true_app_bugs > 0 or summary.unresolved > 0):
         return 1
     return 0
@@ -202,15 +219,8 @@ def handle_reset(args: argparse.Namespace) -> int:
     console = get_utf8_console()
     target_dir = Path(args.target)
     backup_dir = Path(args.artifact_dir) / "backups"
-    restored: list[str] = []
-
-    if backup_dir.exists():
-        for backup_file in sorted(backup_dir.glob("*.orig")):
-            orig_name = backup_file.name.removesuffix(".orig")
-            candidate = target_dir / orig_name
-            if candidate.exists():
-                candidate.write_text(backup_file.read_text(encoding="utf-8"), encoding="utf-8")
-                restored.append(candidate.as_posix())
+    patcher = CodePatcher(backup_dir=backup_dir)
+    restored = patcher.restore_all_backups(target_dir=target_dir)
 
     msg = (
         f"[green]Restored {len(restored)} test file(s): {', '.join(restored)}[/green]"

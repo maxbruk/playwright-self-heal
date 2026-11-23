@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
-    { name = "Principal AI & QA Architecture Team" }
+    { name = "maxbruk" }
 ]
 keywords = ["playwright", "self-healing", "qa-automation", "llm", "rca", "pytest", "pydantic"]
 dependencies = [
@@ -21,11 +21,18 @@ dependencies = [
     "pydantic>=2.8.0",
     "pytest>=8.2.0",
     "pytest-playwright>=0.5.0",
+    "python-dotenv>=1.0.0",
     "rich>=13.7.1",
 ]
 
+[project.urls]
+Homepage = "https://github.com/maxbruk/playwright-self-heal"
+Repository = "https://github.com/maxbruk/playwright-self-heal"
+Issues = "https://github.com/maxbruk/playwright-self-heal/issues"
+
 [project.optional-dependencies]
 dev = [
+    "mypy>=1.11.0",
     "ruff>=0.5.0",
 ]
 
@@ -33,6 +40,9 @@ dev = [
 playwright-heal = "playwright_heal.cli:main"
 playwright-self-heal = "playwright_heal.cli:main"
 playwright-auto-heal = "playwright_heal.cli:main"
+
+[project.entry-points.pytest11]
+playwright_heal = "playwright_heal.pytest_plugin"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/playwright_heal"]
@@ -48,5 +58,13 @@ target-version = "py311"
 src = ["src", "tests", "demo_tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "PIE", "PT", "RUF"]
 ignore = ["E501", "UP042"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+ignore_missing_imports = true

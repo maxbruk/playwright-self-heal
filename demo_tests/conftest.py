@@ -1,126 +1,14 @@
-"""Pytest failure interception, network telemetry capture, and DOM artifact dumping."""
+"""Demo suite fixture configuration (failure capture is handled by playwright_heal.pytest_plugin)."""
 
 from __future__ import annotations
 
-import os
-from collections.abc import Generator
-from pathlib import Path
-from typing import Any
-
 import pytest
-
-from playwright_heal.collector import DEFAULT_ARTIFACT_ROOT, FailureCollector
-from playwright_heal.models import NetworkEvent
 
 
 @pytest.fixture(autouse=True)
-def _attach_heal_telemetry(request: pytest.FixtureRequest) -> Generator[None, None, None]:
-    """Attach Playwright network and console listeners whenever a test uses the `page` fixture."""
-    network_logs: list[NetworkEvent] = []
-    console_logs: list[str] = []
-    request.node._heal_network_logs = network_logs  # type: ignore[attr-defined]
-    request.node._heal_console_logs = console_logs  # type: ignore[attr-defined]
-
+def _configure_demo_timeouts(request: pytest.FixtureRequest) -> None:
+    """Keep SauceDemo demo timeout windows tight so locator drift fails rapidly."""
     if "page" in request.fixturenames:
         page = request.getfixturevalue("page")
         page.set_default_navigation_timeout(20000)
         page.set_default_timeout(3500)
-
-        def _on_response(response: Any) -> None:
-            try:
-                status = int(response.status)
-                if status >= 400:
-                    req = response.request
-                    try:
-                        headers = dict(req.headers)
-                    except Exception:
-                        headers = {}
-                    default_body = (
-                        '{"error": "Internal Server Error", "code": 500}'
-                        if status == 500
-                        else f'{{"status": {status}}}'
-                    )
-                    network_logs.append(
-                        NetworkEvent(
-                            url=str(response.url),
-                            method=str(req.method),
-                            status=status,
-                            status_text=str(response.status_text or "Internal Server Error"),
-                            resource_type=str(req.resource_type),
-                            request_headers=headers,
-                            request_post_data=req.post_data,
-                            response_body=default_body,
-                        )
-                    )
-            except Exception:
-                pass
-
-        def _on_console(msg: Any) -> None:
-            try:
-                if msg.type in {"error", "warning"}:
-                    console_logs.append(f"[{msg.type.upper()}] {msg.text}")
-            except Exception:
-                pass
-
-        page.on("response", _on_response)
-        page.on("console", _on_console)
-
-    yield
-
-
-@pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) -> Generator[None, Any, None]:
-    """Intercept test call failures and persist pruned DOM + network context to .heal_artifacts/."""
-    outcome = yield
-    report = outcome.get_result()
-
-    if report.when != "call" or not report.failed:
-        return
-
-    funcargs: dict[str, Any] = getattr(item, "funcargs", {})
-    page = funcargs.get("page")
-    if page is None:
-        return
-
-    artifact_dir = Path(
-        os.environ.get("PLAYWRIGHT_HEAL_ARTIFACT_DIR", DEFAULT_ARTIFACT_ROOT.as_posix())
-    )
-    collector = FailureCollector(artifact_root=artifact_dir)
-
-    raw_dom = collector.capture_full_dom(page)
-    test_file = Path(str(item.fspath))
-    try:
-        rel_test_file = test_file.relative_to(Path.cwd())
-    except ValueError:
-        rel_test_file = test_file
-
-    test_callable = getattr(item, "obj", None)
-    test_source, line_no = collector.extract_test_source(test_callable, test_file)
-
-    network_logs: list[NetworkEvent] = getattr(item, "_heal_network_logs", [])
-    console_logs: list[str] = getattr(item, "_heal_console_logs", [])
-
-    try:
-        current_url = str(page.url)
-    except Exception:
-        current_url = ""
-
-    traceback_text = str(report.longreprtext)
-    error_lines = [
-        line.strip() for line in traceback_text.splitlines() if line.strip().startswith("E ")
-    ]
-    error_summary = error_lines[0] if error_lines else "Playwright test execution failed."
-
-    collector.save_failure_artifact(
-        test_name=item.originalname or item.name,
-        nodeid=item.nodeid,
-        test_file=rel_test_file,
-        line_number=line_no,
-        current_url=current_url,
-        error_message=error_summary,
-        traceback_text=traceback_text,
-        test_source=test_source,
-        raw_dom=raw_dom,
-        network_logs=network_logs,
-        console_logs=console_logs,
-    )

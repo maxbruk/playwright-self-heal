@@ -26,21 +26,22 @@ Most of your effort and token budget should go toward proving correctness, not j
 ## 4. Project-Specific Context (`playwright-self-heal`)
 
 ### Architecture & Directory Boundaries
-* `src/playwright_heal/`: Core framework package (`models.py`, `pruner.py`, `collector.py`, `patcher.py`, `bug_reporter.py`, `reporter.py`, `runner.py`, `cli.py`). Keep this package strictly domain-agnostic—never hardcode demo URLs, product names, or selectors from `demo_tests/` inside `src/`.
-* `demo_tests/`: Self-contained live benchmark suite targeting `https://www.saucedemo.com` (`conftest.py`, control passing login test, drifted selector tests, and `page.route()` HTTP 500 failure simulation).
-* `tests/`: Fast, offline unit test suite covering core framework contracts (`test_models.py`, `test_pruner.py`, `test_patcher.py`).
+* `src/playwright_heal/`: Core framework package (`models.py`, `pruner.py`, `collector.py`, `patcher.py`, `bug_reporter.py`, `reporter.py`, `analyzer.py`, `pytest_plugin.py`, `runner.py`, `cli.py`). Keep this package strictly domain-agnostic—never hardcode demo URLs, product names, or selectors from `demo_tests/` inside `src/`.
+* `demo_tests/`: Self-contained live benchmark suite targeting `https://www.saucedemo.com` (`conftest.py` timeout config, control passing login test, drifted selector tests, and `page.route()` HTTP 500 failure simulation).
+* `tests/`: Fast, offline unit test suite covering core framework contracts (`test_models.py`, `test_pruner.py`, `test_patcher.py`, `test_bug_reporter.py`, `test_analyzer_and_runner.py`).
 * `.github/workflows/ci.yml`: CI pipeline running Ruff static checks, unit tests, and the demo benchmark suite while publishing `$GITHUB_STEP_SUMMARY` Markdown reports.
 
 ### Non-Negotiable Domain Invariants
-* **Defect vs. Drift Safety Gate:** If `FailureAnalysis.is_app_bug` is `True` or an HTTP 5xx server failure is detected, healing must halt immediately, leave the test file untouched, and generate a structured defect report via `bug_reporter.py`.
-* **AST & Assertion Preservation (`patcher.py`):** Every generated patch must pass Python `ast.parse()` syntax checks and preserve existing `assert` and Playwright `expect(...)` checks before writing to disk. Exhausted bounded retry loops (default 3 attempts) must roll back cleanly.
+* **Defect vs. Drift Safety Gate:** If `FailureAnalysis.is_app_bug` is `True` or a same-origin HTTP 5xx server failure is detected, healing must halt immediately, leave the test file untouched, and generate a structured defect report via `bug_reporter.py`. Third-party origin 5xx errors must not mask UI drift.
+* **AST & Assertion Preservation (`patcher.py`):** Every generated patch must pass Python `ast.parse()` syntax checks and preserve exact `assert` expressions and Playwright `expect(...)` matcher contracts (forbidding tautologies or catch-all selectors) before writing to disk. Exhausted bounded retry loops (default 3 attempts) must roll back cleanly.
 * **Strict Schema Contracts (`models.py`):** All RCA classifications (`FailureAnalysis`), code repair plans (`PatchPlan`), defect reports (`BugReport`), and DOM pruning telemetry (`TokenReductionStats`) must use strict Pydantic v2 models.
-* **12-Factor LLM Configuration (`runner.py`, `cli.py`):** Never hardcode machine-specific local model tags or credentials. Model precedence is `--model` CLI flag > `PLAYWRIGHT_HEAL_MODEL` env var / `.env` > `ollama/llama3.2` (with local Ollama `/api/tags` discovery and deterministic DOM/network heuristic fallback). Keep `load_dotenv()` confined to `cli.py:main()` rather than module import scope.
-* **Artifact & Secret Hygiene:** Never commit `.env`, `.heal_artifacts/`, or sensitive headers/tokens in generated bug reports or logs.
+* **12-Factor LLM Configuration (`analyzer.py`, `cli.py`):** Never hardcode machine-specific local model tags or credentials. Model precedence is `--model` CLI flag > `PLAYWRIGHT_HEAL_MODEL` env var / `.env` > `ollama/llama3.2` (with local Ollama `/api/tags` discovery and deterministic DOM/network heuristic fallback). Keep `load_dotenv()` confined to `cli.py:main()` rather than module import scope, and fence untrusted DOM/log data in `<untrusted_page_data>` delimiters.
+* **Artifact & Secret Hygiene:** Never commit `.env`, `.heal_artifacts/`, or sensitive headers/tokens (`Authorization`, `Cookie`, `X-API-Key`, password payloads) in generated bug reports or logs. Keep GitHub Issue creation opt-in (`--create-github-issue`) and deduplicated.
 
 ### Toolchain & Verification Commands
 * **Environment:** Python 3.11+ (`.python-version` pinned to `3.12`), managed with `uv` (`uv sync --extra dev`, `hatchling` build backend).
-* **Static Analysis:** `uv run ruff check .` (must exit 0; fix underlying code issues rather than adding `# noqa`).
+* **Static Analysis & Types:** `uv run ruff check .` and `uv run mypy src/playwright_heal` (must both exit 0; fix underlying code/type issues rather than adding `# noqa` or unnecessary `# type: ignore`).
 * **Unit Tests:** `uv run pytest tests/ -v` (must pass offline without external LLM or network dependencies).
 * **Live E2E Verification:** `uv run playwright-heal run demo_tests/` against SauceDemo, followed by `uv run playwright-heal reset demo_tests/` to restore drifted test fixtures before committing.
 * **Artifact Inspection CLI:** `uv run playwright-heal status` and `uv run playwright-heal analyze`.
+* **Visual Assets (`docs/assets/`):** Real Retina PNG screenshots generated from `.heal_artifacts/` (`cli_healing_diff.png`, `cli_app_bug_and_summary.png`, `bug_report_preview.png`) for `README.md`.
