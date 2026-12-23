@@ -6,8 +6,10 @@ import json
 import os
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
+import httpx
 import litellm
 import pytest
 
@@ -125,6 +127,46 @@ def test_analyzer_distinguishes_same_origin_5xx_from_third_party_5xx(monkeypatch
     assert drift_analysis.category == FailureCategory.UI_SELECTOR_DRIFT
     assert drift_analysis.is_app_bug is False
     assert drift_analysis.suggested_locator == '[data-test="submit-order"]'
+
+
+@pytest.mark.parametrize(
+    ("requested", "expected"),
+    [
+        ("example:large", "ollama/example:large"),
+        ("example", "ollama/example:latest"),
+        ("example:missing", None),
+        ("llama3.2", None),
+        ("auto", "ollama/example:small"),
+    ],
+)
+def test_ollama_respects_requested_tag_and_reports_inference(
+    monkeypatch: pytest.MonkeyPatch, requested: str, expected: str | None
+) -> None:
+    names = ["example:small", "example:large", "example:latest"]
+    tags = httpx.Response(200, json={"models": [{"name": name} for name in names]})
+    monkeypatch.setattr(httpx.Client, "get", lambda self, url: tags)
+    calls: list[str] = []
+
+    def complete(**kwargs: Any) -> SimpleNamespace:
+        calls.append(kwargs["model"])
+        content = json.dumps(
+            {
+                "category": "UI_SELECTOR_DRIFT",
+                "confidence_score": 0.95,
+                "summary": "Submit changed.",
+                "root_cause": "Old selector is absent.",
+                "is_app_bug": False,
+                "suggested_locator": '[data-test="submit-order"]',
+            }
+        )
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
+
+    monkeypatch.setattr(litellm, "completion", complete)
+    engine = LLMRootCauseEngine(f"ollama/{requested}")
+    engine.analyze_failure(_make_manifest())
+    assert calls == ([expected] if expected else [])
+    assert engine.last_inference_source == ("litellm" if expected else "heuristic")
+    assert engine.last_inference_model == expected
 
 
 def test_analyzer_litellm_prompt_fencing_and_malformed_fallback(monkeypatch: Any) -> None:

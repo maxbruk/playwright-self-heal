@@ -29,7 +29,9 @@ uv run python benchmarks/evaluate.py --output .heal_artifacts/baseline.json
 uv run python benchmarks/evaluate.py --model ollama/llama3.2 --output .heal_artifacts/model.json
 ```
 
-The evaluator checks both the diagnosis and the decision to stop. It reports missed defects, false alarms and the inference source for each case. It exits nonzero if a decision is wrong or a requested model falls back to heuristics.
+The evaluator scores the final diagnosis and the decision to stop, including the same-origin error checks. Its JSON reports missed defects, false alarms, the inference source and the model tag used for each model response. It exits nonzero if a decision is wrong or a requested model falls back to heuristics.
+
+For a reproducible comparison, specify the installed Ollama tag. An untagged name matches the default `:latest` tag. Only `--model ollama/auto` selects the first installed model. A missing tag falls back to local rules.
 
 | Controlled evidence | Expected decision |
 | --- | --- |

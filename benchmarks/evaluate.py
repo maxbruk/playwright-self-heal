@@ -93,6 +93,8 @@ def main() -> None:
             "missed_defect": case.defect and not result.is_app_bug,
             "false_alarm": not case.defect and result.is_app_bug,
         }
+        if engine.last_inference_model:
+            row["model"] = engine.last_inference_model
         rows.append(row)
         print(
             f"{'OK' if row['correct'] else 'FAIL':4}  {case.name:20} {row['source']:10} {row['actual']}"

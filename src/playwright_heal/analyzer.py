@@ -236,6 +236,11 @@ class LLMRootCauseEngine:
         self._resolved_model: str | None = None
         self.last_inference_source: Literal["litellm", "heuristic"] = "heuristic"
 
+    @property
+    def last_inference_model(self) -> str | None:
+        """Return the selected model only when its response passed validation."""
+        return self._resolved_model if self.last_inference_source == "litellm" else None
+
     def _resolve_active_model(self) -> str | None:
         """Verify provider reachability, match installed Ollama tag, or auto-discover local model."""
         if self._resolved_model is not None:
@@ -261,20 +266,20 @@ class LLMRootCauseEngine:
                         self._resolved_model = ""
                         return None
 
-                    for name in installed_names:
-                        if (
-                            name.lower() == requested_tag
-                            or name.lower().split(":")[0] == requested_tag.split(":")[0]
-                        ):
-                            self._resolved_model = f"ollama/{name}"
-                            return self._resolved_model
-
-                    if requested_tag in {"auto", "llama3.2", "llama3.2:latest"}:
-                        self._resolved_model = f"ollama/{installed_names[0]}"
-                        return self._resolved_model
-
-                    self._resolved_model = ""
-                    return None
+                    if requested_tag == "auto":
+                        selected = installed_names[0]
+                    else:
+                        requested = requested_tag.removesuffix(":latest")
+                        selected = next(
+                            (
+                                name
+                                for name in installed_names
+                                if name.lower().removesuffix(":latest") == requested
+                            ),
+                            "",
+                        )
+                    self._resolved_model = f"ollama/{selected}" if selected else ""
+                    return self._resolved_model or None
             except Exception as exc:
                 logger.debug("Local Ollama discovery unavailable at %s: %s", base_url, exc)
                 self._resolved_model = ""
