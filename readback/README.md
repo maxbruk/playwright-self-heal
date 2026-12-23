@@ -72,6 +72,10 @@ This checks whether the approach transfers to a stock application with a differe
 
 All five policies share the same write checks. **Zero incorrect writes were observed across the 205 attempts.** There were 30 normal tasks, one recoverable menu remapping, nine faults requiring a stop and one dropped Save in each set of 41. A held task earns zero completions. A dropped Save remains unconfirmed even if the UI looks normal.
 
+### What if the model never gets called?
+
+Four edits with matching labels used **621 MiB** of median peak driver memory with Qwen loaded at startup. Loading it on demand brought that down to **24 MiB**. Both versions made zero predictions. When a menu did need inference, both used about 650 MiB. The [CPU and memory study](COSTS.md) compares 27 batches and includes the raw measurements.
+
 ## Can Qwen find a field when the menu moves?
 
 ![Cold-start test with each answer in every position. Qwen got 29 of 48 first choices correct, but only three fields were correct in all four rotations.](evidence/positions.svg)
@@ -126,6 +130,8 @@ Get-Content -Raw example.json | docker @guest -i readback:local batch --qwen
 docker @guest readback:local bench > rerun.json
 docker @guest --entrypoint python readback:local audit.py
 ```
+
+`batch --qwen` loads Qwen at the first menu the rules and route memory cannot resolve. Look under `model` in the receipt for the load time, ranking time, calls and tokens.
 
 The last command audits the checked-in evidence. To audit the fresh run, use `Get-Content -Raw rerun.json | docker @guest -i --entrypoint python readback:local -c 'import json,sys,audit; print(audit.audit(json.load(sys.stdin)))'`. To regenerate the offline report, follow [the rendering steps](REPRODUCE.md).
 

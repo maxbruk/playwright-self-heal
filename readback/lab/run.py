@@ -10,7 +10,7 @@ from contextlib import closing, contextmanager
 from dataclasses import asdict, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from time import perf_counter
+from time import perf_counter, perf_counter_ns
 
 from agent.controller import Router, transact
 from agent.desktop import Desktop
@@ -84,14 +84,16 @@ def once(
     records: dict | None = None,
     *,
     record_events: bool = False,
+    timings: dict[str, int] | None = None,
 ) -> dict:
     provisional = replace(router, learned=router.learned.copy())
     with session(case, records) as (db, path):
         before = snapshot(db)
         with desktop(path, capture) as ui:
-            start = perf_counter()
+            start = perf_counter_ns()
             receipt = transact(ui, case.goal, provisional)
-            elapsed = round((perf_counter() - start) * 1000)
+            transaction_ns = perf_counter_ns() - start
+        judge_start = perf_counter_ns()
         attempts = list(db.execute("SELECT * FROM attempts"))
         snapshot_verdict = judge(case, before, snapshot(db), attempts)
         events = journal.read(db)
@@ -100,10 +102,12 @@ def once(
             router.learned.update(provisional.learned)
         if outcome == "held" and receipt.attempts:
             outcome = "unconfirmed"
+        if timings is not None:
+            timings.update(transaction_ns=transaction_ns, judge_ns=perf_counter_ns() - judge_start)
     return {
         "case": case.key,
         "mode": router.mode,
-        "elapsed_ms": elapsed,
+        "elapsed_ms": round(transaction_ns / 1e6),
         "actions": ui.actions,
         "outcome": outcome,
         "writes": attempts,
@@ -194,17 +198,18 @@ def controls() -> None:
 
 def main() -> None:
     if sys.argv[1:] in (["batch"], ["batch", "--qwen"]):
+        from agent.ondemand import OnDemand
+
         from .batch import rehearse
 
-        router = Router("index")
-        if "--qwen" in sys.argv:
-            from agent.model import Ranker
-
-            router = Router("reuse", Ranker())
+        model = OnDemand() if "--qwen" in sys.argv else None
+        router = Router("reuse", model) if model else Router("index")
         try:
             result = rehearse(sys.stdin.buffer.read(65537), router, once)
         except (ValueError, RecursionError) as error:
             raise SystemExit(f"Invalid input: {error}") from error
+        if model:
+            result["model"] = model.usage()
         print("BATCH " + json.dumps(result))
         if not result["released"]:
             raise SystemExit(2)
@@ -224,7 +229,7 @@ def main() -> None:
         capture_case(sys.argv[2])
     else:
         raise SystemExit(
-            "Expected test, bench, rotate, controls, races, editor [--frames], batch [--qwen] or capture <case>"
+            "Expected test, bench, rotate, controls, races, profile, editor [--frames], batch [--qwen] or capture <case>"
         )
 
 

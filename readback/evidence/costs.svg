@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="550" viewBox="0 0 1040 550" role="img">
+<title>Batch wall time and peak driver memory by workload and loading policy</title>
+<rect width="1040" height="550" rx="20" fill="#112b37"/>
+<text x="34" y="38" font-family="DejaVu Sans,sans-serif" font-size="14" font-weight="700" fill="#52e5bf" text-anchor="start">READBACK    /    CPU ONLY     •     2 THREADS</text>
+<text x="34" y="79" font-family="DejaVu Sans,sans-serif" font-size="31" font-weight="700" fill="#f4f9f9" text-anchor="start">What does it cost to edit four records?</text>
+<text x="34" y="120" font-family="DejaVu Sans,sans-serif" font-size="13" font-weight="700" fill="#aec9d1" text-anchor="start">TASK</text>
+<text x="212" y="120" font-family="DejaVu Sans,sans-serif" font-size="13" font-weight="700" fill="#aec9d1" text-anchor="start">POLICY</text>
+<text x="385" y="120" font-family="DejaVu Sans,sans-serif" font-size="13" font-weight="700" fill="#aec9d1" text-anchor="start">BATCH TIME</text>
+<text x="668" y="120" font-family="DejaVu Sans,sans-serif" font-size="13" font-weight="700" fill="#aec9d1" text-anchor="start">PEAK DRIVER RSS</text>
+<text x="939" y="120" font-family="DejaVu Sans,sans-serif" font-size="13" font-weight="700" fill="#aec9d1" text-anchor="start">CALLS</text>
+<text x="34" y="173" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#f4f9f9" text-anchor="start">Direct labels</text>
+<text x="34" y="198" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="500" fill="#aec9d1" text-anchor="start">4 exact matches</text>
+<text x="212" y="156" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#9bbede" text-anchor="start">Rules</text>
+<rect x="385" y="146" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="146" width="89.8" height="10" rx="4" fill="#9bbede"/>
+<text x="638" y="156" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">1.91 s</text>
+<rect x="668" y="146" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="146" width="5.6" height="10" rx="4" fill="#9bbede"/>
+<text x="908" y="156" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">24 MiB</text>
+<text x="962" y="156" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">0</text>
+<text x="212" y="188" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#ffbf75" text-anchor="start">Qwen at start</text>
+<rect x="385" y="178" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="178" width="100.4" height="10" rx="4" fill="#ffbf75"/>
+<text x="638" y="188" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">2.13 s</text>
+<rect x="668" y="178" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="178" width="144.9" height="10" rx="4" fill="#ffbf75"/>
+<text x="908" y="188" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">621 MiB</text>
+<text x="962" y="188" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">0</text>
+<text x="212" y="220" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#52e5bf" text-anchor="start">On demand</text>
+<rect x="385" y="210" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="210" width="88.9" height="10" rx="4" fill="#52e5bf"/>
+<text x="638" y="220" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">1.89 s</text>
+<rect x="668" y="210" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="210" width="5.6" height="10" rx="4" fill="#52e5bf"/>
+<text x="908" y="220" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">24 MiB</text>
+<text x="962" y="220" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">0</text>
+<path d="M34 246 H1006" stroke="#345562"/>
+<text x="34" y="292" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#f4f9f9" text-anchor="start">Same field</text>
+<text x="34" y="317" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="500" fill="#aec9d1" text-anchor="start">1 route reused</text>
+<text x="212" y="275" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#9bbede" text-anchor="start">Rules</text>
+<rect x="385" y="265" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="265" width="103.5" height="10" rx="4" fill="#9bbede"/>
+<text x="638" y="275" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">2.20 s</text>
+<rect x="668" y="265" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="265" width="5.6" height="10" rx="4" fill="#9bbede"/>
+<text x="908" y="275" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">24 MiB</text>
+<text x="962" y="275" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">0</text>
+<text x="212" y="307" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#ffbf75" text-anchor="start">Qwen at start</text>
+<rect x="385" y="297" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="297" width="133.6" height="10" rx="4" fill="#ffbf75"/>
+<text x="638" y="307" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">2.84 s</text>
+<rect x="668" y="297" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="297" width="151.5" height="10" rx="4" fill="#ffbf75"/>
+<text x="908" y="307" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">649 MiB</text>
+<text x="962" y="307" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">1</text>
+<text x="212" y="339" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#52e5bf" text-anchor="start">On demand</text>
+<rect x="385" y="329" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="329" width="133.3" height="10" rx="4" fill="#52e5bf"/>
+<text x="638" y="339" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">2.83 s</text>
+<rect x="668" y="329" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="329" width="151.5" height="10" rx="4" fill="#52e5bf"/>
+<text x="908" y="339" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">650 MiB</text>
+<text x="962" y="339" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">1</text>
+<path d="M34 365 H1006" stroke="#345562"/>
+<text x="34" y="411" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#f4f9f9" text-anchor="start">New fields</text>
+<text x="34" y="436" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="500" fill="#aec9d1" text-anchor="start">4 distinct goals</text>
+<text x="212" y="394" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#9bbede" text-anchor="start">Rules</text>
+<rect x="385" y="384" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="384" width="115.3" height="10" rx="4" fill="#9bbede"/>
+<text x="638" y="394" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">2.45 s</text>
+<rect x="668" y="384" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="384" width="5.6" height="10" rx="4" fill="#9bbede"/>
+<text x="908" y="394" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">24 MiB</text>
+<text x="962" y="394" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">0</text>
+<text x="212" y="426" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#ffbf75" text-anchor="start">Qwen at start</text>
+<rect x="385" y="416" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="416" width="172.6" height="10" rx="4" fill="#ffbf75"/>
+<text x="638" y="426" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">3.66 s</text>
+<rect x="668" y="416" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="416" width="152.7" height="10" rx="4" fill="#ffbf75"/>
+<text x="908" y="426" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">655 MiB</text>
+<text x="962" y="426" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">4</text>
+<text x="212" y="458" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#52e5bf" text-anchor="start">On demand</text>
+<rect x="385" y="448" width="177.0" height="10" rx="4" fill="#284858"/>
+<rect x="385" y="448" width="177.0" height="10" rx="4" fill="#52e5bf"/>
+<text x="638" y="458" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">3.76 s</text>
+<rect x="668" y="448" width="153.0" height="10" rx="4" fill="#284858"/>
+<rect x="668" y="448" width="153.0" height="10" rx="4" fill="#52e5bf"/>
+<text x="908" y="458" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="end">656 MiB</text>
+<text x="962" y="458" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="500" fill="#f4f9f9" text-anchor="middle">4</text>
+<path d="M34 484 H1006" stroke="#345562"/>
+<text x="34" y="523" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="500" fill="#aec9d1" text-anchor="start">Medians of three batches per row. All 108 edits verified. Bars start at zero and share a scale within each column.</text>
+</svg>
