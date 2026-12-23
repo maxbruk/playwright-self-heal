@@ -1,0 +1,98 @@
+"""Linux AT-SPI adapter. Bind to a single process and one visible window."""
+
+from collections.abc import Callable
+from time import monotonic, sleep
+
+import pyatspi as a11y
+from gi.repository import GLib
+
+from .controller import Stop, View, require
+
+
+def walk(node):
+    yield node
+    for child in node:
+        if child is not None:
+            yield from walk(child)
+
+
+class Desktop:
+    def __init__(self, pid: int, capture: Callable[[str], None] | None = None) -> None:
+        self.pid = pid
+        self.capture = capture
+        self.actions = 0
+        self.last = ""
+        self.last_view = None
+
+    def snapshot(self):
+        desktop = a11y.Registry.getDesktop(0)
+        frames = [
+            frame
+            for app in desktop
+            if app and app.get_process_id() == self.pid
+            for frame in app
+            if frame and frame.getState().contains(a11y.STATE_SHOWING)
+        ]
+        if not frames:
+            return None, []
+        require(len(frames) == 1 and frames[0].name == "Dispatch", "Unexpected window")
+        labels, buttons, entries, controls = [], [], [], []
+        for node in walk(frames[0]):
+            state = node.getState()
+            if not state.contains(a11y.STATE_SHOWING):
+                continue
+            role = node.getRole()
+            if role == a11y.ROLE_LABEL:
+                labels.append(node.name)
+            elif role == a11y.ROLE_PUSH_BUTTON:
+                buttons.append(node.name)
+                controls.append(node)
+            elif role == a11y.ROLE_TEXT:
+                entries.append((node.name, node.queryText().getText(0, -1)))
+                controls.append(node)
+        return View(tuple(labels), tuple(buttons), tuple(entries)), controls
+
+    def read(self, screen: str) -> View:
+        deadline = monotonic() + 2
+        previous = None
+        while monotonic() < deadline:
+            try:
+                view, _ = self.snapshot()
+                if view and screen in view.labels and view.buttons and previous == view:
+                    if self.capture and view != self.last_view:
+                        self.capture("Draft" if screen == self.last == "Editor" else screen)
+                    self.last_view = view
+                    self.last = screen
+                    return view
+                previous = view
+            except GLib.Error:
+                previous = None
+            sleep(0.01)
+        raise Stop(f"Timed out waiting for {screen}")
+
+    def control(self, view: View, name: str, role):
+        current, controls = self.snapshot()
+        require(current == view, "Screen changed")
+        matches = [n for n in controls if n.getRole() == role and n.name == name]
+        require(len(matches) == 1, "Need one matching control")
+        item = matches[0]
+        require(item.getState().contains(a11y.STATE_ENABLED), "Disabled control")
+        return item
+
+    def press(self, view: View, name: str) -> None:
+        item = self.control(view, name, a11y.ROLE_PUSH_BUTTON)
+        action = item.queryAction()
+        clicks = [i for i in range(action.nActions) if action.getName(i) == "click"]
+        require(len(clicks) == 1, "Missing click action")
+        self.actions += 1
+        require(action.doAction(clicks[0]), "Click refused")
+
+    def replace(self, view: View, name: str, value: str) -> None:
+        item = self.control(view, name, a11y.ROLE_TEXT)
+        require(item.getState().contains(a11y.STATE_EDITABLE), "Read-only field")
+        self.actions += 1
+        require(item.queryComponent().grabFocus(), "Could not focus")
+        item = self.control(view, name, a11y.ROLE_TEXT)
+        require(item.getState().contains(a11y.STATE_FOCUSED), "Lost focus")
+        self.actions += 1
+        require(item.queryEditableText().setTextContents(value), "Edit rejected")

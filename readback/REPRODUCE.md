@@ -1,0 +1,39 @@
+# Rebuild the evidence
+
+Use the two Docker builds and `$guest` flags in the [quick start](README.md#run-a-batch). Run these commands from `readback` in PowerShell 7.4 or newer. The orchestrator sends source files to the Linux VM, requests isolated runs and receives their outputs. No desktop, device, local directory, display or Docker socket is shared with the guest.
+
+## Inspect a run
+
+```powershell
+docker @guest --entrypoint ruff readback:local check .
+docker @guest --entrypoint ruff readback:local format --check .
+docker @guest readback:local test
+docker @guest readback:local bench > rerun.json
+if ($LASTEXITCODE) { throw "Benchmark failed. Inspect rerun.json for evidence." }
+Get-Content -Raw rerun.json | docker @guest -i --entrypoint python readback:local -c 'import sys,json,audit; print(*audit.audit(json.load(sys.stdin)),sep=chr(10))'
+```
+
+The 41 cases are ordered deliberately. Every policy starts empty. Memory uses only route names observed in earlier verified transactions during the same policy run. The `always` baseline asks Qwen even on literal matches when a unique record and valid menu exist. `reuse` starts with exact matching, then tries a remembered section or the model's first choice. It checks any remaining sections in display order on a mismatch. `index` uses the same search and memory without inference. `scan` probes in display order without memory on a literal miss.
+
+## Rebuild the report from published inputs
+
+The report image uses this repository's [field benchmark Dockerfile](../benchmarks/field/Dockerfile) for Playwright and Chromium. Run the following in a fresh working copy. The last two steps write the named screenshots and report files into `evidence`.
+
+```powershell
+function Receive-ReadbackArtifact {
+    process {
+        if ($_ -match '^OUTPUT ((?:fault-08-(?:Records|Sections|Editor|Draft|Review)|overview)\.png|readback\.zip) ([A-Za-z0-9+/=]+)$') {
+            $path = Join-Path (Resolve-Path evidence) $Matches[1]
+            [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($Matches[2]))
+        }
+    }
+}
+docker --context desktop-linux build -t browser-field:local ../benchmarks/field
+docker @guest readback:local capture fault-08 | Receive-ReadbackArtifact
+docker --context desktop-linux build -f Report.Dockerfile -t readback-report:local .
+docker @guest readback-report:local | Receive-ReadbackArtifact
+```
+
+`capture` repeats the literal Quantity route using the deterministic scanner. It captures five new frames without a model. The report joins them to the published run data from `evidence/results.json`. Rendering includes Chromium assertions on the matrix, controls, image decoding, decision details and mobile viewport. The embedded page has no external resources.
+
+To publish a different run, examine `rerun.json` first. Replace the evidence file only after checking the complete audit, the traces, the claims in both READMEs and the expectations in `render.py`. Retain failure observations. Rebuild the report and rerun the tests before publishing. Timings should change between runs.

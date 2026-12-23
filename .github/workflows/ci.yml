@@ -25,6 +25,9 @@ jobs:
           enable-cache: true
       - run: uv sync --frozen --extra dev
       - run: uv run ruff check .
+      - name: Audit Readback desktop outcomes and token counts
+        working-directory: readback
+        run: python3 audit.py
       - run: uv run mypy src/playwright_heal
       - run: uv run pytest tests/ -v
       - name: Check labeled diagnoses and inference sources

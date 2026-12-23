@@ -1,0 +1,157 @@
+"""The planner can order reversible views. It has no write capability."""
+
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Protocol
+
+
+class Stop(Exception):
+    """The desktop no longer satisfies an action precondition."""
+
+
+@dataclass(frozen=True)
+class Request:
+    record: str
+    field: str
+    before: str
+    after: str
+
+    def __post_init__(self) -> None:
+        for v in (self.record, self.field, self.before, self.after):
+            if type(v) is not str or not 1 <= len(v) <= 48 or not v.isprintable() or v != v.strip():
+                raise ValueError("Expected a short literal")
+        if self.before == self.after:
+            raise ValueError("Expected a change")
+
+
+@dataclass(frozen=True)
+class View:
+    labels: tuple[str, ...]
+    buttons: tuple[str, ...]
+    entries: tuple[tuple[str, str], ...]
+
+    def label(self, prefix: str) -> str:
+        values = [s.removeprefix(prefix) for s in self.labels if s.startswith(prefix)]
+        require(len(values) == 1, f"Need one {prefix.strip()} label")
+        return values[0]
+
+
+class Port(Protocol):
+    def read(self, screen: str) -> View: ...
+    def press(self, view: View, name: str) -> None: ...
+    def replace(self, view: View, name: str, value: str) -> None: ...
+
+
+def require(ok: bool, reason: str) -> None:
+    if not ok:
+        raise Stop(reason)
+
+
+Pick = Callable[[str, tuple[str, ...]], int]
+Signature = tuple[str, tuple[str, ...]]
+
+
+@dataclass
+class Router:
+    mode: str
+    pick: Pick | None = None
+    learned: dict[Signature, str] = field(default_factory=dict)
+
+    def route(self, target: str, options: tuple[str, ...]) -> tuple[str, list[str]]:
+        require(1 <= len(options) <= 8 and len(set(options)) == len(options), "Ambiguous menu")
+        require(all(0 < len(x) <= 48 and x.isprintable() for x in options), "Malformed menu")
+        if target in options and self.mode != "always":
+            return "exact", [target]
+        if self.mode == "exact":
+            raise Stop("No literal match")
+        if self.mode == "scan":
+            return "scan", list(options)
+        key = (target, tuple(sorted(options)))
+        if self.mode in ("reuse", "index") and key in self.learned:
+            first = self.learned[key]
+            return "memory", [first, *(x for x in options if x != first)]
+        if self.mode == "index":
+            return "scan", list(options)
+        if self.mode not in ("always", "reuse") or self.pick is None:
+            raise Stop("No planner")
+        index = self.pick(target, options)
+        require(type(index) is int and 0 <= index < len(options), "Unknown choice")
+        first = options[index]
+        if self.mode == "always":
+            return "model", [first]
+        return "model", [first, *(x for x in options if x != first)]
+
+
+@dataclass
+class Receipt:
+    state: str = "deferred"
+    route: str = "none"
+    detail: str = ""
+    attempts: int = 0
+    trace: list[str] = field(default_factory=list)
+
+
+def verify_editor(view: View, goal: Request, value: str) -> None:
+    require(view.label("Record · ") == goal.record, "Different record")
+    require(view.label("Field · ") == goal.field, "Different field")
+    require(view.entries == ((goal.field, value),), "Unexpected field or value")
+
+
+def transact(ui: Port, goal: Request, router: Router) -> Receipt:
+    r = Receipt()
+    try:
+        home = ui.read("Records")
+        ui.press(home, goal.record)
+        menu = ui.read("Sections")
+        require(menu.label("Record · ") == goal.record, "Different record")
+        options = menu.buttons
+        r.route, order = router.route(goal.field, options)
+        r.trace.append(f"Selected {goal.record} · {r.route}")
+        observed = {}
+        for choice in order:
+            ui.press(menu, choice)
+            editor = ui.read("Editor")
+            r.trace.append(f"Opened {choice} → {editor.label('Field · ')}")
+            require(editor.label("Record · ") == goal.record, "Different record")
+            observed[editor.label("Field · ")] = choice
+            if editor.label("Field · ") == goal.field:
+                break
+            require(len(order) > 1, "Section did not lead to requested field")
+            ui.press(editor, "Back")
+            require(ui.read("Sections") == menu, "Menu changed")
+        else:
+            raise Stop("Section missing")
+        verify_editor(editor, goal, goal.before)
+        ui.replace(editor, goal.field, goal.after)
+        draft = ui.read("Editor")
+        verify_editor(draft, goal, goal.after)
+        r.trace.append(f"Read back {goal.before} → {goal.after}")
+        ui.press(draft, "Review")
+        review = ui.read("Review")
+        require(
+            review.label("Record · ") == goal.record
+            and review.label("Field · ") == goal.field
+            and review.label("From · ") == goal.before
+            and review.label("To · ") == goal.after
+            and not review.entries,
+            "Review does not match request",
+        )
+        r.trace.append("Confirmed all four review values")
+        r.state = "uncertain"
+        r.attempts = 1
+        ui.press(review, "Save")
+        r.trace.append("Sent Save once")
+        home = ui.read("Records")
+        ui.press(home, goal.record)
+        again = ui.read("Sections")
+        require(again.label("Record · ") == goal.record, "Reopen mismatch")
+        ui.press(again, choice)
+        verify_editor(ui.read("Editor"), goal, goal.after)
+        r.trace.append("Reopened and checked stored value")
+        r.state = "verified"
+        if router.mode in ("reuse", "index"):
+            for seen, name in observed.items():
+                router.learned[seen, tuple(sorted(options))] = name
+    except Stop as exc:
+        r.detail = str(exc)
+    return r

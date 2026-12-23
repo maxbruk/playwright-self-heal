@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Readback — Computer use, audited</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112b37;--muted:#506575;--ok:#087565;--stop:#dce3ed;--warn:#fba74a;--edge:#ccd7d8;--paper:#f5f6f2}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Liberation Sans",Arial,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:none;padding:0}button:focus-visible,select:focus-visible{outline:3px solid #9e4105;outline-offset:3px}
+h1,h2,p,ol,figure{margin:0}main{max-width:1232px;margin:auto;padding:30px 36px}
+header,nav,.flex,.legend,.steps{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.flex{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);padding-bottom:16px}
+#poster{padding:16px;background:var(--paper)}#poster section{margin-bottom:0}#poster{margin: -16px -16px 2px}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+.small,small,.metric span,.tag,th{font:700 12px/1.4 'Liberation Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+.small,small,th,.muted{color:var(--muted)}
+.tag{font-size:11px;border:1px solid var(--edge);border-radius:6px;padding:6px 10px}
+h1{font-size:clamp(34px,4.6vw,61px);letter-spacing:-.052em;line-height:1.06;margin:26px 0 10px}
+h1 em{color:var(--ok);font-style:normal}
+.lead{font-size:18px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.05fr 1fr 1fr 1.04fr;gap:1px;background:#31505a;border-radius:14px;overflow:hidden;margin:24px 0}
+.metric{color:#fff;background:var(--ink);padding:20px 24px}
+.metric span{display:block;color:#a6c8d0}
+.metric b{font-size:43px;letter-spacing:-2px;display:block;line-height:1.3;font-variant-numeric:tabular-nums}
+.metric:first-child b{color:#86efd2}
+.metric p{font-size:14px;color:#dfecf2}
+section{border:1px solid var(--edge);background:#fff;border-radius:14px;padding:24px;margin-bottom:18px}
+h2{font-size:24px;letter-spacing:-.8px}
+.legend{font-size:13px;font-weight:bold;color:#456}
+.legend span{display:flex;align-items:center;gap:5px}
+i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.completed{background:var(--ok);color:white}
+.held{background:var(--stop);color:var(--ink)}
+.unconfirmed{background:var(--warn);color:var(--ink)}
+.wrong{background:#bd2942;color:white}
+.tbl{overflow-x:auto;padding:6px 0}
+table{width:100%;border-spacing:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:3px 8px}
+th:first-child,td:first-child{text-align:left;padding-left:0;width:148px}
+td:first-child{font-weight:bold;font-size:15px}
+th:nth-child(2){text-align:left}
+td:nth-child(2){min-width:475px;width:55%}
+.strip{display:flex;gap:3px}
+.strip button{height:27px;border-radius:3px;flex:1 0 8px;font-size:12px;font-weight:bold}
+.strip button:nth-last-child(11){margin-left:9px}
+.strip button:hover,.strip button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.breakdown{border-top:1px solid var(--edge);padding-top:14px;font-size:15px}
+#case{background:#edf5f2;border-color:#c6d9d3}
+select{padding:8px 9px;border:1px solid #9eb1b5;background:white;border-radius:7px;max-width:100%}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+.big{font-size:28px;letter-spacing:-.7px;font-weight:bold;margin:3px 0 8px}
+#why{font-size:18px;font-weight:bold;margin-top:15px}
+#trace{padding:0;list-style:none;counter-reset:idx}
+#trace li{counter-increment:idx;padding:6px 0;border-bottom:1px solid #ccdcd8}
+#trace li:before{content:counter(idx,decimal-leading-zero);font: bold 13px monospace;margin-right:16px;color:var(--ok)}
+figure{background:#eff3f7;border-radius:9px;overflow:hidden;border:1px solid var(--edge)}
+img{display:block;width:100%}
+.steps{gap:6px;margin:18px 0}
+.steps button{background:#e6eeeb;border-radius:6px;padding:7px 10px;font-size:14px;font-weight:bold}
+.steps button[aria-pressed=true]{background:var(--ink);color:#fff}
+#note{border-left:4px solid var(--warn);padding:6px 14px;font-weight:bold;margin-top:14px}
+footer{color:var(--muted);font-size:14px;padding:6px 2px 30px}
+@media(max-width:820px){main{padding:16px}.grid,.split{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.metric,section{padding:15px}.metric b{font-size:34px}.metric span,.small{font-size:11px}.lead{font-size:16px}.legend{gap:7px}nav{max-width:100%}.tag{display:none}}
+</style>
+<main>
+<div id="poster">
+<header>
+<div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#087565"/><path d="M9 10H21V22H9M6 16H16M12 12L16 16L12 20" stroke="white" stroke-width="2.5" fill="none"/></svg>Readback</div>
+<span class="small">Computer use &nbsp; / &nbsp; Native Linux desktop</span><span class="tag">Qwen 0.5B · CPU only</span>
+</header>
+<h1>Can a small model <em>earn the click?</em></h1>
+<p class="lead">Five ways to navigate the same forms. Every Save checked against the database.</p>
+<div class="grid">
+<div class="metric"><span>Qwen + memory</span><b id="done"></b><p>tasks completed</p></div>
+<div class="metric"><span>Wrong writes</span><b id="errors"></b><p id="count"></p></div>
+<div class="metric"><span>Model calls</span><b id="calls"></b><p>one guess → with memory</p></div>
+<div class="metric"><span>Desktop actions</span><b id="saved"></b><p>vs. rules with memory</p></div>
+</div>
+<section>
+<div class="flex"><h2>One cell per attempt</h2>
+<div class="legend"><span><i class="completed"></i>Verified</span><span><i class="held"></i>Held</span><span><i class="unconfirmed"></i>Unconfirmed</span><span><i class="wrong"></i>Wrong</span></div></div>
+<div class="tbl">
+<table><thead><tr><th>Navigation</th><th>30 edits &nbsp; / &nbsp; 11 fault cases</th><th>Done</th><th>Actions</th><th>Calls</th><th>Time</th></tr></thead><tbody id="scores"></tbody></table>
+</div>
+<div class="breakdown" id="insight"></div>
+</section></div>
+<section id="case">
+<div class="flex"><h2>Inspect a decision</h2>
+<nav><select id="policy" aria-label="Navigation policy"></select><select id="scenario" aria-label="Scenario"></select></nav></div>
+<div class="split">
+<div><small id="record"></small><div class="big" id="change"></div><span class="tag" id="status"></span>
+<p id="why"></p><p id="cost" class="muted"></p><p id="write"></p></div>
+<ol id="trace"></ol>
+</div>
+</section>
+<section>
+<div class="split" style="margin-top:0">
+<div><small>Guest replay · Fault 08 · exact match</small><h2 style="font-size:31px;margin:10px 0">Where did the extra zero come from?</h2>
+<p>The request changes the quantity from 10 to 137. The app adds a zero on its review screen. Step through the actual guest frames.</p>
+<div id="steps" class="steps"></div><p id="note"></p></div>
+<figure><img id="shot" alt="Native work order application captured inside an isolated guest"></figure>
+</div>
+</section>
+<footer id="method"></footer>
+</main>
+<script id="evidence" type="application/json">__DATA__</script>
+<script>
+const {cases,runs,frames,load_ms}=JSON.parse(document.getElementById('evidence').textContent);
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t;
+const titles={exact:'Literal match',scan:'Inspect in order',index:'Rules + memory',always:'Qwen · one guess',reuse:'Qwen + memory'};
+const stats={},items=[];
+function add(parent,tag,t=''){let el=document.createElement(tag);el.textContent=t;parent.append(el);return el}
+const sum=(arr,f)=>arr.reduce((a,x)=>a+f(x),0);
+for(const [m,title] of Object.entries(titles)){
+  const rows=runs.filter(x=>x.mode===m),tr=add($('scores'),'tr');
+  const info=stats[m]={done:rows.filter(r=>r.outcome==='completed').length,actions:sum(rows,r=>r.actions),calls:sum(rows,r=>r.calls.length),secs:sum(rows,r=>r.elapsed_ms)/1000};
+  add($('policy'),'option',title).value=m;
+  add(tr,'td',title);
+  const strip=add(add(tr,'td'),'div');strip.className='strip';
+  for(const row of rows){
+    const b=add(strip,'button',row.outcome==='unconfirmed'?'!':'');
+    b.className=row.outcome;
+    b.title=title+' / '+row.case+' / '+row.outcome;
+    b.setAttribute('aria-label',b.title);
+    b.onclick=()=>select(m,row.case);
+    items.push({b,row});
+  }
+  for(const t of [info.done,info.actions,info.calls,info.secs.toFixed(1)+'s'])add(tr,'td',t);
+}
+for(const c of cases)add($('scenario'),'option',c.key+(c.fault==='none'?' · '+c.goal.field:' · '+c.fault)).value=c.key;
+put('done',stats.reuse.done+' / '+cases.length);
+put('errors',runs.filter(r=>r.outcome==='wrong').length);
+put('count','across '+runs.length+' attempts');
+put('calls',stats.always.calls+' → '+stats.reuse.calls);
+const diff=stats.reuse.actions-stats.index.actions;
+put('saved',(diff<0?'−':'+')+Math.abs(diff));
+put('insight','Qwen with memory used '+stats.reuse.actions+' actions. Rules with memory used '+stats.index.actions+'. Select a cell to inspect the path, the cost and the saved value.');
+function select(mode,key){
+  const c=cases.find(x=>x.key===key),g=c.goal;
+  $('policy').value=mode;$('scenario').value=key;
+  for(const {b,row} of items){
+    const active=row.mode===mode&&row.case===key;
+    b.setAttribute('aria-pressed',String(active));
+    if(!active)continue;
+    put('record',g.record+' / '+g.field);put('change',g.before+' → '+g.after);
+    put('status',row.state+' · '+row.route);$('status').className='tag '+row.outcome;
+    put('why',row.detail||'Reopened value matches the request');
+    put('cost',row.actions+' actions · '+row.elapsed_ms+' ms · '+sum(row.calls,x=>x.total_tokens)+' tokens');
+    put('write',row.outcome==='completed'?'Stored '+row.writes[0][2]:row.outcome==='held'?'No Save sent':row.outcome==='unconfirmed'?'Save sent once. Database unchanged.':'Unexpected write');
+    $('trace').replaceChildren();for(const t of row.trace)add($('trace'),'li',t);
+    if(!row.trace.length)add($('trace'),'li','Stopped before choosing a section');
+  }
+}
+for(const id of ['policy','scenario'])$(id).onchange=()=>select($('policy').value,$('scenario').value);
+select('reuse','fault-08');
+const notes={Records:'Exact record required. Three names look similar.',Sections:'Quantity matches literally. No inference needed.',Editor:'The previous value must be 10.',Draft:'The field reads 137. Review is now allowed.',Review:'Review says 1370. Save is blocked. The database still holds 10.'};
+for(const [name,note] of Object.entries(notes)){
+  const b=add($('steps'),'button',name);
+  b.onclick=()=>{for(const a of $('steps').children)a.setAttribute('aria-pressed',String(a===b));$('shot').src=frames[name];$('shot').alt=name+' screen. '+note;put('note',note)};
+}
+$('steps').lastChild.click();
+put('method','Public development suite · Synthetic records in a single GTK app · SQLite side-effect checks · Qwen2.5-0.5B-Instruct Q4_K_M on two CPU threads. Time sums decision and UI work including inference, excluding app startup and the shared '+load_ms+' ms model load. A held task earns no completion. These results do not estimate reliability on other applications.');
+</script>
+</html>

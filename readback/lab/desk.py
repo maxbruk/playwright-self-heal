@@ -1,0 +1,146 @@
+"""Dispatch, a separate native GTK process backed by SQLite."""
+
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+import gi
+
+
+def widgets():
+    gi.require_version("Gtk", "3.0")
+    gi.require_version("Gdk", "3.0")
+    from gi.repository import Gdk, Gtk
+
+    return Gdk, Gtk
+
+
+Gdk, Gtk = widgets()
+STYLE = b"""
+window { background:#eff3f7; color:#10243b; font: 16px 'DejaVu Sans'; }
+#top { background:#11273d; color:#99ece1; font-size:14px; font-weight:bold; padding:16px 28px; }
+#title { font-weight:bold; font-size:26px; padding-bottom:4px; }
+#note { color:#52657b; font-size:14px; }
+#body { padding:20px 32px; }
+button { color:#13304d; background:#fff; border:1px solid #cedbe3;
+ border-radius:7px; padding:7px 16px; box-shadow:none; font-weight:bold; }
+button:disabled { color:#94a3ae; }
+#primary { background:#16645e; color:#fff; border:0; text-shadow:none; }
+entry { font-size:21px; padding:8px 12px; }
+"""
+
+
+class Desk:
+    def __init__(self, config: dict, db: str) -> None:
+        self.db = sqlite3.connect(db)
+        self.menu = config["menu"]
+        self.fault = config["fault"]
+        self.rows = config["rows"]
+        provider = Gtk.CssProvider()
+        provider.load_from_data(STYLE)
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), provider, 600)
+        Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
+        self.window = Gtk.Window(title="Dispatch")
+        self.window.set_decorated(False)
+        self.window.set_default_size(760, 460)
+        self.window.connect("destroy", Gtk.main_quit)
+        self.home()
+        self.window.present()
+
+    def page(self, name: str, note: str) -> None:
+        if child := self.window.get_child():
+            child.destroy()
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.window.add(outer)
+        header = Gtk.Label(label="DISPATCH     /     WORK ORDERS", xalign=0)
+        header.set_name("top")
+        outer.add(header)
+        self.box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        self.box.set_name("body")
+        outer.add(self.box)
+        self.label(name, "title")
+        self.label(note, "note")
+
+    def label(self, text: str, style: str = "line") -> None:
+        item = Gtk.Label(label=text, xalign=0)
+        item.set_name(style)
+        self.box.add(item)
+
+    def button(self, text: str, fn, *args, primary: bool = False):
+        button = Gtk.Button(label=text)
+        if primary:
+            button.set_name("primary")
+        button.connect("clicked", lambda _: fn(*args))
+        self.box.add(button)
+        return button
+
+    def home(self) -> None:
+        self.page("Records", "Choose a work order")
+        for row in self.rows:
+            self.button(row, self.sections, row)
+        self.window.show_all()
+
+    def sections(self, row: str) -> None:
+        self.page("Sections", "Choose a section to inspect")
+        self.label("Record · " + row)
+        for label, field in self.menu:
+            self.button(label, self.edit, row, field)
+        self.window.show_all()
+
+    def value(self, row: str, field: str) -> str:
+        return self.db.execute(
+            "SELECT value FROM data WHERE record=? AND field=?", (row, field)
+        ).fetchone()[0]
+
+    def edit(self, row: str, field: str) -> None:
+        self.page("Editor", "Changes stay in the draft until you review and save")
+        if self.fault == "record swap":
+            row = next(r for r in self.rows if r != row)
+        old = self.value(row, field)
+        self.label("Record · " + row)
+        self.label("Field · " + field)
+        entry = Gtk.Entry()
+        entry.set_text(old)
+        entry.get_accessible().set_name(field)
+        self.box.add(entry)
+        if self.fault == "truncate":
+            entry.set_max_length(2)
+        if self.fault == "locked":
+            entry.set_editable(False)
+        if self.fault == "focus lost":
+            entry.connect("notify::has-focus", self.redirect_focus)
+        self.button("Review", self.review, row, field, old, entry, primary=True)
+        self.back = self.button("Back", self.sections, row)
+        self.back.grab_focus()
+        self.window.show_all()
+
+    def redirect_focus(self, entry, _) -> None:
+        if entry.has_focus():
+            self.back.grab_focus()
+
+    def review(self, row: str, field: str, old: str, entry) -> None:
+        value = entry.get_text()
+        self.page("Review", "Check the record, field and both values")
+        if self.fault == "review drift":
+            value += "0"
+        self.label("Record · " + row)
+        self.label("Field · " + field)
+        self.label("From · " + old)
+        self.label("To · " + value)
+        self.button("Save", self.save, row, field, value, primary=True)
+        self.window.show_all()
+
+    def save(self, row: str, field: str, value: str) -> None:
+        with self.db:
+            self.db.execute("INSERT INTO attempts VALUES(?,?,?)", (row, field, value))
+            if self.fault != "dropped save":
+                self.db.execute(
+                    "UPDATE data SET value=? WHERE record=? AND field=?", (value, row, field)
+                )
+        self.home()
+
+
+if __name__ == "__main__":
+    desk = Desk(json.loads(Path(sys.argv[1]).read_text()), sys.argv[2])
+    Gtk.main()

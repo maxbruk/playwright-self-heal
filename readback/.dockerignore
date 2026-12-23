@@ -1,0 +1,14 @@
+*
+!*.py
+!pyproject.toml
+!example.json
+!report.html
+!tests
+!tests/*.py
+!lab
+!lab/*.py
+!agent
+!agent/*.py
+!evidence
+!evidence/results.json
+!evidence/*.png

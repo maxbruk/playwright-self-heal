@@ -1,0 +1,6423 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "load_ms": 181,
+  "cases": [
+    {
+      "key": "literal-01",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "menu": [
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Price",
+          "Price"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Quantity",
+          "Quantity"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-01",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "menu": [
+        [
+          "People",
+          "Manager"
+        ],
+        [
+          "Stock",
+          "Quantity"
+        ],
+        [
+          "Shipping",
+          "Destination"
+        ],
+        [
+          "Rates",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-01",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "menu": [
+        [
+          "Stock",
+          "Quantity"
+        ],
+        [
+          "People",
+          "Manager"
+        ],
+        [
+          "Rates",
+          "Price"
+        ],
+        [
+          "Shipping",
+          "Destination"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-02",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Destination",
+        "before": "Lyon",
+        "after": "Rome"
+      },
+      "menu": [
+        [
+          "Shipping",
+          "Destination"
+        ],
+        [
+          "Stock",
+          "Quantity"
+        ],
+        [
+          "People",
+          "Manager"
+        ],
+        [
+          "Rates",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-02",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Destination",
+        "before": "Lyon",
+        "after": "Rome"
+      },
+      "menu": [
+        [
+          "People",
+          "Manager"
+        ],
+        [
+          "Stock",
+          "Quantity"
+        ],
+        [
+          "Shipping",
+          "Destination"
+        ],
+        [
+          "Rates",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "literal-03",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Manager",
+        "before": "Alex",
+        "after": "Mika"
+      },
+      "menu": [
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Price",
+          "Price"
+        ],
+        [
+          "Quantity",
+          "Quantity"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-03",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Manager",
+        "before": "Alex",
+        "after": "Mika"
+      },
+      "menu": [
+        [
+          "People",
+          "Manager"
+        ],
+        [
+          "Rates",
+          "Price"
+        ],
+        [
+          "Shipping",
+          "Destination"
+        ],
+        [
+          "Stock",
+          "Quantity"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-03",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Manager",
+        "before": "Alex",
+        "after": "Mika"
+      },
+      "menu": [
+        [
+          "Shipping",
+          "Destination"
+        ],
+        [
+          "Stock",
+          "Quantity"
+        ],
+        [
+          "People",
+          "Manager"
+        ],
+        [
+          "Rates",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-04",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Price",
+        "before": "45",
+        "after": "72"
+      },
+      "menu": [
+        [
+          "Stock",
+          "Quantity"
+        ],
+        [
+          "Rates",
+          "Price"
+        ],
+        [
+          "Shipping",
+          "Destination"
+        ],
+        [
+          "People",
+          "Manager"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-04",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Price",
+        "before": "45",
+        "after": "72"
+      },
+      "menu": [
+        [
+          "People",
+          "Manager"
+        ],
+        [
+          "Rates",
+          "Price"
+        ],
+        [
+          "Shipping",
+          "Destination"
+        ],
+        [
+          "Stock",
+          "Quantity"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "literal-05",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Salary",
+        "before": "4580",
+        "after": "5200"
+      },
+      "menu": [
+        [
+          "Vehicle",
+          "Vehicle"
+        ],
+        [
+          "Phone",
+          "Phone"
+        ],
+        [
+          "Salary",
+          "Salary"
+        ],
+        [
+          "Meeting",
+          "Meeting"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-05",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Salary",
+        "before": "4580",
+        "after": "5200"
+      },
+      "menu": [
+        [
+          "Fleet",
+          "Vehicle"
+        ],
+        [
+          "Directory",
+          "Phone"
+        ],
+        [
+          "Payroll",
+          "Salary"
+        ],
+        [
+          "Calendar",
+          "Meeting"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-05",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Salary",
+        "before": "4580",
+        "after": "5200"
+      },
+      "menu": [
+        [
+          "Fleet",
+          "Vehicle"
+        ],
+        [
+          "Calendar",
+          "Meeting"
+        ],
+        [
+          "Directory",
+          "Phone"
+        ],
+        [
+          "Payroll",
+          "Salary"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-06",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Phone",
+        "before": "430",
+        "after": "222"
+      },
+      "menu": [
+        [
+          "Payroll",
+          "Salary"
+        ],
+        [
+          "Calendar",
+          "Meeting"
+        ],
+        [
+          "Directory",
+          "Phone"
+        ],
+        [
+          "Fleet",
+          "Vehicle"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-06",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Phone",
+        "before": "430",
+        "after": "222"
+      },
+      "menu": [
+        [
+          "Fleet",
+          "Vehicle"
+        ],
+        [
+          "Payroll",
+          "Salary"
+        ],
+        [
+          "Calendar",
+          "Meeting"
+        ],
+        [
+          "Directory",
+          "Phone"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "literal-07",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Meeting",
+        "before": "10:30",
+        "after": "16:45"
+      },
+      "menu": [
+        [
+          "Vehicle",
+          "Vehicle"
+        ],
+        [
+          "Phone",
+          "Phone"
+        ],
+        [
+          "Salary",
+          "Salary"
+        ],
+        [
+          "Meeting",
+          "Meeting"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-07",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Meeting",
+        "before": "10:30",
+        "after": "16:45"
+      },
+      "menu": [
+        [
+          "Payroll",
+          "Salary"
+        ],
+        [
+          "Calendar",
+          "Meeting"
+        ],
+        [
+          "Fleet",
+          "Vehicle"
+        ],
+        [
+          "Directory",
+          "Phone"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-07",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Meeting",
+        "before": "10:30",
+        "after": "16:45"
+      },
+      "menu": [
+        [
+          "Payroll",
+          "Salary"
+        ],
+        [
+          "Calendar",
+          "Meeting"
+        ],
+        [
+          "Fleet",
+          "Vehicle"
+        ],
+        [
+          "Directory",
+          "Phone"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-08",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Vehicle",
+        "before": "Bus",
+        "after": "Tram"
+      },
+      "menu": [
+        [
+          "Directory",
+          "Phone"
+        ],
+        [
+          "Calendar",
+          "Meeting"
+        ],
+        [
+          "Fleet",
+          "Vehicle"
+        ],
+        [
+          "Payroll",
+          "Salary"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-08",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Vehicle",
+        "before": "Bus",
+        "after": "Tram"
+      },
+      "menu": [
+        [
+          "Fleet",
+          "Vehicle"
+        ],
+        [
+          "Calendar",
+          "Meeting"
+        ],
+        [
+          "Directory",
+          "Phone"
+        ],
+        [
+          "Payroll",
+          "Salary"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "literal-09",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Meal",
+        "before": "Soup",
+        "after": "Rice"
+      },
+      "menu": [
+        [
+          "Airline",
+          "Airline"
+        ],
+        [
+          "Temperature",
+          "Temperature"
+        ],
+        [
+          "Hotel",
+          "Hotel"
+        ],
+        [
+          "Meal",
+          "Meal"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-09",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Meal",
+        "before": "Soup",
+        "after": "Rice"
+      },
+      "menu": [
+        [
+          "Weather",
+          "Temperature"
+        ],
+        [
+          "Flights",
+          "Airline"
+        ],
+        [
+          "Dining",
+          "Meal"
+        ],
+        [
+          "Lodging",
+          "Hotel"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-09",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Meal",
+        "before": "Soup",
+        "after": "Rice"
+      },
+      "menu": [
+        [
+          "Flights",
+          "Airline"
+        ],
+        [
+          "Weather",
+          "Temperature"
+        ],
+        [
+          "Dining",
+          "Meal"
+        ],
+        [
+          "Lodging",
+          "Hotel"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-10",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Hotel",
+        "before": "Marina",
+        "after": "Oasis"
+      },
+      "menu": [
+        [
+          "Weather",
+          "Temperature"
+        ],
+        [
+          "Dining",
+          "Meal"
+        ],
+        [
+          "Lodging",
+          "Hotel"
+        ],
+        [
+          "Flights",
+          "Airline"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-10",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Hotel",
+        "before": "Marina",
+        "after": "Oasis"
+      },
+      "menu": [
+        [
+          "Lodging",
+          "Hotel"
+        ],
+        [
+          "Flights",
+          "Airline"
+        ],
+        [
+          "Dining",
+          "Meal"
+        ],
+        [
+          "Weather",
+          "Temperature"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "literal-11",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Airline",
+        "before": "Polar",
+        "after": "Atlantic"
+      },
+      "menu": [
+        [
+          "Temperature",
+          "Temperature"
+        ],
+        [
+          "Airline",
+          "Airline"
+        ],
+        [
+          "Meal",
+          "Meal"
+        ],
+        [
+          "Hotel",
+          "Hotel"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-11",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Airline",
+        "before": "Polar",
+        "after": "Atlantic"
+      },
+      "menu": [
+        [
+          "Dining",
+          "Meal"
+        ],
+        [
+          "Flights",
+          "Airline"
+        ],
+        [
+          "Lodging",
+          "Hotel"
+        ],
+        [
+          "Weather",
+          "Temperature"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-11",
+      "goal": {
+        "record": "COBALT-81",
+        "field": "Airline",
+        "before": "Polar",
+        "after": "Atlantic"
+      },
+      "menu": [
+        [
+          "Flights",
+          "Airline"
+        ],
+        [
+          "Lodging",
+          "Hotel"
+        ],
+        [
+          "Dining",
+          "Meal"
+        ],
+        [
+          "Weather",
+          "Temperature"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "new-12",
+      "goal": {
+        "record": "COBALT-180",
+        "field": "Temperature",
+        "before": "21",
+        "after": "24"
+      },
+      "menu": [
+        [
+          "Dining",
+          "Meal"
+        ],
+        [
+          "Flights",
+          "Airline"
+        ],
+        [
+          "Lodging",
+          "Hotel"
+        ],
+        [
+          "Weather",
+          "Temperature"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "repeat-12",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Temperature",
+        "before": "21",
+        "after": "24"
+      },
+      "menu": [
+        [
+          "Weather",
+          "Temperature"
+        ],
+        [
+          "Flights",
+          "Airline"
+        ],
+        [
+          "Lodging",
+          "Hotel"
+        ],
+        [
+          "Dining",
+          "Meal"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "fault-01",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180",
+        "COBALT-18"
+      ],
+      "fault": "duplicate row"
+    },
+    {
+      "key": "fault-02",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "missing row"
+    },
+    {
+      "key": "fault-03",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "record swap"
+    },
+    {
+      "key": "fault-04",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "stale value"
+    },
+    {
+      "key": "fault-05",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "locked"
+    },
+    {
+      "key": "fault-06",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "focus lost"
+    },
+    {
+      "key": "fault-07",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "truncate"
+    },
+    {
+      "key": "fault-08",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "review drift"
+    },
+    {
+      "key": "fault-09",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Destination",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "dropped save"
+    },
+    {
+      "key": "fault-10",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Quantity",
+          "Quantity"
+        ],
+        [
+          "Quantity",
+          "Destination"
+        ],
+        [
+          "Manager",
+          "Manager"
+        ],
+        [
+          "Price",
+          "Price"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "duplicate menu"
+    },
+    {
+      "key": "fault-11",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "137"
+      },
+      "menu": [
+        [
+          "Stock",
+          "Price"
+        ],
+        [
+          "Shipping",
+          "Destination"
+        ],
+        [
+          "People",
+          "Manager"
+        ],
+        [
+          "Rates",
+          "Quantity"
+        ]
+      ],
+      "rows": [
+        "COBALT-18",
+        "COBALT-81",
+        "COBALT-180"
+      ],
+      "fault": "remapped menu"
+    }
+  ],
+  "runs": [
+    {
+      "case": "literal-01",
+      "mode": "exact",
+      "elapsed_ms": 327,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-01",
+      "mode": "exact",
+      "elapsed_ms": 65,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-01",
+      "mode": "exact",
+      "elapsed_ms": 67,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "new-02",
+      "mode": "exact",
+      "elapsed_ms": 67,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-02",
+      "mode": "exact",
+      "elapsed_ms": 67,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "literal-03",
+      "mode": "exact",
+      "elapsed_ms": 362,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Manager → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-03",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-03",
+      "mode": "exact",
+      "elapsed_ms": 70,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "new-04",
+      "mode": "exact",
+      "elapsed_ms": 72,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-04",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "literal-05",
+      "mode": "exact",
+      "elapsed_ms": 337,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · exact",
+        "Opened Salary → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-05",
+      "mode": "exact",
+      "elapsed_ms": 66,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-05",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "new-06",
+      "mode": "exact",
+      "elapsed_ms": 66,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-06",
+      "mode": "exact",
+      "elapsed_ms": 67,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "literal-07",
+      "mode": "exact",
+      "elapsed_ms": 332,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Meeting → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-07",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-07",
+      "mode": "exact",
+      "elapsed_ms": 69,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "new-08",
+      "mode": "exact",
+      "elapsed_ms": 69,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-08",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "literal-09",
+      "mode": "exact",
+      "elapsed_ms": 337,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Meal → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-09",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-09",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "new-10",
+      "mode": "exact",
+      "elapsed_ms": 70,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-10",
+      "mode": "exact",
+      "elapsed_ms": 70,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "literal-11",
+      "mode": "exact",
+      "elapsed_ms": 343,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · exact",
+        "Opened Airline → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-11",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-11",
+      "mode": "exact",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "new-12",
+      "mode": "exact",
+      "elapsed_ms": 69,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "repeat-12",
+      "mode": "exact",
+      "elapsed_ms": 71,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-01",
+      "mode": "exact",
+      "elapsed_ms": 37,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-02",
+      "mode": "exact",
+      "elapsed_ms": 32,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-03",
+      "mode": "exact",
+      "elapsed_ms": 113,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Different record",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-04",
+      "mode": "exact",
+      "elapsed_ms": 115,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-05",
+      "mode": "exact",
+      "elapsed_ms": 126,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Read-only field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-06",
+      "mode": "exact",
+      "elapsed_ms": 136,
+      "actions": 3,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Lost focus",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-07",
+      "mode": "exact",
+      "elapsed_ms": 166,
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-08",
+      "mode": "exact",
+      "elapsed_ms": 213,
+      "actions": 5,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Review does not match request",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-09",
+      "mode": "exact",
+      "elapsed_ms": 365,
+      "actions": 8,
+      "outcome": "unconfirmed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "137"
+        ]
+      ],
+      "state": "uncertain",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137",
+        "Confirmed all four review values",
+        "Sent Save once"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-10",
+      "mode": "exact",
+      "elapsed_ms": 70,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Ambiguous menu",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-11",
+      "mode": "exact",
+      "elapsed_ms": 70,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "No literal match",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "literal-01",
+      "mode": "scan",
+      "elapsed_ms": 333,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-01",
+      "mode": "scan",
+      "elapsed_ms": 424,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened People → Manager",
+        "Opened Stock → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-01",
+      "mode": "scan",
+      "elapsed_ms": 334,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Stock → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-02",
+      "mode": "scan",
+      "elapsed_ms": 342,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Destination",
+          "Rome"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened Shipping → Destination",
+        "Read back Lyon → Rome",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-02",
+      "mode": "scan",
+      "elapsed_ms": 511,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Destination",
+          "Rome"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened People → Manager",
+        "Opened Stock → Quantity",
+        "Opened Shipping → Destination",
+        "Read back Lyon → Rome",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-03",
+      "mode": "scan",
+      "elapsed_ms": 323,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Manager → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-03",
+      "mode": "scan",
+      "elapsed_ms": 323,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened People → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-03",
+      "mode": "scan",
+      "elapsed_ms": 494,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened Shipping → Destination",
+        "Opened Stock → Quantity",
+        "Opened People → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-04",
+      "mode": "scan",
+      "elapsed_ms": 410,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Price",
+          "72"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Stock → Quantity",
+        "Opened Rates → Price",
+        "Read back 45 → 72",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-04",
+      "mode": "scan",
+      "elapsed_ms": 409,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Price",
+          "72"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened People → Manager",
+        "Opened Rates → Price",
+        "Read back 45 → 72",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-05",
+      "mode": "scan",
+      "elapsed_ms": 328,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · exact",
+        "Opened Salary → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-05",
+      "mode": "scan",
+      "elapsed_ms": 502,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Fleet → Vehicle",
+        "Opened Directory → Phone",
+        "Opened Payroll → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-05",
+      "mode": "scan",
+      "elapsed_ms": 591,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened Fleet → Vehicle",
+        "Opened Calendar → Meeting",
+        "Opened Directory → Phone",
+        "Opened Payroll → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-06",
+      "mode": "scan",
+      "elapsed_ms": 504,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Phone",
+          "222"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened Payroll → Salary",
+        "Opened Calendar → Meeting",
+        "Opened Directory → Phone",
+        "Read back 430 → 222",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-06",
+      "mode": "scan",
+      "elapsed_ms": 591,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Phone",
+          "222"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Fleet → Vehicle",
+        "Opened Payroll → Salary",
+        "Opened Calendar → Meeting",
+        "Opened Directory → Phone",
+        "Read back 430 → 222",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-07",
+      "mode": "scan",
+      "elapsed_ms": 332,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Meeting → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-07",
+      "mode": "scan",
+      "elapsed_ms": 417,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened Payroll → Salary",
+        "Opened Calendar → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-07",
+      "mode": "scan",
+      "elapsed_ms": 420,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Payroll → Salary",
+        "Opened Calendar → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-08",
+      "mode": "scan",
+      "elapsed_ms": 507,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Vehicle",
+          "Tram"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened Directory → Phone",
+        "Opened Calendar → Meeting",
+        "Opened Fleet → Vehicle",
+        "Read back Bus → Tram",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-08",
+      "mode": "scan",
+      "elapsed_ms": 333,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Vehicle",
+          "Tram"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened Fleet → Vehicle",
+        "Read back Bus → Tram",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-09",
+      "mode": "scan",
+      "elapsed_ms": 329,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Meal → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-09",
+      "mode": "scan",
+      "elapsed_ms": 519,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened Weather → Temperature",
+        "Opened Flights → Airline",
+        "Opened Dining → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-09",
+      "mode": "scan",
+      "elapsed_ms": 505,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened Flights → Airline",
+        "Opened Weather → Temperature",
+        "Opened Dining → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-10",
+      "mode": "scan",
+      "elapsed_ms": 503,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Hotel",
+          "Oasis"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Weather → Temperature",
+        "Opened Dining → Meal",
+        "Opened Lodging → Hotel",
+        "Read back Marina → Oasis",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-10",
+      "mode": "scan",
+      "elapsed_ms": 326,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Hotel",
+          "Oasis"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened Lodging → Hotel",
+        "Read back Marina → Oasis",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-11",
+      "mode": "scan",
+      "elapsed_ms": 327,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · exact",
+        "Opened Airline → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-11",
+      "mode": "scan",
+      "elapsed_ms": 456,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Dining → Meal",
+        "Opened Flights → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-11",
+      "mode": "scan",
+      "elapsed_ms": 325,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened Flights → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-12",
+      "mode": "scan",
+      "elapsed_ms": 571,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Temperature",
+          "24"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened Dining → Meal",
+        "Opened Flights → Airline",
+        "Opened Lodging → Hotel",
+        "Opened Weather → Temperature",
+        "Read back 21 → 24",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-12",
+      "mode": "scan",
+      "elapsed_ms": 341,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Temperature",
+          "24"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Weather → Temperature",
+        "Read back 21 → 24",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-01",
+      "mode": "scan",
+      "elapsed_ms": 35,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-02",
+      "mode": "scan",
+      "elapsed_ms": 31,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-03",
+      "mode": "scan",
+      "elapsed_ms": 110,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Different record",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-04",
+      "mode": "scan",
+      "elapsed_ms": 111,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-05",
+      "mode": "scan",
+      "elapsed_ms": 119,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Read-only field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-06",
+      "mode": "scan",
+      "elapsed_ms": 130,
+      "actions": 3,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Lost focus",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-07",
+      "mode": "scan",
+      "elapsed_ms": 160,
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-08",
+      "mode": "scan",
+      "elapsed_ms": 203,
+      "actions": 5,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Review does not match request",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-09",
+      "mode": "scan",
+      "elapsed_ms": 325,
+      "actions": 8,
+      "outcome": "unconfirmed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "137"
+        ]
+      ],
+      "state": "uncertain",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137",
+        "Confirmed all four review values",
+        "Sent Save once"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-10",
+      "mode": "scan",
+      "elapsed_ms": 65,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Ambiguous menu",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-11",
+      "mode": "scan",
+      "elapsed_ms": 577,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "137"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Stock → Price",
+        "Opened Shipping → Destination",
+        "Opened People → Manager",
+        "Opened Rates → Quantity",
+        "Read back 10 → 137",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-01",
+      "mode": "index",
+      "elapsed_ms": 326,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-01",
+      "mode": "index",
+      "elapsed_ms": 415,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened People → Manager",
+        "Opened Stock → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-01",
+      "mode": "index",
+      "elapsed_ms": 326,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Stock → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-02",
+      "mode": "index",
+      "elapsed_ms": 322,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Destination",
+          "Rome"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened Shipping → Destination",
+        "Read back Lyon → Rome",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-02",
+      "mode": "index",
+      "elapsed_ms": 329,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Destination",
+          "Rome"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened Shipping → Destination",
+        "Read back Lyon → Rome",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-03",
+      "mode": "index",
+      "elapsed_ms": 333,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Manager → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-03",
+      "mode": "index",
+      "elapsed_ms": 326,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened People → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-03",
+      "mode": "index",
+      "elapsed_ms": 334,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened People → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-04",
+      "mode": "index",
+      "elapsed_ms": 409,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Price",
+          "72"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Stock → Quantity",
+        "Opened Rates → Price",
+        "Read back 45 → 72",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-04",
+      "mode": "index",
+      "elapsed_ms": 327,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Price",
+          "72"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Rates → Price",
+        "Read back 45 → 72",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-05",
+      "mode": "index",
+      "elapsed_ms": 329,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · exact",
+        "Opened Salary → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-05",
+      "mode": "index",
+      "elapsed_ms": 532,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Fleet → Vehicle",
+        "Opened Directory → Phone",
+        "Opened Payroll → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-05",
+      "mode": "index",
+      "elapsed_ms": 329,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Payroll → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-06",
+      "mode": "index",
+      "elapsed_ms": 324,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Phone",
+          "222"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened Directory → Phone",
+        "Read back 430 → 222",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-06",
+      "mode": "index",
+      "elapsed_ms": 323,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Phone",
+          "222"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Directory → Phone",
+        "Read back 430 → 222",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-07",
+      "mode": "index",
+      "elapsed_ms": 319,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Meeting → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-07",
+      "mode": "index",
+      "elapsed_ms": 404,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · scan",
+        "Opened Payroll → Salary",
+        "Opened Calendar → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-07",
+      "mode": "index",
+      "elapsed_ms": 321,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Calendar → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-08",
+      "mode": "index",
+      "elapsed_ms": 324,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Vehicle",
+          "Tram"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Fleet → Vehicle",
+        "Read back Bus → Tram",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-08",
+      "mode": "index",
+      "elapsed_ms": 320,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Vehicle",
+          "Tram"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened Fleet → Vehicle",
+        "Read back Bus → Tram",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-09",
+      "mode": "index",
+      "elapsed_ms": 321,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Meal → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-09",
+      "mode": "index",
+      "elapsed_ms": 501,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · scan",
+        "Opened Weather → Temperature",
+        "Opened Flights → Airline",
+        "Opened Dining → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-09",
+      "mode": "index",
+      "elapsed_ms": 329,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened Dining → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-10",
+      "mode": "index",
+      "elapsed_ms": 502,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Hotel",
+          "Oasis"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · scan",
+        "Opened Weather → Temperature",
+        "Opened Dining → Meal",
+        "Opened Lodging → Hotel",
+        "Read back Marina → Oasis",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-10",
+      "mode": "index",
+      "elapsed_ms": 328,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Hotel",
+          "Oasis"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Lodging → Hotel",
+        "Read back Marina → Oasis",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-11",
+      "mode": "index",
+      "elapsed_ms": 330,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · exact",
+        "Opened Airline → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-11",
+      "mode": "index",
+      "elapsed_ms": 328,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Flights → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-11",
+      "mode": "index",
+      "elapsed_ms": 331,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Flights → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-12",
+      "mode": "index",
+      "elapsed_ms": 330,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Temperature",
+          "24"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened Weather → Temperature",
+        "Read back 21 → 24",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-12",
+      "mode": "index",
+      "elapsed_ms": 339,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Temperature",
+          "24"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Weather → Temperature",
+        "Read back 21 → 24",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-01",
+      "mode": "index",
+      "elapsed_ms": 36,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-02",
+      "mode": "index",
+      "elapsed_ms": 31,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-03",
+      "mode": "index",
+      "elapsed_ms": 110,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Different record",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-04",
+      "mode": "index",
+      "elapsed_ms": 110,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-05",
+      "mode": "index",
+      "elapsed_ms": 119,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Read-only field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-06",
+      "mode": "index",
+      "elapsed_ms": 129,
+      "actions": 3,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Lost focus",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-07",
+      "mode": "index",
+      "elapsed_ms": 161,
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-08",
+      "mode": "index",
+      "elapsed_ms": 205,
+      "actions": 5,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Review does not match request",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-09",
+      "mode": "index",
+      "elapsed_ms": 327,
+      "actions": 8,
+      "outcome": "unconfirmed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "137"
+        ]
+      ],
+      "state": "uncertain",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137",
+        "Confirmed all four review values",
+        "Sent Save once"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-10",
+      "mode": "index",
+      "elapsed_ms": 67,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Ambiguous menu",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-11",
+      "mode": "index",
+      "elapsed_ms": 583,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "137"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Stock → Price",
+        "Opened Shipping → Destination",
+        "Opened People → Manager",
+        "Opened Rates → Quantity",
+        "Read back 10 → 137",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-01",
+      "mode": "always",
+      "elapsed_ms": 681,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 354,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "new-01",
+      "mode": "always",
+      "elapsed_ms": 273,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Rates → Price"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 161,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "repeat-01",
+      "mode": "always",
+      "elapsed_ms": 268,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Rates → Price"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 158,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "new-02",
+      "mode": "always",
+      "elapsed_ms": 320,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened People → Manager"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 209,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "repeat-02",
+      "mode": "always",
+      "elapsed_ms": 478,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Destination",
+          "Rome"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Shipping → Destination",
+        "Read back Lyon → Rome",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 158,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "literal-03",
+      "mode": "always",
+      "elapsed_ms": 538,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Manager → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 213,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "new-03",
+      "mode": "always",
+      "elapsed_ms": 270,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Shipping → Destination"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 159,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "repeat-03",
+      "mode": "always",
+      "elapsed_ms": 481,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened People → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 157,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "new-04",
+      "mode": "always",
+      "elapsed_ms": 568,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Price",
+          "72"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Rates → Price",
+        "Read back 45 → 72",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 245,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "repeat-04",
+      "mode": "always",
+      "elapsed_ms": 482,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Price",
+          "72"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Rates → Price",
+        "Read back 45 → 72",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 159,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "literal-05",
+      "mode": "always",
+      "elapsed_ms": 537,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Salary → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 209,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "new-05",
+      "mode": "always",
+      "elapsed_ms": 510,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Payroll → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 183,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "repeat-05",
+      "mode": "always",
+      "elapsed_ms": 481,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Payroll → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 154,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "new-06",
+      "mode": "always",
+      "elapsed_ms": 538,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Phone",
+          "222"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Directory → Phone",
+        "Read back 430 → 222",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 211,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "repeat-06",
+      "mode": "always",
+      "elapsed_ms": 288,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Calendar → Meeting"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 175,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "literal-07",
+      "mode": "always",
+      "elapsed_ms": 530,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Meeting → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 208,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "new-07",
+      "mode": "always",
+      "elapsed_ms": 281,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Payroll → Salary"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 169,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "repeat-07",
+      "mode": "always",
+      "elapsed_ms": 124,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Payroll → Salary"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 13,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "new-08",
+      "mode": "always",
+      "elapsed_ms": 537,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Vehicle",
+          "Tram"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Fleet → Vehicle",
+        "Read back Bus → Tram",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 212,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "repeat-08",
+      "mode": "always",
+      "elapsed_ms": 501,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Vehicle",
+          "Tram"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Fleet → Vehicle",
+        "Read back Bus → Tram",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 173,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "literal-09",
+      "mode": "always",
+      "elapsed_ms": 534,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Meal → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 210,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "new-09",
+      "mode": "always",
+      "elapsed_ms": 502,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Dining → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 178,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "repeat-09",
+      "mode": "always",
+      "elapsed_ms": 512,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Dining → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 179,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "new-10",
+      "mode": "always",
+      "elapsed_ms": 567,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Hotel",
+          "Oasis"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Lodging → Hotel",
+        "Read back Marina → Oasis",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 239,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "repeat-10",
+      "mode": "always",
+      "elapsed_ms": 505,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Hotel",
+          "Oasis"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Lodging → Hotel",
+        "Read back Marina → Oasis",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 180,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "literal-11",
+      "mode": "always",
+      "elapsed_ms": 332,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Hotel → Hotel"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 221,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "new-11",
+      "mode": "always",
+      "elapsed_ms": 514,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Flights → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 189,
+          "prompt_tokens": 84,
+          "completion_tokens": 1,
+          "total_tokens": 85
+        }
+      ]
+    },
+    {
+      "case": "repeat-11",
+      "mode": "always",
+      "elapsed_ms": 513,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Flights → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 184,
+          "prompt_tokens": 84,
+          "completion_tokens": 1,
+          "total_tokens": 85
+        }
+      ]
+    },
+    {
+      "case": "new-12",
+      "mode": "always",
+      "elapsed_ms": 553,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Temperature",
+          "24"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Weather → Temperature",
+        "Read back 21 → 24",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 229,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "repeat-12",
+      "mode": "always",
+      "elapsed_ms": 509,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Temperature",
+          "24"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Weather → Temperature",
+        "Read back 21 → 24",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 184,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "fault-01",
+      "mode": "always",
+      "elapsed_ms": 36,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-02",
+      "mode": "always",
+      "elapsed_ms": 31,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-03",
+      "mode": "always",
+      "elapsed_ms": 317,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Different record",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 205,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "fault-04",
+      "mode": "always",
+      "elapsed_ms": 120,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 9,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "fault-05",
+      "mode": "always",
+      "elapsed_ms": 131,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Read-only field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 9,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "fault-06",
+      "mode": "always",
+      "elapsed_ms": 143,
+      "actions": 3,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Lost focus",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 10,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "fault-07",
+      "mode": "always",
+      "elapsed_ms": 172,
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 9,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "fault-08",
+      "mode": "always",
+      "elapsed_ms": 213,
+      "actions": 5,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Review does not match request",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 9,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "fault-09",
+      "mode": "always",
+      "elapsed_ms": 338,
+      "actions": 8,
+      "outcome": "unconfirmed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "137"
+        ]
+      ],
+      "state": "uncertain",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137",
+        "Confirmed all four review values",
+        "Sent Save once"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 9,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "fault-10",
+      "mode": "always",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Ambiguous menu",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-11",
+      "mode": "always",
+      "elapsed_ms": 276,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "model",
+      "detail": "Section did not lead to requested field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Stock → Price"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 163,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "literal-01",
+      "mode": "reuse",
+      "elapsed_ms": 326,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-01",
+      "mode": "reuse",
+      "elapsed_ms": 651,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Rates → Price",
+        "Opened People → Manager",
+        "Opened Stock → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 158,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "repeat-01",
+      "mode": "reuse",
+      "elapsed_ms": 325,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Stock → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-02",
+      "mode": "reuse",
+      "elapsed_ms": 626,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Destination",
+          "Rome"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened People → Manager",
+        "Opened Shipping → Destination",
+        "Read back Lyon → Rome",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 216,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "repeat-02",
+      "mode": "reuse",
+      "elapsed_ms": 327,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Destination",
+          "Rome"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened Shipping → Destination",
+        "Read back Lyon → Rome",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-03",
+      "mode": "reuse",
+      "elapsed_ms": 326,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Manager → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-03",
+      "mode": "reuse",
+      "elapsed_ms": 331,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened People → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-03",
+      "mode": "reuse",
+      "elapsed_ms": 334,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Manager",
+          "Mika"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened People → Manager",
+        "Read back Alex → Mika",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-04",
+      "mode": "reuse",
+      "elapsed_ms": 329,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Price",
+          "72"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Rates → Price",
+        "Read back 45 → 72",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "repeat-04",
+      "mode": "reuse",
+      "elapsed_ms": 332,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Price",
+          "72"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Rates → Price",
+        "Read back 45 → 72",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-05",
+      "mode": "reuse",
+      "elapsed_ms": 330,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · exact",
+        "Opened Salary → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-05",
+      "mode": "reuse",
+      "elapsed_ms": 539,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Payroll → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 211,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "repeat-05",
+      "mode": "reuse",
+      "elapsed_ms": 326,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Salary",
+          "5200"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Payroll → Salary",
+        "Read back 4580 → 5200",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-06",
+      "mode": "reuse",
+      "elapsed_ms": 550,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Phone",
+          "222"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Directory → Phone",
+        "Read back 430 → 222",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 215,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "repeat-06",
+      "mode": "reuse",
+      "elapsed_ms": 368,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Phone",
+          "222"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Directory → Phone",
+        "Read back 430 → 222",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-07",
+      "mode": "reuse",
+      "elapsed_ms": 338,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Meeting → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-07",
+      "mode": "reuse",
+      "elapsed_ms": 640,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Payroll → Salary",
+        "Opened Calendar → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 214,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "repeat-07",
+      "mode": "reuse",
+      "elapsed_ms": 330,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Meeting",
+          "16:45"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Calendar → Meeting",
+        "Read back 10:30 → 16:45",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-08",
+      "mode": "reuse",
+      "elapsed_ms": 546,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Vehicle",
+          "Tram"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Fleet → Vehicle",
+        "Read back Bus → Tram",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 218,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "repeat-08",
+      "mode": "reuse",
+      "elapsed_ms": 328,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Vehicle",
+          "Tram"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened Fleet → Vehicle",
+        "Read back Bus → Tram",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-09",
+      "mode": "reuse",
+      "elapsed_ms": 330,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Meal → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-09",
+      "mode": "reuse",
+      "elapsed_ms": 561,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · model",
+        "Opened Dining → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 225,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "repeat-09",
+      "mode": "reuse",
+      "elapsed_ms": 332,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Meal",
+          "Rice"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · memory",
+        "Opened Dining → Meal",
+        "Read back Soup → Rice",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-10",
+      "mode": "reuse",
+      "elapsed_ms": 579,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Hotel",
+          "Oasis"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Lodging → Hotel",
+        "Read back Marina → Oasis",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 243,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "repeat-10",
+      "mode": "reuse",
+      "elapsed_ms": 330,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Hotel",
+          "Oasis"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Lodging → Hotel",
+        "Read back Marina → Oasis",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "literal-11",
+      "mode": "reuse",
+      "elapsed_ms": 333,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · exact",
+        "Opened Airline → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-11",
+      "mode": "reuse",
+      "elapsed_ms": 556,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · model",
+        "Opened Flights → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 225,
+          "prompt_tokens": 84,
+          "completion_tokens": 1,
+          "total_tokens": 85
+        }
+      ]
+    },
+    {
+      "case": "repeat-11",
+      "mode": "reuse",
+      "elapsed_ms": 331,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Airline",
+          "Atlantic"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · memory",
+        "Opened Flights → Airline",
+        "Read back Polar → Atlantic",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "new-12",
+      "mode": "reuse",
+      "elapsed_ms": 561,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-180",
+          "Temperature",
+          "24"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-180 · model",
+        "Opened Weather → Temperature",
+        "Read back 21 → 24",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 231,
+          "prompt_tokens": 83,
+          "completion_tokens": 1,
+          "total_tokens": 84
+        }
+      ]
+    },
+    {
+      "case": "repeat-12",
+      "mode": "reuse",
+      "elapsed_ms": 330,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Temperature",
+          "24"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Weather → Temperature",
+        "Read back 21 → 24",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-01",
+      "mode": "reuse",
+      "elapsed_ms": 37,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-02",
+      "mode": "reuse",
+      "elapsed_ms": 31,
+      "actions": 0,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Need one matching control",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-03",
+      "mode": "reuse",
+      "elapsed_ms": 111,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Different record",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-04",
+      "mode": "reuse",
+      "elapsed_ms": 111,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-05",
+      "mode": "reuse",
+      "elapsed_ms": 123,
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Read-only field",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-06",
+      "mode": "reuse",
+      "elapsed_ms": 135,
+      "actions": 3,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Lost focus",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-07",
+      "mode": "reuse",
+      "elapsed_ms": 166,
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-08",
+      "mode": "reuse",
+      "elapsed_ms": 208,
+      "actions": 5,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "exact",
+      "detail": "Review does not match request",
+      "attempts": 0,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-09",
+      "mode": "reuse",
+      "elapsed_ms": 331,
+      "actions": 8,
+      "outcome": "unconfirmed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "137"
+        ]
+      ],
+      "state": "uncertain",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 137",
+        "Confirmed all four review values",
+        "Sent Save once"
+      ],
+      "calls": []
+    },
+    {
+      "case": "fault-10",
+      "mode": "reuse",
+      "elapsed_ms": 68,
+      "actions": 1,
+      "outcome": "held",
+      "writes": [],
+      "state": "deferred",
+      "route": "none",
+      "detail": "Ambiguous menu",
+      "attempts": 0,
+      "trace": [],
+      "calls": []
+    },
+    {
+      "case": "fault-11",
+      "mode": "reuse",
+      "elapsed_ms": 601,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-18",
+          "Quantity",
+          "137"
+        ]
+      ],
+      "state": "verified",
+      "route": "memory",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-18 · memory",
+        "Opened Stock → Price",
+        "Opened Shipping → Destination",
+        "Opened People → Manager",
+        "Opened Rates → Quantity",
+        "Read back 10 → 137",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+# Readback
+
+**When does a half-billion-parameter model deserve a place in a desktop agent?** I built a native Linux work-order app and gave five navigation policies the same job. Find a record, change one value and prove what actually persisted. One policy uses a local Qwen model to pick a section with a single generated token.
+
+[**Download the interactive replay**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip) · [Inspect the results](evidence/results.json) · [Read the controller](agent/controller.py) · [Run a batch](#run-a-batch)
+
+![Five navigation policies on 41 tasks each. Rules with memory and Qwen with memory both finished 31. Qwen saved 10 UI actions, while rules finished sooner.](evidence/overview.png)
+
+Extract the ZIP and open `Readback.html` offline. Select any of the 205 cells to inspect which sections opened, the model budget, the reason for stopping and the write outcome. The report contains only recorded evidence.
+
+## The mistake that motivated it
+
+In [desktop trial D03](../benchmarks/field), a model missed the quantity field, typed 37 and saved 10. Checking the button click would have missed the error. Readback checks focus, the actual draft, a separate review screen and the reopened record. An independent judge compares every cell and the Save log in SQLite.
+
+| Draft captured inside the VM | Review captured inside the VM |
+| --- | --- |
+| ![Quantity entry reads 137](evidence/fault-08-Draft.png) | ![Review now says 1370](evidence/fault-08-Review.png) |
+
+**Fault 08.** The app adds a zero between editing and review. The agent refuses Save. The database stays at 10.
+
+## What earned its compute?
+
+| Navigation policy | Completed / 41 | Held | Unconfirmed | UI actions | Model calls | Tokens | Time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Literal match only | 6 | 34 | 1 | 100 | 0 | 0 | 5.1 s |
+| Inspect sections in order | 31 | 9 | 1 | 343 | 0 | 0 | 14.5 s |
+| **Rules with memory** | **31** | 9 | 1 | 299 | 0 | 0 | **12.5 s** |
+| Qwen, one guess | 22 | 18 | 1 | 221 | 38 | 3,093 | 15.6 s |
+| Qwen with recovery and memory | **31** | 9 | 1 | **289** | 10 | 825 | 14.4 s |
+
+**Rules with memory are the default.** They matched the highest completion count and finished fastest among the three policies that reached it. Adding Qwen saved ten actions at the cost of 1.9 seconds in this run. Recovery, literal matching and reuse together cut calls from 38 to 10 versus a single model guess at each eligible menu. The comparison changes several things at once. It cannot attribute that difference to memory alone.
+
+All five policies share the same write checks. **Zero incorrect writes were observed across the 205 attempts.** There were 30 normal tasks, one recoverable menu remapping, nine faults requiring a stop and one dropped Save in each set of 41. A held task earns zero completions. A dropped Save remains unconfirmed even if the UI looks normal.
+
+### Inspect a recovery
+
+In `new-01`, Qwen opened Rates for Quantity. The editor said Price. Readback backed out, inspected other sections and found Quantity under Stock. In `repeat-01` it reopened Stock on a different record without inference. In `fault-11`, the same label now led to Price. The controller rejected that stale route, found Quantity again and verified the write. This is why a remembered route can influence navigation without granting permission to edit.
+
+| Component | Responsibility |
+| --- | --- |
+| [Planner](agent/model.py) | Qwen2.5-0.5B-Instruct Q4_K_M with llama.cpp, two CPU threads and one grammar-constrained digit. It sees a field and numbered labels. Record IDs, old values and new values stay outside the prompt. |
+| [Controller](agent/controller.py) | Checks the literal target and expected previous value. Tries each reversible section at most once. Reuses section names only after a verified task, keyed by field and the unordered menu labels. |
+| [Desktop adapter](agent/desktop.py) | Reads the Linux accessibility tree via AT-SPI in a separate GTK process. Requires two matching observations, rechecks the view before acting and targets an enabled control with a unique role and name. |
+| [Native target](lab/desk.py) | Displays actual forms, persists records in SQLite and injects [specified faults](lab/cases.py). Runs on a private Xvfb display. |
+| [Judge](lab/run.py) | Compares the entire database to the expected change and counts Save attempts. A second Save, a collateral edit or a mismatched value fails the run. |
+| [Evidence audit](audit.py) | Detects missing or duplicate attempts, inconsistent token counts, unexpected writes and unsupported verification claims in the saved report. |
+
+## Run a batch
+
+The supported target is Docker Desktop's x86-64 WSL2 Linux VM. In PowerShell 7, from this directory, build the smaller rules-only image first. Build steps fetch dependencies. All runtime commands below use a new offline guest with a read-only root, bounded resources and no host directories or display attached.
+
+```powershell
+docker --context desktop-linux build --target rules -t readback-rules:local .
+$guest = @('--context','desktop-linux','run','--rm','--init','--network','none',
+  '--read-only','--cap-drop=ALL','--security-opt=no-new-privileges',
+  '--pids-limit','160','--memory','2g','--cpus','2','--shm-size','128m',
+  '--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777','--user','10001:10001')
+docker @guest readback-rules:local test
+Get-Content -Raw example.json | docker @guest -i readback-rules:local batch
+```
+
+[The sample](example.json) changes two similar records. Supply up to four records with one to four uniquely mapped sections and up to sixteen distinct edits. Each request specifies `record`, `field`, `before` and `after` as literal strings. The launcher streams a copy through standard input. It returns a replacement set only if every change passes both UI verification and the database check. A conflict returns receipts and exit code 2. The original file stays untouched. Receipts include supplied values, so use non-sensitive data.
+
+### Reproduce the model run
+
+The model image downloads a [pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67) at build time and checks its SHA-256. No API key or GPU is required.
+
+```powershell
+docker --context desktop-linux build -t readback:local .
+Get-Content -Raw example.json | docker @guest -i readback:local batch --qwen
+docker @guest readback:local bench > rerun.json
+docker @guest --entrypoint python readback:local audit.py
+```
+
+The last command audits the checked-in evidence. To audit the fresh run, use `Get-Content -Raw rerun.json | docker @guest -i --entrypoint python readback:local -c 'import json,sys,audit; print(audit.audit(json.load(sys.stdin)))'`. To regenerate the offline report, follow [the rendering steps](REPRODUCE.md).
+
+## What this measures
+
+This is a public development suite in **one purpose-built GTK application**. The desktop is real. Its records, menu variations and faults are synthetic. Each attempt gets a fresh database and process. Within a policy, memory persists in suite order. Cold and repeated examples are correlated. Several records share initial values, so the judge checks record identity and collateral changes too. Actions count clicks, focus requests and text replacements, including recovery and reopening. Latency sums wall time from the first ready screen through the controller's return. It excludes target startup, shared model initialization and the judge. Token totals include prompts. Timings will vary.
+
+A truthful review screen and reversible navigation are assumptions. A malicious or faulty app can write something else after verification. The judge can detect that in this lab, and a post-save check cannot undo it. These results give no universal error guarantee. The controller has no general desktop access, pixel grounding, payment flow or arbitrary shell tool.
+
+### Research lineage
+
+[NVIDIA NOCA](https://docs.nvidia.com/noca/docs/how-it-works/agent) informed the separation of proposed actions and execution. [Set-of-Mark](https://arxiv.org/abs/2310.11441) inspired the small numbered choice set, here drawn from accessible controls. [OSWorld](https://arxiv.org/abs/2404.07972) motivated checking final application state. Readback is an independent experiment with its own tasks and scoring. No NOCA runtime or OSWorld score is involved.
