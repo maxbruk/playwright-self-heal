@@ -32,7 +32,22 @@ In [desktop trial D03](../benchmarks/field), a model missed the quantity field, 
 
 All five policies share the same write checks. **Zero incorrect writes were observed across the 205 attempts.** There were 30 normal tasks, one recoverable menu remapping, nine faults requiring a stop and one dropped Save in each set of 41. A held task earns zero completions. A dropped Save remains unconfirmed even if the UI looks normal.
 
-### Inspect a recovery
+## Can Qwen find a field when the menu moves?
+
+![Cold-start test with each answer in every position. Qwen got 29 of 48 first choices correct, but only three fields were correct in all four rotations.](evidence/positions.svg)
+
+After freezing the [controller and prompt at 886dc98](https://github.com/maxbruk/playwright-self-heal/tree/886dc982522a71a9edae55134dabbd3528fe21c8/readback/agent), I introduced twelve new field-to-section pairs across three menus. Each correct section appeared once in each of four positions. Both policies started every task without route memory. Their execution order alternated. All 96 trials used the same GTK application as the development suite.
+
+| Cold policy | Correct first choice | Completed | UI actions | Tokens | Time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Inspect in menu order | 12 / 48 | 48 / 48 | 528 | 0 | 21.8 s |
+| Qwen then inspect remaining sections | 29 / 48 | 48 / 48 | 470 | 3,888 | 28.1 s |
+
+**An early hit and a reliable edit are different measurements.** Qwen found Technician, Paper size and Brightness immediately in all four positions. For Author, it succeeded immediately only in the first and third positions. It saved 58 UI actions in total and added 6.3 seconds. The rotations share the same twelve intents, so these 48 menus tell us about order sensitivity in one application.
+
+[Inspect every trace](evidence/rotation.json) · [Check the paired results](positions.py) · [Read the new tasks](lab/rotation.py)
+
+### Inspect a recovery in the original 41 tasks
 
 In `new-01`, Qwen opened Rates for Quantity. The editor said Price. Readback backed out, inspected other sections and found Quantity under Stock. In `repeat-01` it reopened Stock on a different record without inference. In `fault-11`, the same label now led to Price. The controller rejected that stale route, found Quantity again and verified the write. This is why a remembered route can influence navigation without granting permission to edit.
 

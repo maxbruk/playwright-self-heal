@@ -58,6 +58,14 @@ def main() -> None:
         page.set_viewport_size({"width": 390, "height": 840})
         assert page.evaluate("document.documentElement.scrollWidth <= 390")
         assert not errors, errors
+        page.set_viewport_size({"width": 1040, "height": 538})
+        page.goto(Path("evidence/positions.svg").resolve().as_uri())
+        assert page.locator("svg text").count() > 60
+        for node in page.locator("svg text").all():
+            bounds = node.bounding_box()
+            assert bounds
+            assert bounds["x"] >= 0
+            assert bounds["x"] + bounds["width"] <= 1040
         chrome.close()
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:

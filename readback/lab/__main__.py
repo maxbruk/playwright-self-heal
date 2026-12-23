@@ -58,7 +58,7 @@ def main() -> None:
         "-screen 0 760x460x24 -nolisten tcp",
         *args,
     ]
-    if sys.argv[1:2] in (["batch"], ["bench"]):
+    if sys.argv[1:2] in (["batch"], ["bench"], ["rotate"]):
         result = subprocess.run(command, stdout=subprocess.PIPE, check=False)
         for line in result.stdout.splitlines():
             if line.startswith(b"BATCH "):

@@ -11,4 +11,6 @@
 !agent/*.py
 !evidence
 !evidence/results.json
+!evidence/rotation.json
+!evidence/positions.svg
 !evidence/*.png

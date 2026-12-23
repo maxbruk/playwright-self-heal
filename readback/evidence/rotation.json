@@ -1,0 +1,4682 @@
+{
+  "controller": "886dc982522a71a9edae55134dabbd3528fe21c8",
+  "cases": [
+    {
+      "key": "P1-F1-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Author",
+        "before": "Austen",
+        "after": "Orwell"
+      },
+      "menu": [
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F1-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Author",
+        "before": "Austen",
+        "after": "Orwell"
+      },
+      "menu": [
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F1-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Author",
+        "before": "Austen",
+        "after": "Orwell"
+      },
+      "menu": [
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F1-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Author",
+        "before": "Austen",
+        "after": "Orwell"
+      },
+      "menu": [
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F2-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Microphone",
+        "before": "Ribbon",
+        "after": "Condenser"
+      },
+      "menu": [
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F2-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Microphone",
+        "before": "Ribbon",
+        "after": "Condenser"
+      },
+      "menu": [
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F2-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Microphone",
+        "before": "Ribbon",
+        "after": "Condenser"
+      },
+      "menu": [
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F2-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Microphone",
+        "before": "Ribbon",
+        "after": "Condenser"
+      },
+      "menu": [
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F3-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Seat",
+        "before": "A12",
+        "after": "B09"
+      },
+      "menu": [
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F3-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Seat",
+        "before": "A12",
+        "after": "B09"
+      },
+      "menu": [
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F3-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Seat",
+        "before": "A12",
+        "after": "B09"
+      },
+      "menu": [
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F3-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Seat",
+        "before": "A12",
+        "after": "B09"
+      },
+      "menu": [
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F4-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Painting",
+        "before": "Meadow",
+        "after": "Dawn"
+      },
+      "menu": [
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F4-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Painting",
+        "before": "Meadow",
+        "after": "Dawn"
+      },
+      "menu": [
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F4-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Painting",
+        "before": "Meadow",
+        "after": "Dawn"
+      },
+      "menu": [
+        [
+          "Theater",
+          "Seat"
+        ],
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P1-F4-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Painting",
+        "before": "Meadow",
+        "after": "Dawn"
+      },
+      "menu": [
+        [
+          "Gallery",
+          "Painting"
+        ],
+        [
+          "Library",
+          "Author"
+        ],
+        [
+          "Studio",
+          "Microphone"
+        ],
+        [
+          "Theater",
+          "Seat"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F1-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Badge",
+        "before": "B-61",
+        "after": "A-91"
+      },
+      "menu": [
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F1-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Badge",
+        "before": "B-61",
+        "after": "A-91"
+      },
+      "menu": [
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F1-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Badge",
+        "before": "B-61",
+        "after": "A-91"
+      },
+      "menu": [
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F1-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Badge",
+        "before": "B-61",
+        "after": "A-91"
+      },
+      "menu": [
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F2-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Recipe",
+        "before": "Rye",
+        "after": "Spelt"
+      },
+      "menu": [
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F2-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Recipe",
+        "before": "Rye",
+        "after": "Spelt"
+      },
+      "menu": [
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F2-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Recipe",
+        "before": "Rye",
+        "after": "Spelt"
+      },
+      "menu": [
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F2-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Recipe",
+        "before": "Rye",
+        "after": "Spelt"
+      },
+      "menu": [
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F3-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Technician",
+        "before": "Lee",
+        "after": "Kai"
+      },
+      "menu": [
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F3-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Technician",
+        "before": "Lee",
+        "after": "Kai"
+      },
+      "menu": [
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F3-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Technician",
+        "before": "Lee",
+        "after": "Kai"
+      },
+      "menu": [
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F3-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Technician",
+        "before": "Lee",
+        "after": "Kai"
+      },
+      "menu": [
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F4-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "License plate",
+        "before": "MN35",
+        "after": "NM53"
+      },
+      "menu": [
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F4-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "License plate",
+        "before": "MN35",
+        "after": "NM53"
+      },
+      "menu": [
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F4-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "License plate",
+        "before": "MN35",
+        "after": "NM53"
+      },
+      "menu": [
+        [
+          "Repairs",
+          "Technician"
+        ],
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P2-F4-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "License plate",
+        "before": "MN35",
+        "after": "NM53"
+      },
+      "menu": [
+        [
+          "Parking",
+          "License plate"
+        ],
+        [
+          "Security",
+          "Badge"
+        ],
+        [
+          "Kitchen",
+          "Recipe"
+        ],
+        [
+          "Repairs",
+          "Technician"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F1-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Paper size",
+        "before": "A4",
+        "after": "A3"
+      },
+      "menu": [
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F1-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Paper size",
+        "before": "A4",
+        "after": "A3"
+      },
+      "menu": [
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F1-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Paper size",
+        "before": "A4",
+        "after": "A3"
+      },
+      "menu": [
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F1-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Paper size",
+        "before": "A4",
+        "after": "A3"
+      },
+      "menu": [
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F2-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Volume",
+        "before": "27",
+        "after": "51"
+      },
+      "menu": [
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F2-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Volume",
+        "before": "27",
+        "after": "51"
+      },
+      "menu": [
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F2-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Volume",
+        "before": "27",
+        "after": "51"
+      },
+      "menu": [
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F2-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Volume",
+        "before": "27",
+        "after": "51"
+      },
+      "menu": [
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F3-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Brightness",
+        "before": "36",
+        "after": "39"
+      },
+      "menu": [
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F3-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Brightness",
+        "before": "36",
+        "after": "39"
+      },
+      "menu": [
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F3-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Brightness",
+        "before": "36",
+        "after": "39"
+      },
+      "menu": [
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F3-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Brightness",
+        "before": "36",
+        "after": "39"
+      },
+      "menu": [
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F4-R1",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Locale",
+        "before": "en-GB",
+        "after": "fr-FR"
+      },
+      "menu": [
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F4-R2",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Locale",
+        "before": "en-GB",
+        "after": "fr-FR"
+      },
+      "menu": [
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F4-R3",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Locale",
+        "before": "en-GB",
+        "after": "fr-FR"
+      },
+      "menu": [
+        [
+          "Display",
+          "Brightness"
+        ],
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    },
+    {
+      "key": "P3-F4-R4",
+      "goal": {
+        "record": "UNIT-76",
+        "field": "Locale",
+        "before": "en-GB",
+        "after": "fr-FR"
+      },
+      "menu": [
+        [
+          "Language",
+          "Locale"
+        ],
+        [
+          "Printing",
+          "Paper size"
+        ],
+        [
+          "Sound",
+          "Volume"
+        ],
+        [
+          "Display",
+          "Brightness"
+        ]
+      ],
+      "rows": [
+        "UNIT-67",
+        "UNIT-76",
+        "UNIT-760"
+      ],
+      "fault": "none"
+    }
+  ],
+  "runs": [
+    {
+      "case": "P1-F1-R1",
+      "mode": "reuse",
+      "elapsed_ms": 667,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Author",
+          "Orwell"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Library → Author",
+        "Read back Austen → Orwell",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 344,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F1-R1",
+      "mode": "index",
+      "elapsed_ms": 319,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Author",
+          "Orwell"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Library → Author",
+        "Read back Austen → Orwell",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F1-R2",
+      "mode": "index",
+      "elapsed_ms": 583,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Author",
+          "Orwell"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Studio → Microphone",
+        "Opened Theater → Seat",
+        "Opened Gallery → Painting",
+        "Opened Library → Author",
+        "Read back Austen → Orwell",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F1-R2",
+      "mode": "reuse",
+      "elapsed_ms": 756,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Author",
+          "Orwell"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Gallery → Painting",
+        "Opened Studio → Microphone",
+        "Opened Theater → Seat",
+        "Opened Library → Author",
+        "Read back Austen → Orwell",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 171,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F1-R3",
+      "mode": "reuse",
+      "elapsed_ms": 489,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Author",
+          "Orwell"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Library → Author",
+        "Read back Austen → Orwell",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 166,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F1-R3",
+      "mode": "index",
+      "elapsed_ms": 495,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Author",
+          "Orwell"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Theater → Seat",
+        "Opened Gallery → Painting",
+        "Opened Library → Author",
+        "Read back Austen → Orwell",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F1-R4",
+      "mode": "index",
+      "elapsed_ms": 420,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Author",
+          "Orwell"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Gallery → Painting",
+        "Opened Library → Author",
+        "Read back Austen → Orwell",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F1-R4",
+      "mode": "reuse",
+      "elapsed_ms": 580,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Author",
+          "Orwell"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Gallery → Painting",
+        "Opened Library → Author",
+        "Read back Austen → Orwell",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 166,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F2-R1",
+      "mode": "reuse",
+      "elapsed_ms": 730,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Microphone",
+          "Condenser"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Theater → Seat",
+        "Opened Library → Author",
+        "Opened Studio → Microphone",
+        "Read back Ribbon → Condenser",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 235,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "P1-F2-R1",
+      "mode": "index",
+      "elapsed_ms": 410,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Microphone",
+          "Condenser"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Library → Author",
+        "Opened Studio → Microphone",
+        "Read back Ribbon → Condenser",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F2-R2",
+      "mode": "index",
+      "elapsed_ms": 332,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Microphone",
+          "Condenser"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Studio → Microphone",
+        "Read back Ribbon → Condenser",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F2-R2",
+      "mode": "reuse",
+      "elapsed_ms": 504,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Microphone",
+          "Condenser"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Studio → Microphone",
+        "Read back Ribbon → Condenser",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 174,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "P1-F2-R3",
+      "mode": "reuse",
+      "elapsed_ms": 747,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Microphone",
+          "Condenser"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Library → Author",
+        "Opened Theater → Seat",
+        "Opened Gallery → Painting",
+        "Opened Studio → Microphone",
+        "Read back Ribbon → Condenser",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 166,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "P1-F2-R3",
+      "mode": "index",
+      "elapsed_ms": 581,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Microphone",
+          "Condenser"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Theater → Seat",
+        "Opened Gallery → Painting",
+        "Opened Library → Author",
+        "Opened Studio → Microphone",
+        "Read back Ribbon → Condenser",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F2-R4",
+      "mode": "index",
+      "elapsed_ms": 503,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Microphone",
+          "Condenser"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Gallery → Painting",
+        "Opened Library → Author",
+        "Opened Studio → Microphone",
+        "Read back Ribbon → Condenser",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F2-R4",
+      "mode": "reuse",
+      "elapsed_ms": 493,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Microphone",
+          "Condenser"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Studio → Microphone",
+        "Read back Ribbon → Condenser",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 166,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "P1-F3-R1",
+      "mode": "reuse",
+      "elapsed_ms": 538,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Seat",
+          "B09"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Theater → Seat",
+        "Read back A12 → B09",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 212,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F3-R1",
+      "mode": "index",
+      "elapsed_ms": 489,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Seat",
+          "B09"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Library → Author",
+        "Opened Studio → Microphone",
+        "Opened Theater → Seat",
+        "Read back A12 → B09",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F3-R2",
+      "mode": "index",
+      "elapsed_ms": 413,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Seat",
+          "B09"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Studio → Microphone",
+        "Opened Theater → Seat",
+        "Read back A12 → B09",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F3-R2",
+      "mode": "reuse",
+      "elapsed_ms": 662,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Seat",
+          "B09"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Gallery → Painting",
+        "Opened Studio → Microphone",
+        "Opened Theater → Seat",
+        "Read back A12 → B09",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 164,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F3-R3",
+      "mode": "reuse",
+      "elapsed_ms": 517,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Seat",
+          "B09"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Theater → Seat",
+        "Read back A12 → B09",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 190,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F3-R3",
+      "mode": "index",
+      "elapsed_ms": 321,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Seat",
+          "B09"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Theater → Seat",
+        "Read back A12 → B09",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F3-R4",
+      "mode": "index",
+      "elapsed_ms": 584,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Seat",
+          "B09"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Gallery → Painting",
+        "Opened Library → Author",
+        "Opened Studio → Microphone",
+        "Opened Theater → Seat",
+        "Read back A12 → B09",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F3-R4",
+      "mode": "reuse",
+      "elapsed_ms": 749,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Seat",
+          "B09"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Studio → Microphone",
+        "Opened Gallery → Painting",
+        "Opened Library → Author",
+        "Opened Theater → Seat",
+        "Read back A12 → B09",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 171,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F4-R1",
+      "mode": "reuse",
+      "elapsed_ms": 783,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Painting",
+          "Dawn"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Theater → Seat",
+        "Opened Library → Author",
+        "Opened Studio → Microphone",
+        "Opened Gallery → Painting",
+        "Read back Meadow → Dawn",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 204,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F4-R1",
+      "mode": "index",
+      "elapsed_ms": 578,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Painting",
+          "Dawn"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Library → Author",
+        "Opened Studio → Microphone",
+        "Opened Theater → Seat",
+        "Opened Gallery → Painting",
+        "Read back Meadow → Dawn",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F4-R2",
+      "mode": "index",
+      "elapsed_ms": 507,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Painting",
+          "Dawn"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Studio → Microphone",
+        "Opened Theater → Seat",
+        "Opened Gallery → Painting",
+        "Read back Meadow → Dawn",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F4-R2",
+      "mode": "reuse",
+      "elapsed_ms": 501,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Painting",
+          "Dawn"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Gallery → Painting",
+        "Read back Meadow → Dawn",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 176,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F4-R3",
+      "mode": "reuse",
+      "elapsed_ms": 662,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Painting",
+          "Dawn"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Library → Author",
+        "Opened Theater → Seat",
+        "Opened Gallery → Painting",
+        "Read back Meadow → Dawn",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 170,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P1-F4-R3",
+      "mode": "index",
+      "elapsed_ms": 409,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Painting",
+          "Dawn"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Theater → Seat",
+        "Opened Gallery → Painting",
+        "Read back Meadow → Dawn",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F4-R4",
+      "mode": "index",
+      "elapsed_ms": 323,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Painting",
+          "Dawn"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Gallery → Painting",
+        "Read back Meadow → Dawn",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P1-F4-R4",
+      "mode": "reuse",
+      "elapsed_ms": 574,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Painting",
+          "Dawn"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Studio → Microphone",
+        "Opened Gallery → Painting",
+        "Read back Meadow → Dawn",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 167,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F1-R1",
+      "mode": "reuse",
+      "elapsed_ms": 532,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Badge",
+          "A-91"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Security → Badge",
+        "Read back B-61 → A-91",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 207,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F1-R1",
+      "mode": "index",
+      "elapsed_ms": 322,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Badge",
+          "A-91"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Security → Badge",
+        "Read back B-61 → A-91",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F1-R2",
+      "mode": "index",
+      "elapsed_ms": 585,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Badge",
+          "A-91"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Kitchen → Recipe",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Read back B-61 → A-91",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F1-R2",
+      "mode": "reuse",
+      "elapsed_ms": 779,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Badge",
+          "A-91"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Parking → License plate",
+        "Opened Kitchen → Recipe",
+        "Opened Repairs → Technician",
+        "Opened Security → Badge",
+        "Read back B-61 → A-91",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 203,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F1-R3",
+      "mode": "reuse",
+      "elapsed_ms": 663,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Badge",
+          "A-91"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Read back B-61 → A-91",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 166,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F1-R3",
+      "mode": "index",
+      "elapsed_ms": 498,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Badge",
+          "A-91"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Read back B-61 → A-91",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F1-R4",
+      "mode": "index",
+      "elapsed_ms": 419,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Badge",
+          "A-91"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Read back B-61 → A-91",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F1-R4",
+      "mode": "reuse",
+      "elapsed_ms": 667,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Badge",
+          "A-91"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Kitchen → Recipe",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Read back B-61 → A-91",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 175,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F2-R1",
+      "mode": "reuse",
+      "elapsed_ms": 703,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Recipe",
+          "Spelt"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Repairs → Technician",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Read back Rye → Spelt",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 209,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F2-R1",
+      "mode": "index",
+      "elapsed_ms": 409,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Recipe",
+          "Spelt"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Read back Rye → Spelt",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F2-R2",
+      "mode": "index",
+      "elapsed_ms": 326,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Recipe",
+          "Spelt"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Kitchen → Recipe",
+        "Read back Rye → Spelt",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F2-R2",
+      "mode": "reuse",
+      "elapsed_ms": 504,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Recipe",
+          "Spelt"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Kitchen → Recipe",
+        "Read back Rye → Spelt",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 176,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F2-R3",
+      "mode": "reuse",
+      "elapsed_ms": 759,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Recipe",
+          "Spelt"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Read back Rye → Spelt",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 179,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F2-R3",
+      "mode": "index",
+      "elapsed_ms": 580,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Recipe",
+          "Spelt"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Read back Rye → Spelt",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F2-R4",
+      "mode": "index",
+      "elapsed_ms": 506,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Recipe",
+          "Spelt"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Read back Rye → Spelt",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F2-R4",
+      "mode": "reuse",
+      "elapsed_ms": 657,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Recipe",
+          "Spelt"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Read back Rye → Spelt",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 169,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F3-R1",
+      "mode": "reuse",
+      "elapsed_ms": 536,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Technician",
+          "Kai"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Repairs → Technician",
+        "Read back Lee → Kai",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 212,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F3-R1",
+      "mode": "index",
+      "elapsed_ms": 492,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Technician",
+          "Kai"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Opened Repairs → Technician",
+        "Read back Lee → Kai",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F3-R2",
+      "mode": "index",
+      "elapsed_ms": 414,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Technician",
+          "Kai"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Kitchen → Recipe",
+        "Opened Repairs → Technician",
+        "Read back Lee → Kai",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F3-R2",
+      "mode": "reuse",
+      "elapsed_ms": 497,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Technician",
+          "Kai"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Repairs → Technician",
+        "Read back Lee → Kai",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 174,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F3-R3",
+      "mode": "reuse",
+      "elapsed_ms": 495,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Technician",
+          "Kai"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Repairs → Technician",
+        "Read back Lee → Kai",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 170,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F3-R3",
+      "mode": "index",
+      "elapsed_ms": 322,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Technician",
+          "Kai"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Repairs → Technician",
+        "Read back Lee → Kai",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F3-R4",
+      "mode": "index",
+      "elapsed_ms": 588,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Technician",
+          "Kai"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Parking → License plate",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Opened Repairs → Technician",
+        "Read back Lee → Kai",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F3-R4",
+      "mode": "reuse",
+      "elapsed_ms": 495,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Technician",
+          "Kai"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Repairs → Technician",
+        "Read back Lee → Kai",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 171,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P2-F4-R1",
+      "mode": "reuse",
+      "elapsed_ms": 532,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "License plate",
+          "NM53"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Parking → License plate",
+        "Read back MN35 → NM53",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 211,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "P2-F4-R1",
+      "mode": "index",
+      "elapsed_ms": 580,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "License plate",
+          "NM53"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Security → Badge",
+        "Opened Kitchen → Recipe",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Read back MN35 → NM53",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F4-R2",
+      "mode": "index",
+      "elapsed_ms": 496,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "License plate",
+          "NM53"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Kitchen → Recipe",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Read back MN35 → NM53",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F4-R2",
+      "mode": "reuse",
+      "elapsed_ms": 514,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "License plate",
+          "NM53"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Parking → License plate",
+        "Read back MN35 → NM53",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 191,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "P2-F4-R3",
+      "mode": "reuse",
+      "elapsed_ms": 661,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "License plate",
+          "NM53"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Security → Badge",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Read back MN35 → NM53",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 169,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "P2-F4-R3",
+      "mode": "index",
+      "elapsed_ms": 408,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "License plate",
+          "NM53"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Repairs → Technician",
+        "Opened Parking → License plate",
+        "Read back MN35 → NM53",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F4-R4",
+      "mode": "index",
+      "elapsed_ms": 328,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "License plate",
+          "NM53"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Parking → License plate",
+        "Read back MN35 → NM53",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P2-F4-R4",
+      "mode": "reuse",
+      "elapsed_ms": 497,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "License plate",
+          "NM53"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Parking → License plate",
+        "Read back MN35 → NM53",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 171,
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "P3-F1-R1",
+      "mode": "reuse",
+      "elapsed_ms": 529,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Paper size",
+          "A3"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Printing → Paper size",
+        "Read back A4 → A3",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 206,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P3-F1-R1",
+      "mode": "index",
+      "elapsed_ms": 318,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Paper size",
+          "A3"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Printing → Paper size",
+        "Read back A4 → A3",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F1-R2",
+      "mode": "index",
+      "elapsed_ms": 587,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Paper size",
+          "A3"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Sound → Volume",
+        "Opened Display → Brightness",
+        "Opened Language → Locale",
+        "Opened Printing → Paper size",
+        "Read back A4 → A3",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F1-R2",
+      "mode": "reuse",
+      "elapsed_ms": 487,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Paper size",
+          "A3"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Printing → Paper size",
+        "Read back A4 → A3",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 157,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P3-F1-R3",
+      "mode": "reuse",
+      "elapsed_ms": 486,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Paper size",
+          "A3"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Printing → Paper size",
+        "Read back A4 → A3",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 163,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P3-F1-R3",
+      "mode": "index",
+      "elapsed_ms": 498,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Paper size",
+          "A3"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Display → Brightness",
+        "Opened Language → Locale",
+        "Opened Printing → Paper size",
+        "Read back A4 → A3",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F1-R4",
+      "mode": "index",
+      "elapsed_ms": 419,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Paper size",
+          "A3"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Language → Locale",
+        "Opened Printing → Paper size",
+        "Read back A4 → A3",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F1-R4",
+      "mode": "reuse",
+      "elapsed_ms": 517,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Paper size",
+          "A3"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Printing → Paper size",
+        "Read back A4 → A3",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 165,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P3-F2-R1",
+      "mode": "reuse",
+      "elapsed_ms": 660,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Volume",
+          "51"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Printing → Paper size",
+        "Opened Sound → Volume",
+        "Read back 27 → 51",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 223,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "P3-F2-R1",
+      "mode": "index",
+      "elapsed_ms": 406,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Volume",
+          "51"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Printing → Paper size",
+        "Opened Sound → Volume",
+        "Read back 27 → 51",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F2-R2",
+      "mode": "index",
+      "elapsed_ms": 320,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Volume",
+          "51"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Sound → Volume",
+        "Read back 27 → 51",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F2-R2",
+      "mode": "reuse",
+      "elapsed_ms": 482,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Volume",
+          "51"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Sound → Volume",
+        "Read back 27 → 51",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 158,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "P3-F2-R3",
+      "mode": "reuse",
+      "elapsed_ms": 769,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Volume",
+          "51"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Printing → Paper size",
+        "Opened Display → Brightness",
+        "Opened Language → Locale",
+        "Opened Sound → Volume",
+        "Read back 27 → 51",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 184,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "P3-F2-R3",
+      "mode": "index",
+      "elapsed_ms": 582,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Volume",
+          "51"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Display → Brightness",
+        "Opened Language → Locale",
+        "Opened Printing → Paper size",
+        "Opened Sound → Volume",
+        "Read back 27 → 51",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F2-R4",
+      "mode": "index",
+      "elapsed_ms": 506,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Volume",
+          "51"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Language → Locale",
+        "Opened Printing → Paper size",
+        "Opened Sound → Volume",
+        "Read back 27 → 51",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F2-R4",
+      "mode": "reuse",
+      "elapsed_ms": 488,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Volume",
+          "51"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Sound → Volume",
+        "Read back 27 → 51",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 160,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "P3-F3-R1",
+      "mode": "reuse",
+      "elapsed_ms": 524,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Brightness",
+          "39"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Display → Brightness",
+        "Read back 36 → 39",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 202,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P3-F3-R1",
+      "mode": "index",
+      "elapsed_ms": 489,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Brightness",
+          "39"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Printing → Paper size",
+        "Opened Sound → Volume",
+        "Opened Display → Brightness",
+        "Read back 36 → 39",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F3-R2",
+      "mode": "index",
+      "elapsed_ms": 414,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Brightness",
+          "39"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Sound → Volume",
+        "Opened Display → Brightness",
+        "Read back 36 → 39",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F3-R2",
+      "mode": "reuse",
+      "elapsed_ms": 503,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Brightness",
+          "39"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Display → Brightness",
+        "Read back 36 → 39",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 172,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P3-F3-R3",
+      "mode": "reuse",
+      "elapsed_ms": 487,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Brightness",
+          "39"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Display → Brightness",
+        "Read back 36 → 39",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 159,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P3-F3-R3",
+      "mode": "index",
+      "elapsed_ms": 329,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Brightness",
+          "39"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Display → Brightness",
+        "Read back 36 → 39",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F3-R4",
+      "mode": "index",
+      "elapsed_ms": 580,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Brightness",
+          "39"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Language → Locale",
+        "Opened Printing → Paper size",
+        "Opened Sound → Volume",
+        "Opened Display → Brightness",
+        "Read back 36 → 39",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F3-R4",
+      "mode": "reuse",
+      "elapsed_ms": 478,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Brightness",
+          "39"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Display → Brightness",
+        "Read back 36 → 39",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "4",
+          "ms": 158,
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "P3-F4-R1",
+      "mode": "reuse",
+      "elapsed_ms": 796,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Locale",
+          "fr-FR"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Display → Brightness",
+        "Opened Printing → Paper size",
+        "Opened Sound → Volume",
+        "Opened Language → Locale",
+        "Read back en-GB → fr-FR",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 219,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "P3-F4-R1",
+      "mode": "index",
+      "elapsed_ms": 591,
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Locale",
+          "fr-FR"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Printing → Paper size",
+        "Opened Sound → Volume",
+        "Opened Display → Brightness",
+        "Opened Language → Locale",
+        "Read back en-GB → fr-FR",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F4-R2",
+      "mode": "index",
+      "elapsed_ms": 502,
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Locale",
+          "fr-FR"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Sound → Volume",
+        "Opened Display → Brightness",
+        "Opened Language → Locale",
+        "Read back en-GB → fr-FR",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F4-R2",
+      "mode": "reuse",
+      "elapsed_ms": 479,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Locale",
+          "fr-FR"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Language → Locale",
+        "Read back en-GB → fr-FR",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "3",
+          "ms": 157,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "P3-F4-R3",
+      "mode": "reuse",
+      "elapsed_ms": 498,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Locale",
+          "fr-FR"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Language → Locale",
+        "Read back en-GB → fr-FR",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 171,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "P3-F4-R3",
+      "mode": "index",
+      "elapsed_ms": 409,
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Locale",
+          "fr-FR"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Display → Brightness",
+        "Opened Language → Locale",
+        "Read back en-GB → fr-FR",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F4-R4",
+      "mode": "index",
+      "elapsed_ms": 330,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Locale",
+          "fr-FR"
+        ]
+      ],
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · scan",
+        "Opened Language → Locale",
+        "Read back en-GB → fr-FR",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": []
+    },
+    {
+      "case": "P3-F4-R4",
+      "mode": "reuse",
+      "elapsed_ms": 481,
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "UNIT-76",
+          "Locale",
+          "fr-FR"
+        ]
+      ],
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected UNIT-76 · model",
+        "Opened Language → Locale",
+        "Read back en-GB → fr-FR",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 156,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    }
+  ]
+}

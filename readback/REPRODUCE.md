@@ -15,6 +15,19 @@ Get-Content -Raw rerun.json | docker @guest -i --entrypoint python readback:loca
 
 The 41 cases are ordered deliberately. Every policy starts empty. Memory uses only route names observed in earlier verified transactions during the same policy run. The `always` baseline asks Qwen even on literal matches when a unique record and valid menu exist. `reuse` starts with exact matching, then tries a remembered section or the model's first choice. It checks any remaining sections in display order on a mismatch. `index` uses the same search and memory without inference. `scan` probes in display order without memory on a literal miss.
 
+## Repeat the position test
+
+The fixed reference and new task definitions are in [rotation.py](lab/rotation.py). Each policy gets a fresh router for every request. The loaded Qwen instance is reused. The report checker reconstructs the actual inspection order from the chosen digit, verifies the expected number of actions, checks the recorded write and requires one observation per position.
+
+```powershell
+docker @guest readback:local rotate > cold-rerun.json
+if ($LASTEXITCODE) { throw "Inspect cold-rerun.json for incomplete trials." }
+Get-Content -Raw cold-rerun.json | docker @guest -i --entrypoint python readback:local -c 'import sys,json,positions; print(positions.inspect(json.load(sys.stdin))[1])'
+docker @guest --entrypoint python readback:local positions.py > evidence/positions.svg
+```
+
+The SVG uses the checked-in rotation data. Rotation results are separate from the 205 development trials.
+
 ## Rebuild the report from published inputs
 
 The report image uses this repository's [field benchmark Dockerfile](../benchmarks/field/Dockerfile) for Playwright and Chromium. Run the following in a fresh working copy. The last two steps write the named screenshots and report files into `evidence`.

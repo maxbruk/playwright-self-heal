@@ -152,12 +152,16 @@ def main() -> None:
         print("BATCH " + json.dumps(result))
         if not result["released"]:
             raise SystemExit(2)
+    elif sys.argv[1:] == ["rotate"]:
+        from .rotation import experiment
+
+        experiment()
     elif sys.argv[1:] == ["bench"]:
         benchmark()
     elif len(sys.argv) == 3 and sys.argv[1] == "capture":
         capture_case(sys.argv[2])
     else:
-        raise SystemExit("Expected test, bench, batch [--qwen] or capture <case>")
+        raise SystemExit("Expected test, bench, rotate, batch [--qwen] or capture <case>")
 
 
 if __name__ == "__main__":
