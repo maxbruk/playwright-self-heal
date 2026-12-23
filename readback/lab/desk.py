@@ -141,6 +141,10 @@ class Desk:
             self.label(text)
         self.bulk = self.review_scope()
         save = self.button("Save", self.save, row, field, original, value, primary=True)
+        if self.fault.startswith("validation "):
+            from .validation import start
+
+            start(self, save, (row, field, original, value))
         if self.fault == "disabled save":
             save.set_sensitive(False)
         if self.fault == "ambiguous save":
@@ -179,6 +183,10 @@ class Desk:
     def save(self, row: str, field: str, original: Original, value: str) -> None:
         conflict = False
         with self.db:
+            if self.fault.startswith("validation "):
+                from .validation import mark
+
+                mark(self.db, "clicked")
             self.db.execute("INSERT INTO attempts VALUES(?,?,?)", (row, field, value))
             if self.fault != "dropped save":
                 conflict = not save_if_current(self.db, row, field, original, value)

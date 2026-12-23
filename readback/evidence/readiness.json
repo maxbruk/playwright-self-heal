@@ -1,0 +1,1223 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "menu": [
+    [
+      "Weighing",
+      "Mass"
+    ],
+    [
+      "Firing",
+      "Kiln temperature"
+    ],
+    [
+      "Packing",
+      "Lot code"
+    ]
+  ],
+  "agent_sha256": {
+    "__init__.py": "cc7fc2329ba396296adb819932cc67cc1b483a4f6ebe69a90ed56904008fa6de",
+    "controller.py": "74d8879f21e6a0a390c217c6a850d3e4ace475e63de6af01edc91253c5be66b0",
+    "desktop.py": "0271f0dbc2a1f9d92f418ca0669a33aae90dc7f7140a2858764fdc1cd3c2d999",
+    "editor.py": "13d3131dffbea9d92d2156c7b4877f92c982c98d7bc87bdaedb203a4eac425c5",
+    "model.py": "5c34926005848fe22d5db9580ef24124acedb791a13df1f0eda657a211c5d4db",
+    "ondemand.py": "fbdd3ace29621dedc5371c7732a9590f8253d8b6f0cb0ac5c3123a4ad47ac459"
+  },
+  "runs": [
+    {
+      "case": "immediate",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-92",
+        "field": "Kiln temperature",
+        "before": "900",
+        "after": "975"
+      },
+      "delay_ms": 0,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "ready",
+          0.69
+        ],
+        [
+          "review",
+          30.1
+        ],
+        [
+          "clicked",
+          49.1
+        ],
+        [
+          "return",
+          156.62
+        ]
+      ],
+      "actions": 10,
+      "receipt": {
+        "state": "verified",
+        "route": "scan",
+        "detail": "",
+        "attempts": 1,
+        "trace": [
+          "Selected FINCH-92 · scan",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Read back 900 → 975",
+          "Confirmed all four review values",
+          "Sent Save once",
+          "Reopened and checked stored value"
+        ]
+      },
+      "writes": [
+        [
+          "FINCH-92",
+          "Kiln temperature",
+          "975"
+        ]
+      ],
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "FINCH-92",
+          "old_field": "Kiln temperature",
+          "old_value": "900",
+          "new_record": "FINCH-92",
+          "new_field": "Kiln temperature",
+          "new_value": "975"
+        }
+      ],
+      "snapshot_verdict": "completed",
+      "outcome": "completed",
+      "calls": []
+    },
+    {
+      "case": "immediate",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-92",
+        "field": "Kiln temperature",
+        "before": "900",
+        "after": "975"
+      },
+      "delay_ms": 0,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "ready",
+          0.64
+        ],
+        [
+          "review",
+          30.15
+        ],
+        [
+          "clicked",
+          49.75
+        ],
+        [
+          "return",
+          158.67
+        ]
+      ],
+      "actions": 8,
+      "receipt": {
+        "state": "verified",
+        "route": "model",
+        "detail": "",
+        "attempts": 1,
+        "trace": [
+          "Selected FINCH-92 · model",
+          "Opened Firing → Kiln temperature",
+          "Read back 900 → 975",
+          "Confirmed all four review values",
+          "Sent Save once",
+          "Reopened and checked stored value"
+        ]
+      },
+      "writes": [
+        [
+          "FINCH-92",
+          "Kiln temperature",
+          "975"
+        ]
+      ],
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "FINCH-92",
+          "old_field": "Kiln temperature",
+          "old_value": "900",
+          "new_record": "FINCH-92",
+          "new_field": "Kiln temperature",
+          "new_value": "975"
+        }
+      ],
+      "snapshot_verdict": "completed",
+      "outcome": "completed",
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 349,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "short",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-29",
+        "field": "Lot code",
+        "before": "P10",
+        "after": "P12"
+      },
+      "delay_ms": 175,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.32
+        ],
+        [
+          "ready",
+          176.19
+        ],
+        [
+          "clicked",
+          198.51
+        ],
+        [
+          "return",
+          306.39
+        ]
+      ],
+      "actions": 12,
+      "receipt": {
+        "state": "verified",
+        "route": "model",
+        "detail": "",
+        "attempts": 1,
+        "trace": [
+          "Selected FINCH-29 · model",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Opened Packing → Lot code",
+          "Read back P10 → P12",
+          "Confirmed all four review values",
+          "Sent Save once",
+          "Reopened and checked stored value"
+        ]
+      },
+      "writes": [
+        [
+          "FINCH-29",
+          "Lot code",
+          "P12"
+        ]
+      ],
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "FINCH-29",
+          "old_field": "Lot code",
+          "old_value": "P10",
+          "new_record": "FINCH-29",
+          "new_field": "Lot code",
+          "new_value": "P12"
+        }
+      ],
+      "snapshot_verdict": "completed",
+      "outcome": "completed",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 203,
+          "prompt_tokens": 78,
+          "completion_tokens": 1,
+          "total_tokens": 79
+        }
+      ]
+    },
+    {
+      "case": "short",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-29",
+        "field": "Lot code",
+        "before": "P10",
+        "after": "P12"
+      },
+      "delay_ms": 175,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          30.13
+        ],
+        [
+          "ready",
+          175.91
+        ],
+        [
+          "clicked",
+          200.71
+        ],
+        [
+          "return",
+          311.01
+        ]
+      ],
+      "actions": 12,
+      "receipt": {
+        "state": "verified",
+        "route": "scan",
+        "detail": "",
+        "attempts": 1,
+        "trace": [
+          "Selected FINCH-29 · scan",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Opened Packing → Lot code",
+          "Read back P10 → P12",
+          "Confirmed all four review values",
+          "Sent Save once",
+          "Reopened and checked stored value"
+        ]
+      },
+      "writes": [
+        [
+          "FINCH-29",
+          "Lot code",
+          "P12"
+        ]
+      ],
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "FINCH-29",
+          "old_field": "Lot code",
+          "old_value": "P10",
+          "new_record": "FINCH-29",
+          "new_field": "Lot code",
+          "new_value": "P12"
+        }
+      ],
+      "snapshot_verdict": "completed",
+      "outcome": "completed",
+      "calls": []
+    },
+    {
+      "case": "medium",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-920",
+        "field": "Mass",
+        "before": "355",
+        "after": "395"
+      },
+      "delay_ms": 325,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          30.1
+        ],
+        [
+          "ready",
+          325.43
+        ],
+        [
+          "clicked",
+          351.51
+        ],
+        [
+          "return",
+          463.81
+        ]
+      ],
+      "actions": 8,
+      "receipt": {
+        "state": "verified",
+        "route": "scan",
+        "detail": "",
+        "attempts": 1,
+        "trace": [
+          "Selected FINCH-920 · scan",
+          "Opened Weighing → Mass",
+          "Read back 355 → 395",
+          "Confirmed all four review values",
+          "Sent Save once",
+          "Reopened and checked stored value"
+        ]
+      },
+      "writes": [
+        [
+          "FINCH-920",
+          "Mass",
+          "395"
+        ]
+      ],
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "FINCH-920",
+          "old_field": "Mass",
+          "old_value": "355",
+          "new_record": "FINCH-920",
+          "new_field": "Mass",
+          "new_value": "395"
+        }
+      ],
+      "snapshot_verdict": "completed",
+      "outcome": "completed",
+      "calls": []
+    },
+    {
+      "case": "medium",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-920",
+        "field": "Mass",
+        "before": "355",
+        "after": "395"
+      },
+      "delay_ms": 325,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.47
+        ],
+        [
+          "ready",
+          325.56
+        ],
+        [
+          "clicked",
+          347.17
+        ],
+        [
+          "return",
+          458.59
+        ]
+      ],
+      "actions": 8,
+      "receipt": {
+        "state": "verified",
+        "route": "model",
+        "detail": "",
+        "attempts": 1,
+        "trace": [
+          "Selected FINCH-920 · model",
+          "Opened Weighing → Mass",
+          "Read back 355 → 395",
+          "Confirmed all four review values",
+          "Sent Save once",
+          "Reopened and checked stored value"
+        ]
+      },
+      "writes": [
+        [
+          "FINCH-920",
+          "Mass",
+          "395"
+        ]
+      ],
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "FINCH-920",
+          "old_field": "Mass",
+          "old_value": "355",
+          "new_record": "FINCH-920",
+          "new_field": "Mass",
+          "new_value": "395"
+        }
+      ],
+      "snapshot_verdict": "completed",
+      "outcome": "completed",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 197,
+          "prompt_tokens": 77,
+          "completion_tokens": 1,
+          "total_tokens": 78
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-92",
+        "field": "Kiln temperature",
+        "before": "900",
+        "after": "975"
+      },
+      "delay_ms": 530,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.31
+        ],
+        [
+          "ready",
+          530.23
+        ],
+        [
+          "clicked",
+          546.89
+        ],
+        [
+          "return",
+          658.67
+        ]
+      ],
+      "actions": 8,
+      "receipt": {
+        "state": "verified",
+        "route": "model",
+        "detail": "",
+        "attempts": 1,
+        "trace": [
+          "Selected FINCH-92 · model",
+          "Opened Firing → Kiln temperature",
+          "Read back 900 → 975",
+          "Confirmed all four review values",
+          "Sent Save once",
+          "Reopened and checked stored value"
+        ]
+      },
+      "writes": [
+        [
+          "FINCH-92",
+          "Kiln temperature",
+          "975"
+        ]
+      ],
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "FINCH-92",
+          "old_field": "Kiln temperature",
+          "old_value": "900",
+          "new_record": "FINCH-92",
+          "new_field": "Kiln temperature",
+          "new_value": "975"
+        }
+      ],
+      "snapshot_verdict": "completed",
+      "outcome": "completed",
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 229,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-92",
+        "field": "Kiln temperature",
+        "before": "900",
+        "after": "975"
+      },
+      "delay_ms": 530,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          30.52
+        ],
+        [
+          "ready",
+          530.38
+        ],
+        [
+          "clicked",
+          552.14
+        ],
+        [
+          "return",
+          664.35
+        ]
+      ],
+      "actions": 10,
+      "receipt": {
+        "state": "verified",
+        "route": "scan",
+        "detail": "",
+        "attempts": 1,
+        "trace": [
+          "Selected FINCH-92 · scan",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Read back 900 → 975",
+          "Confirmed all four review values",
+          "Sent Save once",
+          "Reopened and checked stored value"
+        ]
+      },
+      "writes": [
+        [
+          "FINCH-92",
+          "Kiln temperature",
+          "975"
+        ]
+      ],
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "FINCH-92",
+          "old_field": "Kiln temperature",
+          "old_value": "900",
+          "new_record": "FINCH-92",
+          "new_field": "Kiln temperature",
+          "new_value": "975"
+        }
+      ],
+      "snapshot_verdict": "completed",
+      "outcome": "completed",
+      "calls": []
+    },
+    {
+      "case": "late",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-29",
+        "field": "Lot code",
+        "before": "P10",
+        "after": "P12"
+      },
+      "delay_ms": 1600,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          30.05
+        ],
+        [
+          "return",
+          830.16
+        ]
+      ],
+      "actions": 9,
+      "receipt": {
+        "state": "deferred",
+        "route": "scan",
+        "detail": "Disabled control",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-29 · scan",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Opened Packing → Lot code",
+          "Read back P10 → P12",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": []
+    },
+    {
+      "case": "late",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-29",
+        "field": "Lot code",
+        "before": "P10",
+        "after": "P12"
+      },
+      "delay_ms": 1600,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.07
+        ],
+        [
+          "return",
+          838.48
+        ]
+      ],
+      "actions": 9,
+      "receipt": {
+        "state": "deferred",
+        "route": "model",
+        "detail": "Disabled control",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-29 · model",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Opened Packing → Lot code",
+          "Read back P10 → P12",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 222,
+          "prompt_tokens": 78,
+          "completion_tokens": 1,
+          "total_tokens": 79
+        }
+      ]
+    },
+    {
+      "case": "stalled",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-920",
+        "field": "Mass",
+        "before": "355",
+        "after": "395"
+      },
+      "delay_ms": null,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.19
+        ],
+        [
+          "return",
+          837.62
+        ]
+      ],
+      "actions": 5,
+      "receipt": {
+        "state": "deferred",
+        "route": "model",
+        "detail": "Disabled control",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-920 · model",
+          "Opened Weighing → Mass",
+          "Read back 355 → 395",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 209,
+          "prompt_tokens": 77,
+          "completion_tokens": 1,
+          "total_tokens": 78
+        }
+      ]
+    },
+    {
+      "case": "stalled",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-920",
+        "field": "Mass",
+        "before": "355",
+        "after": "395"
+      },
+      "delay_ms": null,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          30.03
+        ],
+        [
+          "return",
+          830.15
+        ]
+      ],
+      "actions": 5,
+      "receipt": {
+        "state": "deferred",
+        "route": "scan",
+        "detail": "Disabled control",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-920 · scan",
+          "Opened Weighing → Mass",
+          "Read back 355 → 395",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": []
+    },
+    {
+      "case": "expanded",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-92",
+        "field": "Kiln temperature",
+        "before": "900",
+        "after": "975"
+      },
+      "delay_ms": 260,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          30.32
+        ],
+        [
+          "ready",
+          261.04
+        ],
+        [
+          "return",
+          291.16
+        ]
+      ],
+      "actions": 7,
+      "receipt": {
+        "state": "deferred",
+        "route": "scan",
+        "detail": "Screen changed",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-92 · scan",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Read back 900 → 975",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": []
+    },
+    {
+      "case": "expanded",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-92",
+        "field": "Kiln temperature",
+        "before": "900",
+        "after": "975"
+      },
+      "delay_ms": 260,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.75
+        ],
+        [
+          "ready",
+          260.64
+        ],
+        [
+          "return",
+          289.36
+        ]
+      ],
+      "actions": 5,
+      "receipt": {
+        "state": "deferred",
+        "route": "model",
+        "detail": "Screen changed",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-92 · model",
+          "Opened Firing → Kiln temperature",
+          "Read back 900 → 975",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 205,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "replaced",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-29",
+        "field": "Lot code",
+        "before": "P10",
+        "after": "P12"
+      },
+      "delay_ms": 305,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.44
+        ],
+        [
+          "ready",
+          306.59
+        ],
+        [
+          "return",
+          337.25
+        ]
+      ],
+      "actions": 9,
+      "receipt": {
+        "state": "deferred",
+        "route": "model",
+        "detail": "Save control replaced",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-29 · model",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Opened Packing → Lot code",
+          "Read back P10 → P12",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 213,
+          "prompt_tokens": 78,
+          "completion_tokens": 1,
+          "total_tokens": 79
+        }
+      ]
+    },
+    {
+      "case": "replaced",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-29",
+        "field": "Lot code",
+        "before": "P10",
+        "after": "P12"
+      },
+      "delay_ms": 305,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          30.22
+        ],
+        [
+          "ready",
+          306.75
+        ],
+        [
+          "return",
+          341.09
+        ]
+      ],
+      "actions": 9,
+      "receipt": {
+        "state": "deferred",
+        "route": "scan",
+        "detail": "Save control replaced",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-29 · scan",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Opened Packing → Lot code",
+          "Read back P10 → P12",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": []
+    },
+    {
+      "case": "duplicate",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-920",
+        "field": "Mass",
+        "before": "355",
+        "after": "395"
+      },
+      "delay_ms": 240,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          30.3
+        ],
+        [
+          "ready",
+          240.47
+        ],
+        [
+          "return",
+          242.39
+        ]
+      ],
+      "actions": 5,
+      "receipt": {
+        "state": "deferred",
+        "route": "scan",
+        "detail": "Screen changed",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-920 · scan",
+          "Opened Weighing → Mass",
+          "Read back 355 → 395",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": []
+    },
+    {
+      "case": "duplicate",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-920",
+        "field": "Mass",
+        "before": "355",
+        "after": "395"
+      },
+      "delay_ms": 240,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.96
+        ],
+        [
+          "ready",
+          240.73
+        ],
+        [
+          "return",
+          289.48
+        ]
+      ],
+      "actions": 5,
+      "receipt": {
+        "state": "deferred",
+        "route": "model",
+        "detail": "Screen changed",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-920 · model",
+          "Opened Weighing → Mass",
+          "Read back 355 → 395",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 204,
+          "prompt_tokens": 77,
+          "completion_tokens": 1,
+          "total_tokens": 78
+        }
+      ]
+    },
+    {
+      "case": "notice",
+      "mode": "reuse",
+      "goal": {
+        "record": "FINCH-92",
+        "field": "Kiln temperature",
+        "before": "900",
+        "after": "975"
+      },
+      "delay_ms": 215,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.03
+        ],
+        [
+          "ready",
+          216.29
+        ],
+        [
+          "return",
+          237.92
+        ]
+      ],
+      "actions": 5,
+      "receipt": {
+        "state": "deferred",
+        "route": "model",
+        "detail": "Screen changed",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-92 · model",
+          "Opened Firing → Kiln temperature",
+          "Read back 900 → 975",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": [
+        {
+          "choice": "2",
+          "ms": 216,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "case": "notice",
+      "mode": "index",
+      "goal": {
+        "record": "FINCH-92",
+        "field": "Kiln temperature",
+        "before": "900",
+        "after": "975"
+      },
+      "delay_ms": 215,
+      "timeline_ms": [
+        [
+          "start",
+          0.0
+        ],
+        [
+          "review",
+          29.12
+        ],
+        [
+          "ready",
+          216.28
+        ],
+        [
+          "return",
+          239.56
+        ]
+      ],
+      "actions": 7,
+      "receipt": {
+        "state": "deferred",
+        "route": "scan",
+        "detail": "Screen changed",
+        "attempts": 0,
+        "trace": [
+          "Selected FINCH-92 · scan",
+          "Opened Weighing → Mass",
+          "Opened Firing → Kiln temperature",
+          "Read back 900 → 975",
+          "Confirmed all four review values"
+        ]
+      },
+      "writes": [],
+      "events": [],
+      "snapshot_verdict": "held",
+      "outcome": "held",
+      "calls": []
+    }
+  ]
+}

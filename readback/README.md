@@ -24,7 +24,11 @@ In [desktop trial D03](../benchmarks/field), a model missed the quantity field, 
 
 ### Did the agent actually try to save?
 
-The [dispatch tests](tests/test_dispatch.py) exercise the gap between a correct review and the click. A disabled or duplicate Save button, or a changed Mousepad draft while the File menu is open, stops the edit with **zero attempts**. Both adapters count an attempt immediately before invoking the accessibility action. If the action refuses the click or the connection drops, the receipt stays **uncertain** even when the database log is empty. The agent never retries Save automatically. These regression tests are separate from the published benchmark totals.
+The [dispatch tests](tests/test_dispatch.py) exercise the gap between a correct review and the click. A Save button that stays disabled, a duplicate Save button, or a changed Mousepad draft while the File menu is open stops the edit with **zero attempts**. Both adapters count an attempt immediately before invoking the accessibility action. If the action refuses the click or the connection drops, the receipt stays **uncertain** even when the database log is empty. The agent never retries Save automatically. These regression tests are separate from the published benchmark totals.
+
+### What if the app is still validating the form?
+
+[**Inspect the Save timeline**](READINESS.md). With an 800 ms readiness budget, both rules and Qwen completed three more edits each on ten new schedules. The adapter checks that the original button and review are unchanged before dispatch. It stopped on a new bulk warning, a duplicate Save button and two harmless changes. No model calls or clicks were needed while waiting.
 
 ### Could the app still write the wrong data?
 

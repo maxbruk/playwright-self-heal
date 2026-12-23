@@ -45,6 +45,8 @@ def main() -> None:
     args = ["python", "-m", "lab.run", *sys.argv[1:]]
     if sys.argv[1:] == ["profile"]:
         args = ["python", "-m", "lab.profile"]
+    if sys.argv[1:] == ["readiness"]:
+        args = ["python", "-m", "lab.readiness"]
     if sys.argv[1:] == ["races"]:
         args = ["python", "-m", "lab.races"]
     if sys.argv[1:] == ["test"]:
@@ -62,7 +64,17 @@ def main() -> None:
         "-screen 0 760x460x24 -nolisten tcp",
         *args,
     ]
-    structured = {"batch", "bench", "rotate", "controls", "races", "profile", "scope", "editor"}
+    structured = {
+        "batch",
+        "bench",
+        "rotate",
+        "controls",
+        "races",
+        "profile",
+        "scope",
+        "editor",
+        "readiness",
+    }
     if len(sys.argv) > 1 and sys.argv[1] in structured and "--frames" not in sys.argv[2:]:
         result = subprocess.run(command, stdout=subprocess.PIPE, check=False)
         for line in result.stdout.splitlines():

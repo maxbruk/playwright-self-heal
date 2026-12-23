@@ -233,7 +233,7 @@ def main() -> None:
         capture_case(sys.argv[2])
     else:
         raise SystemExit(
-            "Expected test, bench, rotate, controls, races, profile, scope [--frames], editor [--frames], batch [--qwen] or capture <case>"
+            "Expected test, bench, rotate, controls, races, profile, readiness, scope [--frames], editor [--frames], batch [--qwen] or capture <case>"
         )
 
 

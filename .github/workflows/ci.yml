@@ -31,6 +31,7 @@ jobs:
           python3 audit.py
           python3 positions.py | diff -u evidence/positions.svg -
           python3 costs.py | diff -u evidence/costs.svg -
+          python3 timelines.py | diff -u evidence/readiness.svg -
       - run: uv run mypy src/playwright_heal
       - run: uv run pytest tests/ -v
       - name: Check labeled diagnoses and inference sources

@@ -12,6 +12,9 @@
 !evidence
 !evidence/results.json
 !evidence/controls.json
+!evidence/readiness.json
+!evidence/readiness.svg
+!evidence/readiness-before.json
 !evidence/scope.json
 !evidence/scope-before.json
 !evidence/costs.json

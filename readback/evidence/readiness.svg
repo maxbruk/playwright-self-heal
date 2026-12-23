@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600" role="img">
+<title>Time from validation start to Save or refusal for the rules policy</title>
+<rect width="1040" height="600" rx="18" fill="#112b37"/>
+<text x="34" y="38" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#54e2c1" font-weight="700">READBACK    /    RULES WITH MEMORY</text>
+<text x="34" y="78" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="32" fill="#f5fcfc" font-weight="700">When is Save ready?</text>
+<text x="34" y="110" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#b2cbd4" font-weight="500">Time from the start of validation to the click or the decision to stop.</text>
+<text x="34" y="154" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#b2cbd4" font-weight="700">REVIEW</text>
+<text x="222" y="154" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#b2cbd4" font-weight="700">BEFORE</text>
+<text x="854" y="154" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#b2cbd4" font-weight="700">AFTER</text>
+<path d="M332.0 169 L332.0 529" stroke="#345260" stroke-width="1" stroke-linecap="round"/>
+<text x="332.0" y="154" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#b2cbd4" font-weight="700">0 ms</text>
+<path d="M435.1 169 L435.1 529" stroke="#345260" stroke-width="1" stroke-linecap="round"/>
+<text x="435.1111111111111" y="154" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#b2cbd4" font-weight="700">200 ms</text>
+<path d="M538.2 169 L538.2 529" stroke="#345260" stroke-width="1" stroke-linecap="round"/>
+<text x="538.2222222222222" y="154" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#b2cbd4" font-weight="700">400 ms</text>
+<path d="M641.3 169 L641.3 529" stroke="#345260" stroke-width="1" stroke-linecap="round"/>
+<text x="641.3333333333333" y="154" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#b2cbd4" font-weight="700">600 ms</text>
+<path d="M744.4 169 L744.4 529" stroke="#345260" stroke-width="1" stroke-linecap="round"/>
+<text x="744.4444444444445" y="154" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#b2cbd4" font-weight="700">800 ms</text>
+<text x="34" y="187" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">Ready at once</text>
+<text x="222" y="187" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Save</text>
+<path d="M332.0 181 L357.3 181" stroke="#54e2c1" stroke-width="4" stroke-linecap="round"/>
+<path d="M332.4 173 L332.4 189" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="357.3" cy="181" r="5" fill="#54e2c1"/>
+<text x="854" y="187" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#54e2c1" font-weight="700">Save</text>
+<text x="1006" y="187" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">49 ms</text>
+<text x="34" y="224" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">175 ms check</text>
+<text x="222" y="224" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 218 L435.5 218" stroke="#54e2c1" stroke-width="4" stroke-linecap="round"/>
+<path d="M422.7 210 L422.7 226" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="435.5" cy="218" r="5" fill="#54e2c1"/>
+<text x="854" y="224" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#54e2c1" font-weight="700">Save</text>
+<text x="1006" y="224" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">201 ms</text>
+<text x="34" y="261" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">325 ms check</text>
+<text x="222" y="261" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 255 L513.2 255" stroke="#54e2c1" stroke-width="4" stroke-linecap="round"/>
+<path d="M499.8 247 L499.8 263" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="513.2" cy="255" r="5" fill="#54e2c1"/>
+<text x="854" y="261" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#54e2c1" font-weight="700">Save</text>
+<text x="1006" y="261" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">352 ms</text>
+<text x="34" y="298" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">530 ms check</text>
+<text x="222" y="298" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 292 L616.7 292" stroke="#54e2c1" stroke-width="4" stroke-linecap="round"/>
+<path d="M605.4 284 L605.4 300" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="616.7" cy="292" r="5" fill="#54e2c1"/>
+<text x="854" y="298" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#54e2c1" font-weight="700">Save</text>
+<text x="1006" y="298" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">552 ms</text>
+<text x="34" y="335" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">1.6 s check</text>
+<text x="222" y="335" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 329 L760.0 329" stroke="#ffc183" stroke-width="4" stroke-linecap="round"/>
+<circle cx="760.0" cy="329" r="5" fill="#ffc183"/>
+<text x="854" y="335" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#ffc183" font-weight="700">Stop</text>
+<text x="1006" y="335" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">830 ms</text>
+<text x="34" y="372" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">Stalled</text>
+<text x="222" y="372" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 366 L760.0 366" stroke="#ffc183" stroke-width="4" stroke-linecap="round"/>
+<circle cx="760.0" cy="366" r="5" fill="#ffc183"/>
+<text x="854" y="372" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#ffc183" font-weight="700">Stop</text>
+<text x="1006" y="372" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">830 ms</text>
+<text x="34" y="409" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">Scope expands</text>
+<text x="222" y="409" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 403 L482.1 403" stroke="#ffc183" stroke-width="4" stroke-linecap="round"/>
+<path d="M466.6 395 L466.6 411" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="482.1" cy="403" r="5" fill="#ffc183"/>
+<text x="854" y="409" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#ffc183" font-weight="700">Stop</text>
+<text x="1006" y="409" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">291 ms</text>
+<text x="34" y="446" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">Button replaced</text>
+<text x="222" y="446" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 440 L507.9 440" stroke="#ffc183" stroke-width="4" stroke-linecap="round"/>
+<path d="M490.1 432 L490.1 448" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="507.9" cy="440" r="5" fill="#ffc183"/>
+<text x="854" y="446" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#ffc183" font-weight="700">Stop</text>
+<text x="1006" y="446" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">341 ms</text>
+<text x="34" y="483" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">Two Save buttons</text>
+<text x="222" y="483" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 477 L457.0 477" stroke="#ffc183" stroke-width="4" stroke-linecap="round"/>
+<path d="M456.0 469 L456.0 485" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="457.0" cy="477" r="5" fill="#ffc183"/>
+<text x="854" y="483" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#ffc183" font-weight="700">Stop</text>
+<text x="1006" y="483" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">242 ms</text>
+<text x="34" y="520" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="600">New status text</text>
+<text x="222" y="520" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="500">Stop</text>
+<path d="M332.0 514 L455.5 514" stroke="#ffc183" stroke-width="4" stroke-linecap="round"/>
+<path d="M443.5 506 L443.5 522" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="455.5" cy="514" r="5" fill="#ffc183"/>
+<text x="854" y="520" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#ffc183" font-weight="700">Stop</text>
+<text x="1006" y="520" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#f5fcfc" font-weight="500">240 ms</text>
+<path d="M34.0 543 L1006.0 543" stroke="#345260" stroke-width="1" stroke-linecap="round"/>
+<path d="M39.0 562 L39.0 578" stroke="#f5fcfc" stroke-width="3" stroke-linecap="round"/>
+<text x="55" y="576" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#f5fcfc" font-weight="500">Save became available</text>
+<text x="313" y="576" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#b2cbd4" font-weight="500">Rows without a white mark ended while Save was still disabled.</text>
+</svg>
