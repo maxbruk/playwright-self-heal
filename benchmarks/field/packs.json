@@ -1,0 +1,32 @@
+[
+  {
+    "id": "gemma",
+    "alias": "gemma-4-26b-a4b-it",
+    "name": "Gemma 4 26B A4B",
+    "file": "Gemma-4-26B-A4B-it-NVFP4-F8.basalt",
+    "repo": "jesdga/Gemma-4-Basalt",
+    "rev": "7e2073bb9cfd8e5cc94765656d95c03668c3b676",
+    "sha": "47b5c5a4fcabee663544a4a6b1f7551bfe780b4925b02b6f1cd0ff5ae8e2db9d",
+    "size": 18425226881
+  },
+  {
+    "id": "inkling",
+    "alias": "inkling-2-mini",
+    "name": "Inkling 2 Mini",
+    "file": "Inkling-2-Mini-NVFP4-MX8.basalt",
+    "repo": "jesdga/Inkling-2-Mini-Basalt",
+    "rev": "98f097d09dc22378360ed83602ecf41d7cad417a",
+    "sha": "28ec70723feaa037942a02f55b9d5e898276f3e62a3b1fa083745f932a041b99",
+    "size": 19606374189
+  },
+  {
+    "id": "qwen",
+    "alias": "qwen4-35b-a3b-cyber",
+    "name": "Qwen4 35B A3B Cyber",
+    "file": "Qwen4-35B-A3B-Cyber.basalt",
+    "repo": "johnlockejrr/Qwen4-35B-A3B-Cyber-Basalt",
+    "rev": "82dee931b0558a5afbc6bbc174cb1a92188f5314",
+    "sha": "e78d840e3e3775e1b1b0ba2b68ca42b0e8fb5a298fd383906d6fccce89b86479",
+    "size": 34384266550
+  }
+]

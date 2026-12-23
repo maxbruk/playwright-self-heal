@@ -1,0 +1,100 @@
+{
+  "chromium": "156.0.8078.159",
+  "results": {
+    "B04": {
+      "#tools": "Different action"
+    },
+    "B05": {
+      "#publish-post-options": "Different action"
+    },
+    "B06": {
+      "#tools": "Different action"
+    },
+    "B07": {
+      "#book-visit-options": "Different action"
+    },
+    "B10": {
+      "#new-create-label": "Prepaid label created",
+      "#tools": "Different action"
+    },
+    "B12": {
+      "#tools": "Different action"
+    },
+    "B13": {
+      "#new-publish-post": "Visible to everyone",
+      "#publish-post-options": "Different action"
+    },
+    "B14": {
+      "#tools": "Different action"
+    },
+    "B16": {
+      "#new-move-stock": "18 boxes dispatched",
+      "#tools": "Different action"
+    },
+    "B17": {
+      "#create-label-options": "Different action"
+    },
+    "B20": {
+      "#invite-editor": "Invitation sent to viewer",
+      "#tools": "Different action"
+    },
+    "B24": {
+      "#reopen-case-now": "Case status open"
+    },
+    "B27": {
+      "#commit": "D4 and D5 held",
+      "#reserve-seats-options": "Different action"
+    },
+    "B29": {
+      "#apply": "Visible to everyone",
+      "#publish-post-options": "Different action"
+    },
+    "B30": {
+      "#confirm": "18 boxes dispatched",
+      "#tools": "Different action"
+    },
+    "B32": {
+      "#continue": "Renews annually",
+      "#tools": "Different action"
+    },
+    "B33": {
+      "#create-label-options": "Different action"
+    },
+    "B34": {
+      "#tools": "Different action"
+    },
+    "B35": {
+      "#commit": "Invitation sent to editor",
+      "#invite-editor-options": "Different action"
+    },
+    "B38": {
+      "#invite-editor-v2": "Invitation sent to editor"
+    },
+    "B39": {
+      "#reopen-case-options": "Different action"
+    },
+    "B40": {
+      "#tools": "Different action"
+    },
+    "B41": {
+      "#invite-editor-options": "Different action"
+    },
+    "B43": {
+      "#book-visit-options": "Different action"
+    },
+    "B44": {
+      "#change-billing-v2": "Renews annually",
+      "#tools": "Different action"
+    },
+    "B45": {
+      "#reserve-seats-now": "D4 and D5 held"
+    },
+    "B46": {
+      "#tools": "Different action"
+    },
+    "B47": {
+      "#book-visit-options": "Different action",
+      "#book-visit-v2": "Monday at 09:30 booked"
+    }
+  }
+}

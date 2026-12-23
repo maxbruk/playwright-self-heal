@@ -1,12 +1,27 @@
 # Playwright Self-Heal
 
-[![Playwright Self-Heal CI](https://github.com/maxbruk/playwright-self-heal/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/maxbruk/playwright-self-heal/actions/workflows/ci.yml) · [Run the evaluation](#evaluate-the-classifier) · [See a real patch](#inspect-the-output) · [Read the guardrails](src/playwright_heal/patcher.py)
+[![Playwright Self-Heal CI](https://github.com/maxbruk/playwright-self-heal/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/maxbruk/playwright-self-heal/actions/workflows/ci.yml) · [Download the interactive report](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/docs/assets/browser-and-desktop.zip) · [Inspect the evidence](benchmarks/field) · [See a real patch](#inspect-the-output) · [Read the guardrails](src/playwright_heal/patcher.py)
 
 **When should an AI agent refuse to fix a failing test?** This Python CLI uses browser evidence to distinguish broken selectors from product defects. A model can propose a locator change. The runner checks the code, reruns the exact pytest case and keeps the change only after a pass.
 
-![A four-test SauceDemo run. Login passed. Two tests were repaired in one retry each. The injected HTTP 500 produced a defect report. DOM context fell from 45,332 to 10,110 characters.](docs/assets/benchmark.svg)
+## Three local models, 48 browser failures and eight desktop tasks
 
-This [four-test demo](demo_tests) ran against SauceDemo with local heuristics. The chart measures HTML characters before and after [DOM pruning](src/playwright_heal/pruner.py). It makes no claim about model accuracy or billed tokens. The outage comes from an [intercepted HTTP response](demo_tests/test_backend_failure.py).
+![A matrix of browser cases verified by Chromium. Inkling led with 41 of 48. On a separate VM desktop, Qwen4 and OCR rules both completed seven of eight tasks.](docs/assets/field.svg)
+
+**A plausible button can still be wrong.** In the cinema test, the rules and Qwen4 chose “Reserve parking” when the user needed two seats. Gemma clicked the right button. The rules chose the right action 40 times, but only 27 outcomes held up in the browser.
+
+[**Download the interactive report**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/docs/assets/browser-and-desktop.zip) · [Read the method](benchmarks/field) · [Browse the failures](benchmarks/field/data/observations.json) · [Check the scores](benchmarks/field/score.py)
+
+Extract the ZIP and open the HTML file. Select any of the 48 controlled failures, compare model decisions or step through the recorded guest desktop. The report works offline. All three models ran locally through Basalt on one RTX 5070 Ti.
+
+<details>
+<summary>See how two agents handled the same inventory change</summary>
+
+![Qwen4 clicks the numeric input for Cobalt in the guest application before typing 37 and saving.](docs/assets/desktop-replay.png)
+
+In task D03, Qwen4 clicked the number field and saved 37. Inkling clicked above the field, tried to type 37 and saved the unchanged value of 10. The grader checks the record after Save. These eight tasks use one purpose-built Linux app in a network-disabled guest container inside a WSL2 VM.
+
+</details>
 
 ## Try the browser loop locally
 
@@ -52,6 +67,10 @@ The local rules matched all eight fixtures in the [recorded baseline](benchmarks
 An AST check cannot establish that two controls have the same business meaning. Review the diff and rerun the surrounding suite before merging a repair.
 
 ## Inspect the output
+
+![A four-test SauceDemo run. Login passed. Two tests were repaired in one retry each. The injected HTTP 500 produced a defect report. DOM context fell from 45,332 to 10,110 characters.](docs/assets/benchmark.svg)
+
+This [four-test demo](demo_tests) ran against SauceDemo with local heuristics. The chart measures HTML characters before and after [DOM pruning](src/playwright_heal/pruner.py). It makes no claim about model accuracy or billed tokens. The outage comes from an [intercepted HTTP response](demo_tests/test_backend_failure.py).
 
 The screenshots below come from an earlier local Ollama run. The chart above uses the reproducible heuristic run.
 

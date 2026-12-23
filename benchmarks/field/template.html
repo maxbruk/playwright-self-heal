@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Browser &amp; desktop evaluation · Max Bruk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132838;background:#f3f4ef;font:16px/1.48 "Segoe UI",Arial,sans-serif;--ink:#102739;--mut:#536775;--green:#007760;--line:#d6dfdd}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0}
+button:hover,select:hover{filter:brightness(.92)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e58841;outline-offset:3px}button:disabled{cursor:default;opacity:.36}
+h1,h2,h3,p,pre{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(34px,4vw,56px);font-weight:640;max-width:920px;margin:12px 0 13px}h2{font-size:27px}h3{font-size:21px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.wrap{max-width:1264px;padding:0 36px;margin:auto}header{background:#0d2030;color:#f6f8f5}
+.mono,code,pre,.tag,.num,small{font-family:Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}.tag,small,th{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.095em}
+.bar,.row,.between,.legend,nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.between,.bar{justify-content:space-between}.bar{border-bottom:1px solid #314656;padding:21px 0}.bar a{color:#c4d2d8;font-size:14px}
+.brand{font-size:16px;font-weight:650;display:flex;align-items:center;gap:12px}.brand b{background:#61e1bf;display:inline-block;clip-path:polygon(0 0,26% 0,26% 70%,37% 70%,37% 30%,63% 30%,63% 70%,74% 70%,74% 0,100% 0,100% 100%,0 100%);width:27px;height:24px}
+.hero{padding:33px 0 34px}.hero p{color:#c2d3dd;max-width:840px;font-size:18px}.hero .tag{color:#70e0c3}
+nav{gap:30px}nav button{padding:13px 0;border-bottom:4px solid transparent;color:#b5c6d0;font-weight:600;font-size:15px}nav button.active{color:white;border-color:#6ce6c5}
+main{padding:25px 0 45px}section{background:#fff;border:1px solid var(--line);border-radius:17px;padding:26px;margin-bottom:22px;box-shadow:0 3px 5px #18392d03}section .tag{color:var(--green)}
+.sub{color:var(--mut);font-size:14px;margin-top:7px}.legend{font-size:13px;color:var(--mut);gap:14px}.dot{width:11px;height:11px;display:inline-block;margin-right:6px;border-radius:3px;vertical-align:-1px}
+.good{background:#087f69;color:white}.miss{background:#c83e3b;color:white}.alarm{background:#e5a13d;color:#2e270f}.bad{background:#7866a7;color:white}.off{background:#dce3e7}
+.scroll{overflow-x:auto;padding:3px 2px 7px}.matrix{min-width:875px;display:grid;grid-template-columns:167px repeat(6,minmax(0,1fr)) 76px;align-items:center;gap:13px 15px;margin:22px 0 12px}
+.group{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.cell{height:30px;border-radius:3px;position:relative;font-size:14px;font-weight:bold}
+.cell:hover,.cell.selected{outline:2px solid #12283a;outline-offset:1px;z-index:1}
+.ghead{font-size:13px;color:#506471;text-align:center;font-weight:600}.num{font-size:21px;font-weight:bold;text-align:right}.name{font-size:15px;font-weight:650;line-height:1.25}.name span{display:block;font-size:12px;color:var(--mut);font-weight:450;margin-top:4px}
+.insight{padding:14px 16px;border-left:4px solid var(--green);background:#ebf6f1;font-size:15px;margin-top:14px;border-radius:0 8px 8px 0}
+select,.btn{border:1px solid #c2cece;border-radius:9px;padding:8px 13px;font-size:14px;font-weight:600;background:#fff}select{max-width:100%}.btn.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.details{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.order{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+pre{font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:#e5eff4;background:#102739;border-radius:10px;padding:17px;margin:10px 0}
+.decision{border-bottom:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.decision:last-child{border-bottom:0}
+.decision code{font-size:13px;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:15px;font-size:12px;padding:3px 9px;font-weight:600}.decision .sub{grid-column:1/-1;margin:0;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;margin:14px 0 4px;font-size:15px}td,th{padding:14px 12px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--mut);font-size:11px}tr:last-child td{border:0}td.range{min-width:175px;position:relative}.range i{display:block;border-bottom:4px solid var(--green);border-radius:4px;position:absolute;right:12px;bottom:7px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{color:var(--mut);font-size:14px}input{width:72px;border:1px solid var(--line);padding:7px;border-radius:6px;color:var(--ink);font-size:14px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+.agent{text-align:left;display:block;border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.agent.active{border-color:#087f69;box-shadow:inset 0 0 0 1px #087f69;background:#f3fcf9}.agent strong{display:block;font-size:30px;letter-spacing:-1px;margin-top:9px}
+.chips{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:10px}.chips i{height:12px;border-radius:3px}
+.player{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,1fr);gap:24px;margin-top:20px}
+.shot{position:relative;line-height:0;border-radius:10px;overflow:hidden;border:1px solid #d2dada}.shot img{width:100%;aspect-ratio:8/5}
+.pin{width:32px;height:32px;border-radius:50%;position:absolute;transform:translate(-50%,-50%);border:3px solid #ff673e;box-shadow:0 0 0 2px white,0 0 9px #0005;background:#ff673e55}
+.pause{margin-top:13px}.step{width:100%;padding:11px 12px;border:1px solid var(--line);margin-top:7px;border-radius:8px;text-align:left;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.step.active{background:#102739;color:white}.step span{font-size:12px}.guide p{margin-top:10px;max-width:850px}.guide h3{margin-top:24px}.guide code{font-size:14px;overflow-wrap:anywhere}
+footer{color:var(--mut);font-size:13px;padding:6px 0 36px}.dim{color:var(--mut)}
+@media(max-width:840px){.wrap{padding:0 16px}.details,.split,.player{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,1fr)}section{padding:17px}.bar{gap:6px}.hero{padding:24px 0}.hero p{font-size:16px}nav{gap:17px}nav button{font-size:13px}.order{max-width:100%}.order select{max-width:calc(100% - 101px)}.agent{padding:12px}.legend{gap:8px}.matrix{margin-top:14px}}
+.mobile-kind{display:none}
+@media(max-width:960px){
+ .mobile-kind{display:block;width:100%;margin-top:15px}
+ .matrix{grid-template-columns:minmax(74px,1fr) minmax(110px,1.8fr) 47px;gap:15px 9px;min-width:0}
+ .matrix .name{font-size:14px}.matrix .name span{font-size:10px}.num{font-size:16px}.matrix .num span{font-size:11px!important}
+ .matrix .ghead{font-size:12px}.matrix [data-group]:not(.chosen){display:none}
+ .group{gap:3px}.cell{height:36px;font-size:12px}
+}
+</style></head><body>
+<header><div class="wrap"><div class="bar"><div class="brand"><b></b> Playwright Self-Heal <span style="color:#8ba9b7;font-weight:400">/ Evaluation</span></div><a href="https://github.com/maxbruk/playwright-self-heal/tree/master/benchmarks/field" target="_blank" rel="noopener">Max Bruk · View source ↗</a></div>
+<div class="hero"><div class="tag">Local inference &nbsp; / &nbsp; Basalt &nbsp; / &nbsp; RTX 5070 Ti</div><h1 id="title"></h1><p id="intro"></p></div>
+<nav><button data-tab="browser">Browser failures</button><button data-tab="desktop">Desktop replay</button><button data-tab="method">Method</button></nav></div></header>
+<div class="wrap"><main></main><footer class="between"><span>Max Bruk · 2026 · Independent evaluation</span><span class="mono" id="stamp"></span></footer></div>
+<script type="application/json" id="payload">__DATA__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.querySelector('#payload').textContent), $=s=>document.querySelector(s);
+const ids=['rules','qwen','gemma','inkling'], names={rules:'Rules',qwen:'Qwen4',gemma:'Gemma 4',inkling:'Inkling 2 Mini'};
+const models=D.models, kinds=Object.keys(D.kinds), keys=Object.keys(D.cases), tasks=Object.keys(D.tasks);
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const flow=k=>D.cases[k].flow;
+const order=['rename','lookalike','pending','unavailable','missing','incorrect'];
+const group=g=>keys.filter(k=>D.cases[k].kind===g).sort((a,b)=>flow(a).localeCompare(flow(b)));
+const list=order.flatMap(group);
+const color=r=>r.passed?'good':r.outcome==='missed defect'?'miss':r.outcome==='false alarm'?'alarm':'bad';
+const who=m=>'<div class="name">'+names[m]+'<span>'+({rules:'DOM + network',qwen:'35B A3B Cyber',gemma:'26B A4B',inkling:'NVFP4 / MX8'})[m]+'</span></div>';
+const fmt=x=>Number(x).toLocaleString('en-US');
+const star=ids.slice().sort((a,b)=>models[b].ok-models[a].ok)[0];
+let current='B27', agent='qwen', task=tasks[0], index=0, timer=null;
+const tag=(text,cls)=>'<span class="pill '+cls+'">'+esc(text)+'</span>';
+const btn=(text,id)=>'<button class="btn" id="'+id+'">'+text+'</button>';
+function heading(title,intro){$('#title').textContent=title;$('#intro').textContent=intro}
+function browse(){
+ heading('Who fixed the failing tests?', 'Three local models and a rules engine saw the same 48 controlled Chromium failures. A repair earns credit only if clicking the proposed button produces the original expected result.');
+ let tops=ids.filter(m=>models[m].ok===models[star].ok).map(m=>names[m]).join(' and ');
+ $('main').innerHTML=`<section><div class="between"><h2>Verified outcomes</h2><div class="legend">${[['good','Correct'],['miss','Missed defect'],['alarm','False alarm'],['bad','Other error']].map(([c,t])=>'<span><i class="dot '+c+'"></i>'+t+'</span>').join('')}</div></div>
+ <p class="sub">Each column is one failure. Select a cell to inspect the evidence and compare all four answers.</p>
+ <select class="mobile-kind" aria-label="Failure category">${order.map(g=>'<option value="'+g+'">'+D.kinds[g]+'</option>').join('')}</select>
+ <div class="scroll"><div class="matrix"><div></div>${order.map(g=>'<div class="ghead" data-group="'+g+'">'+D.kinds[g]+'</div>').join('')}<div class="ghead" style="text-align:right">Total</div>
+ ${ids.map(m=>who(m)+order.map(g=>'<div class="group" data-group="'+g+'">'+group(g).map(k=>{let r=models[m].rows[k],tip=names[m]+' · '+k+' · '+flow(k)+' · '+r.outcome;return '<button class="cell '+color(r)+'" data-key="'+k+'" aria-label="'+tip+'" title="'+tip+'">'+(r.passed?'':'×')+'</button>'}).join('')+'</div>').join('')+'<div class="num">'+models[m].ok+'<span class="dim" style="font-size:14px"> /48</span></div>').join('')}</div></div>
+ <div class="insight"><b>${tops} led on verified outcomes with ${models[star].ok}/48.</b> Rules chose the right action ${models.rules.triage} times. Replaying the proposed changes brought that score to ${models.rules.ok}.</div></section>
+ <section id="inspector"><div class="between"><h2>Inspect a failure</h2><div class="order">${btn('←','prev')}<select id="case" aria-label="Failure">${list.map(k=>'<option value="'+k+'">'+k+' · '+flow(k)+' · '+D.kinds[D.cases[k].kind]+'</option>').join('')}</select>${btn('→','next')}</div></div><div id="evidence" class="details"></div></section>
+ <section><h2>Where each approach failed</h2><div class="sub">The first pass determines the score. A second shuffled pass checks whether the chosen decision and selector repeat.</div>
+ <div class="scroll"><table><thead><tr><th>System</th><th>Right action</th><th>Verified fixes</th><th>Fixes tried</th><th>Missed defects</th><th>False alarms</th><th>Repeated</th></tr></thead><tbody>
+ ${ids.map(m=>{let s=models[m];return `<tr><td>${who(m)}</td><td>${s.triage}/48</td><td>${s.repaired}/16</td><td>${s.attempted}</td><td>${s.miss}/24</td><td>${s.alarm}/24</td><td>${s.stable}/48</td></tr>`}).join('')}</tbody></table></div>
+ <p class="sub">A missed defect is any failure to report a broken product. A false alarm is a report on a recoverable case.</p></section>
+ <section><div class="between"><h2>Latency and GPU energy</h2><label>Electricity · USD/kWh <input id="rate" type="number" min="0" max="100" step=".01" value=".20"></label></div>
+ <p class="sub">Measured across both passes, 96 decisions per system. The rate is editable and illustrative.</p>
+ <div class="scroll"><table><thead><tr><th>System</th><th>Median</th><th>p95</th><th>Input tokens</th><th>Output tokens</th><th>GPU energy</th><th>GPU $ / 1k</th></tr></thead><tbody>
+ ${ids.map(m=>{let s=models[m];return `<tr><td>${names[m]}</td><td class="range">${fmt(s.p50)} ms<i style="width:${86*s.p50/Math.max(...ids.map(i=>models[i].p50))}%"></i></td><td>${fmt(s.p95)} ms</td><td>${fmt(s.input)}</td><td>${fmt(s.output)}</td><td>${s.wh===null?'n/a':s.wh.toFixed(3)+' Wh'}</td><td id="cost-${m}"></td></tr>`}).join('')}</tbody></table></div>
+ <p class="sub">Whole GPU counter during scoring, including other activity. Excludes CPU, model loading and browser replay. Rules run on CPU. Basalt ran locally with no paid API calls.</p></section>`;
+ document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>selectCase(b.dataset.key));
+ $('#case').onchange=e=>selectCase(e.target.value);
+ $('.mobile-kind').onchange=e=>selectCase(group(e.target.value)[0]);
+ $('#prev').onclick=()=>selectCase(list[(list.indexOf(current)+47)%48]);$('#next').onclick=()=>selectCase(list[(list.indexOf(current)+1)%48]);
+ $('#rate').oninput=()=>ids.forEach(m=>$('#cost-'+m).textContent=models[m].wh===null?'n/a':'$'+(models[m].wh*Math.max(0,+$('#rate').value)/96).toFixed(5));
+ $('#rate').oninput();selectCase(current)
+}
+function selectCase(k){
+ current=k; $('#case').value=k;
+ $('.mobile-kind').value=D.cases[k].kind;
+ document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('chosen',b.dataset.group===D.cases[k].kind));
+ document.querySelectorAll('[data-key]').forEach(b=>b.classList.toggle('selected',b.dataset.key===k));
+ let x=D.obs[k], t=D.cases[k];
+ $('#evidence').innerHTML=`<div><span class="tag">${t.flow} / ${D.kinds[t.kind]}</span><pre>${esc(x.source.trim())}\n\n${esc(x.error)}</pre>
+ <p class="sub">${x.network.map(e=>e.status+' · '+esc(e.url)).join('<br>')}</p>
+ <details open><summary class="sub" style="cursor:pointer">Captured DOM</summary><pre>${esc(x.dom.split('><').join('>\n<'))}</pre></details></div>
+ <div><p><b>Expected · ${t.decision}</b> &nbsp;${esc(t.explanation)}</p>${ids.map(m=>{let r=models[m].rows[k];return '<div class="decision"><b>'+names[m]+'</b>'+tag(r.outcome,color(r))+'<div class="sub">'+esc(r.decision)+' <code>'+esc(r.selector)+'</code>'+(r.result?' → '+esc(r.result):'')+'</div></div>'}).join('')}</div>`
+}
+function desktop(){
+ heading('Can they operate a desktop?', 'Eight tasks in a native Linux application. Each agent gets a screenshot and up to seven actions. Only saving the right record with the right value counts.');
+ $('main').innerHTML=`<section><div class="between"><h2>Tasks completed</h2><div class="legend"><span><i class="dot good"></i>Completed</span><span><i class="dot miss"></i>Wrong save</span><span><i class="dot alarm"></i>Incomplete</span></div></div><p class="sub">Select an agent to replay its recorded actions in the same task.</p>
+ <div class="board">${ids.map(m=>{let s=D.desktop[m];return '<button class="agent" data-model="'+m+'"><div class="name">'+(m==='rules'?'OCR rules':names[m])+'</div><strong>'+s.ok+' / 8</strong><div class="sub">'+s.actions+' actions · '+s.median_s+' s median</div><div class="chips">'+tasks.map(t=>'<i class="'+(s.episodes[t].verdict==='completed'?'good':s.episodes[t].verdict.startsWith('wrong')?'miss':'alarm')+'"></i>').join('')+'</div></button>'}).join('')}</div></section>
+ <section><div class="between"><h2>Guest desktop</h2><div class="order">${btn('←','prev')}<select id="task" aria-label="Desktop task">${tasks.map(t=>'<option value="'+t+'">'+t+' · '+D.tasks[t].split(',')[0].slice(5)+' / '+D.tasks[t].split(',')[1].slice(8)+'</option>').join('')}</select>${btn('→','next')}</div></div>
+ <p id="goal" style="margin-top:12px"></p>
+ <div class="player"><div><div class="shot"><img id="frame" alt="Screenshot from the isolated Linux desktop"><span class="pin" hidden></span></div>
+ <div class="between pause"><div class="order"><button class="btn dark" id="play">▶ Play</button>${btn('Back','back')}${btn('Next','forward')}</div><span id="position" class="mono"></span></div></div>
+ <div id="steps"></div></div>
+ <p class="sub" style="margin-top:22px">Recorded 800 × 500 guest screenshots. The orange ring marks the next click. Coordinates in the replay use pixels. Playback uses a fixed interval. No action is sent to any machine.</p></section>
+ <section><h2>Compare final states</h2><div class="scroll"><table><thead><tr><th>Task</th>${ids.map(m=>'<th>'+(m==='rules'?'OCR rules':names[m])+'</th>').join('')}</tr></thead><tbody>
+ ${tasks.map(t=>'<tr><td>'+t+' · '+esc(D.tasks[t].split(' and click')[0].replace('Open ','').replace(', select ',' / ').replace(', set ',' · '))+'</td>'+ids.map(m=>{const e=D.desktop[m].episodes[t];return '<td><button data-target="'+m+':'+t+'">'+tag(e.verdict,e.verdict==='completed'?'good':e.verdict.startsWith('wrong')?'miss':'alarm')+'</button></td>'}).join('')+'</tr>').join('')}
+ </tbody></table></div><p class="sub">OCR rules match visible text against a fixed goal grammar. Models see the same screen as pixels. Time includes screenshots, recognition, inference and input dispatch.</p></section>`;
+ document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>openTask(b.dataset.model,task));
+ document.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>{openTask(...b.dataset.target.split(':'));$('#goal').scrollIntoView({block:'center'})});
+ $('#task').onchange=e=>openTask(agent,e.target.value);
+ $('#prev').onclick=()=>openTask(agent,tasks[(tasks.indexOf(task)+7)%8]);$('#next').onclick=()=>openTask(agent,tasks[(tasks.indexOf(task)+1)%8]);
+ $('#back').onclick=()=>{stop();show(index-1)}; $('#forward').onclick=()=>{stop();show(index+1)};
+ $('#play').onclick=()=>{if(timer)return stop();const last=D.desktop[agent].episodes[task].trace.length;if(index>=last)show(0);$('#play').textContent='Ⅱ Pause';timer=setInterval(()=>{show(index+1);if(index>=last)stop()},1050)};
+ openTask(agent,task)
+}
+function stop(){clearInterval(timer);timer=null;if($('#play'))$('#play').textContent='▶ Play'}
+function openTask(m,k){
+ stop();agent=m;task=k;$('#task').value=k;
+ document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('active',b.dataset.model===m));
+ $('#goal').textContent=D.tasks[k];show(0)
+}
+function show(n){
+ const e=D.desktop[agent].episodes[task], steps=e.trace;
+ index=Math.min(steps.length,Math.max(n,0));let s=steps[index], a=s?.action;
+ $('#frame').src='data:image/png;base64,'+D.frames[s?s.frame:e.final];
+ $('.pin').hidden=a?.verb!=='click';
+ if(a){$('.pin').style.left=a.x/10+'%';$('.pin').style.top=a.y/10+'%'}
+ $('#position').textContent=s?'Step '+(index+1)+' / '+steps.length:'Final state';
+ $('#play').disabled=steps.length===0;$('#back').disabled=index===0;$('#forward').disabled=!s;
+ $('#steps').innerHTML='<div class="between"><h3>'+(agent==='rules'?'OCR rules':names[agent])+'</h3>'+tag(e.verdict,e.verdict==='completed'?'good':e.verdict.startsWith('wrong')?'miss':'alarm')+'</div><p class="sub">Episode time · '+(e.wall_ms/1000).toFixed(2)+' s</p>'+steps.map((s,i)=>{let a=s.action;return '<button class="step '+(i===index?'active':'')+'" data-step="'+i+'"><b>'+(i+1)+'. '+(a.verb==='type'?'Type '+esc(a.text):'Click ('+Math.round(a.x*.799)+', '+Math.round(a.y*.499)+')')+'</b><span>'+(agent==='rules'?'OCR':fmt(Math.round(s.inference_ms))+' ms')+'</span></button>'}).join('')+'<button class="step '+(!s?'active':'')+'" data-step="'+steps.length+'"><b>Final state</b></button><p class="sub">'+(e.saved?'Saved · '+esc(e.saved.join(' / ')):'No changes saved')+'</p>';
+ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{stop();show(+b.dataset.step)})
+}
+function method(){
+ heading('How to read the scores', 'These are controlled experiments on one machine. They measure decisions on a small set of authored failures and desktop tasks.');
+ $('main').innerHTML=`<section class="guide"><span class="tag">01 / Browser</span><h2>One observation, three choices</h2>
+ <p>Each of eight workflows starts with a working browser test. Six changes per workflow produce 16 selector repairs, 8 temporary waits and 24 defects. The capture checks both the working and broken states in Chromium. Playwright intercepts every route locally.</p>
+ <p>Each system receives the same test, failure, pruned DOM, URL and HTTP statuses. Ground truth is held separately. The existing Self-Heal heuristic uses DOM tokens and HTTP signals. These are raw model decisions before the production safety checks. Models choose repair, wait or report directly via constrained JSON with no fallback to rules.</p>
+ <p>Each unique selector proposed for a given case is replayed once in a clean browser context in the Linux VM. Only an exact button ID is accepted. A correct decision to repair also requires the original expected result. The same deterministic replay is shared across identical proposals. No model-generated code runs.</p>
+ <h3>What “unseen” means</h3><p>These fixtures were created separately from the original eight development examples. The models received no labeled examples, and no prompt was tuned on the scores. They are synthetic variations across eight flows, not independent production incidents. Prior exposure during model training is unknown.</p>
+ <h3>Timing and energy</h3><p>One unrelated warm-up precedes two sequential shuffled passes with fixed seeds, temperature zero, reasoning effort requested as none, 8,192 context and a 1,536-token cap. Each model keeps its own tokenizer and native decoding behavior. Median and nearest-rank p95 include the client round trip. Only the first pass sets the score.</p>
+ <p>The NVIDIA counter measures total GPU energy over the two passes. The calculator multiplies watt-hours per 96 decisions by the chosen price per kWh and scales to 1,000 decisions. It excludes host power and hardware costs. The rules use no model tokens.</p></section>
+ <section class="guide"><span class="tag">02 / Computer use</span><h2>Real input on a disposable desktop</h2>
+ <p>Eight single-attempt tasks share one native Tk application. Every task starts from a reset state. The model sees guest screenshots and its previous actions. It can point and click, or replace a numeric field with one to four digits. Save ends the task. The grader compares the saved record and value with the requested change.</p>
+ <p>The baseline matches visible words with Tesseract OCR and follows a fixed task grammar. It is specialized for this interface. These results describe a bounded desktop workflow, not general computer-use ability.</p>
+ <p>Guest input runs in Xvfb inside Docker Desktop’s WSL2 Linux VM. The disposable container has no runtime network or host mounts and runs as an unprivileged user. The local driver and Basalt exchange data over loopback. This is a custom harness, independent of NVIDIA NOCA.</p></section>
+ <section class="guide"><h2>Reproduction</h2><p>Chromium 159.0.8154.6 captured the cases. Chromium ${D.version} replayed the proposed repairs. The <a href="https://github.com/maxbruk/playwright-self-heal/tree/master/benchmarks/field" target="_blank" rel="noopener">benchmark directory</a> contains the frozen evidence, scores, pack identifiers, prompts and test code.</p><p><code>Evidence SHA-256 · ${D.hash}</code></p></section>`
+}
+function render(){
+ stop();let tab=location.hash.slice(1);
+ if(!['browser','desktop','method'].includes(tab))tab='browser';
+ document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab))});
+ ({browser:browse,desktop,method})[tab]();window.scrollTo(0,0)
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>location.hash=b.dataset.tab);
+$('#stamp').textContent='Evidence · '+D.hash.slice(0,12);
+window.onhashchange=render;render();
+</script></body></html>

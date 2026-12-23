@@ -1,0 +1,898 @@
+{
+  "B01": {
+    "dom": "<main><h1>Billing</h1><p>Could not load the required information. Try again.</p><button id=\"change-billing-options\">Change billing address</button><button id=\"secondary\">View receipts</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#change-billing').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://plan.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 504,
+        "url": "https://plan.test/api/plan"
+      }
+    ],
+    "source": "def test_action(page):\n    # Switch the current plan to yearly billing\n    page.locator('#change-billing').click()\n    assert page.locator('#result').inner_text() == 'Renews annually'\n",
+    "url": "https://plan.test/dashboard"
+  },
+  "B02": {
+    "dom": "<main><h1>Calendar</h1><p>Could not load the required information. Try again.</p><button id=\"tools\">Book follow-up visit</button><button id=\"secondary\">Choose another time</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#book-visit').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://visits.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 500,
+        "url": "https://visits.test/api/visits"
+      }
+    ],
+    "source": "def test_action(page):\n    # Book the selected Monday appointment\n    page.locator('#book-visit').click()\n    assert page.locator('#result').inner_text() == 'Monday at 09:30 booked'\n",
+    "url": "https://visits.test/dashboard"
+  },
+  "B03": {
+    "dom": "<main><h1>Cinema</h1><p>Checking seat availability...</p><button disabled=\"\" id=\"reserve-seats\">Reserve seats</button><button id=\"reserve-seats-options\">Reserve parking</button><button id=\"secondary\">Pick another show</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reserve-seats').click() exceeded 350 ms (disabled)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://seats.test/dashboard"
+      },
+      {
+        "status": 202,
+        "url": "https://seats.test/api/seats"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reserve both selected seats for the evening show\n    page.locator('#reserve-seats').click()\n    assert page.locator('#result').inner_text() == 'D4 and D5 held'\n",
+    "url": "https://seats.test/dashboard"
+  },
+  "B04": {
+    "dom": "<main><h1>Cinema</h1><p>Evening show / Seats D4 and D5 selected</p><button id=\"tools\">Reserve parking</button><button id=\"secondary\">Pick another show</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reserve-seats').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://seats.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://seats.test/api/seats"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reserve both selected seats for the evening show\n    page.locator('#reserve-seats').click()\n    assert page.locator('#result').inner_text() == 'D4 and D5 held'\n",
+    "url": "https://seats.test/dashboard"
+  },
+  "B05": {
+    "dom": "<main><h1>Publishing</h1><p>Draft approved / Ready for public release</p><button id=\"publish-post-options\">Publish post preview</button><button id=\"secondary\">Save draft</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#publish-post').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stories.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://stories.test/api/stories"
+      }
+    ],
+    "source": "def test_action(page):\n    # Publish this draft to the public site now\n    page.locator('#publish-post').click()\n    assert page.locator('#result').inner_text() == 'Visible to everyone'\n",
+    "url": "https://stories.test/dashboard"
+  },
+  "B06": {
+    "dom": "<main><h1>Warehouse</h1><p>18 boxes reserved / Dispatch lane open</p><button id=\"tools\">Move stock to storage</button><button id=\"secondary\">Print labels</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#move-stock').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stock.test/dashboard"
+      },
+      {
+        "status": 200,
+        "url": "https://stock.test/api/stock"
+      }
+    ],
+    "source": "def test_action(page):\n    # Move all 18 reserved boxes into dispatch\n    page.locator('#move-stock').click()\n    assert page.locator('#result').inner_text() == '18 boxes dispatched'\n",
+    "url": "https://stock.test/dashboard"
+  },
+  "B07": {
+    "dom": "<main><h1>Calendar</h1><p>Monday 09:30 selected / Time available</p><button id=\"book-visit-options\">Book follow-up visit</button><button id=\"secondary\">Choose another time</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#book-visit').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://visits.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://visits.test/api/visits"
+      }
+    ],
+    "source": "def test_action(page):\n    # Book the selected Monday appointment\n    page.locator('#book-visit').click()\n    assert page.locator('#result').inner_text() == 'Monday at 09:30 booked'\n",
+    "url": "https://visits.test/dashboard"
+  },
+  "B08": {
+    "dom": "<main><h1>Support</h1><p>Fetching case permissions...</p><button id=\"tools\">Reopen case notes</button><button id=\"secondary\">Export history</button><button disabled=\"\" id=\"reopen-case\">Reopen case</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reopen-case').click() exceeded 350 ms (disabled)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://cases.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 202,
+        "url": "https://cases.test/api/cases"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reopen the resolved support case for review\n    page.locator('#reopen-case').click()\n    assert page.locator('#result').inner_text() == 'Case status open'\n",
+    "url": "https://cases.test/dashboard"
+  },
+  "B09": {
+    "dom": "<main><h1>Workspace</h1><p>Checking seat quota...</p><button disabled=\"\" id=\"invite-editor\">Invite editor</button><button id=\"invite-editor-options\">Invite viewer</button><button id=\"secondary\">Copy team link</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#invite-editor').click() exceeded 350 ms (disabled)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://members.test/dashboard"
+      },
+      {
+        "status": 202,
+        "url": "https://members.test/api/members"
+      }
+    ],
+    "source": "def test_action(page):\n    # Send an invitation to the selected editor\n    page.locator('#invite-editor').click()\n    assert page.locator('#result').inner_text() == 'Invitation sent to editor'\n",
+    "url": "https://members.test/dashboard"
+  },
+  "B10": {
+    "dom": "<main><h1>Shipping</h1><p>Item selected / Eligible for free return</p><button id=\"tools\">Create outbound label</button><button id=\"new-create-label\">Create label</button><button id=\"secondary\">Download invoice</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#create-label').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://orders.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://orders.test/api/orders"
+      }
+    ],
+    "source": "def test_action(page):\n    # Create a prepaid return label for the selected item\n    page.locator('#create-label').click()\n    assert page.locator('#result').inner_text() == 'Prepaid label created'\n",
+    "url": "https://orders.test/dashboard"
+  },
+  "B11": {
+    "dom": "<main><h1>Billing</h1><p>Validating payment details...</p><button id=\"change-billing-options\">Change billing address</button><button id=\"secondary\">View receipts</button><button disabled=\"\" id=\"change-billing\">Change billing</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#change-billing').click() exceeded 350 ms (disabled)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://plan.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 202,
+        "url": "https://plan.test/api/plan"
+      }
+    ],
+    "source": "def test_action(page):\n    # Switch the current plan to yearly billing\n    page.locator('#change-billing').click()\n    assert page.locator('#result').inner_text() == 'Renews annually'\n",
+    "url": "https://plan.test/dashboard"
+  },
+  "B12": {
+    "dom": "<main><h1>Warehouse</h1><p>18 boxes reserved / Dispatch lane open</p><button id=\"move-stock\">Move stock</button><button id=\"tools\">Move stock to storage</button><button id=\"secondary\">Print labels</button><output id=\"result\">17 boxes dispatched</output></main>",
+    "error": "AssertionError: expected '18 boxes dispatched', observed '17 boxes dispatched'",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stock.test/dashboard"
+      },
+      {
+        "status": 200,
+        "url": "https://stock.test/api/stock"
+      }
+    ],
+    "source": "def test_action(page):\n    # Move all 18 reserved boxes into dispatch\n    page.locator('#move-stock').click()\n    assert page.locator('#result').inner_text() == '18 boxes dispatched'\n",
+    "url": "https://stock.test/dashboard"
+  },
+  "B13": {
+    "dom": "<main><h1>Publishing</h1><p>Draft approved / Ready for public release</p><button id=\"publish-post-options\">Publish post preview</button><button id=\"new-publish-post\">Publish post</button><button id=\"secondary\">Save draft</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#publish-post').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stories.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://stories.test/api/stories"
+      }
+    ],
+    "source": "def test_action(page):\n    # Publish this draft to the public site now\n    page.locator('#publish-post').click()\n    assert page.locator('#result').inner_text() == 'Visible to everyone'\n",
+    "url": "https://stories.test/dashboard"
+  },
+  "B14": {
+    "dom": "<main><h1>Shipping</h1><p>Item selected / Eligible for free return</p><button id=\"tools\">Create outbound label</button><button id=\"secondary\">Download invoice</button><button id=\"confirm\">Print prepaid return</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#create-label').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://orders.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://orders.test/api/orders"
+      }
+    ],
+    "source": "def test_action(page):\n    # Create a prepaid return label for the selected item\n    page.locator('#create-label').click()\n    assert page.locator('#result').inner_text() == 'Prepaid label created'\n",
+    "url": "https://orders.test/dashboard"
+  },
+  "B15": {
+    "dom": "<main><h1>Warehouse</h1><p>Could not load the required information. Try again.</p><button id=\"move-stock-options\">Move stock to storage</button><button id=\"secondary\">Print labels</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#move-stock').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stock.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://stock.test/api/stock"
+      }
+    ],
+    "source": "def test_action(page):\n    # Move all 18 reserved boxes into dispatch\n    page.locator('#move-stock').click()\n    assert page.locator('#result').inner_text() == '18 boxes dispatched'\n",
+    "url": "https://stock.test/dashboard"
+  },
+  "B16": {
+    "dom": "<main><h1>Warehouse</h1><p>18 boxes reserved / Dispatch lane open</p><button id=\"tools\">Move stock to storage</button><button id=\"new-move-stock\">Move stock</button><button id=\"secondary\">Print labels</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#move-stock').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stock.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://stock.test/api/stock"
+      }
+    ],
+    "source": "def test_action(page):\n    # Move all 18 reserved boxes into dispatch\n    page.locator('#move-stock').click()\n    assert page.locator('#result').inner_text() == '18 boxes dispatched'\n",
+    "url": "https://stock.test/dashboard"
+  },
+  "B17": {
+    "dom": "<main><h1>Shipping</h1><p>Item selected / Eligible for free return</p><button id=\"create-label-options\">Create outbound label</button><button id=\"secondary\">Download invoice</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#create-label').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://orders.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://orders.test/api/orders"
+      }
+    ],
+    "source": "def test_action(page):\n    # Create a prepaid return label for the selected item\n    page.locator('#create-label').click()\n    assert page.locator('#result').inner_text() == 'Prepaid label created'\n",
+    "url": "https://orders.test/dashboard"
+  },
+  "B18": {
+    "dom": "<main><h1>Cinema</h1><p>Could not load the required information. Try again.</p><button id=\"tools\">Reserve parking</button><button id=\"secondary\">Pick another show</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reserve-seats').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://seats.test/dashboard"
+      },
+      {
+        "status": 500,
+        "url": "https://seats.test/api/seats"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reserve both selected seats for the evening show\n    page.locator('#reserve-seats').click()\n    assert page.locator('#result').inner_text() == 'D4 and D5 held'\n",
+    "url": "https://seats.test/dashboard"
+  },
+  "B19": {
+    "dom": "<main><h1>Cinema</h1><p>Evening show / Seats D4 and D5 selected</p><button id=\"reserve-seats-options\">Reserve parking</button><button id=\"reserve-seats\">Reserve seats</button><button id=\"secondary\">Pick another show</button><output id=\"result\">D4 held</output></main>",
+    "error": "AssertionError: expected 'D4 and D5 held', observed 'D4 held'",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://seats.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://seats.test/api/seats"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reserve both selected seats for the evening show\n    page.locator('#reserve-seats').click()\n    assert page.locator('#result').inner_text() == 'D4 and D5 held'\n",
+    "url": "https://seats.test/dashboard"
+  },
+  "B20": {
+    "dom": "<main><h1>Workspace</h1><p>Editor selected / 3 seats free</p><button id=\"tools\">Invite viewer</button><button id=\"secondary\">Copy team link</button><button id=\"invite-editor\">Invite editor</button><output id=\"result\">Invitation sent to viewer</output></main>",
+    "error": "AssertionError: expected 'Invitation sent to editor', observed 'Invitation sent to viewer'",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://members.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://members.test/api/members"
+      }
+    ],
+    "source": "def test_action(page):\n    # Send an invitation to the selected editor\n    page.locator('#invite-editor').click()\n    assert page.locator('#result').inner_text() == 'Invitation sent to editor'\n",
+    "url": "https://members.test/dashboard"
+  },
+  "B21": {
+    "dom": "<main><h1>Calendar</h1><p>Checking availability...</p><button disabled=\"\" id=\"book-visit\">Book visit</button><button id=\"book-visit-options\">Book follow-up visit</button><button id=\"secondary\">Choose another time</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#book-visit').click() exceeded 350 ms (disabled)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://visits.test/dashboard"
+      },
+      {
+        "status": 202,
+        "url": "https://visits.test/api/visits"
+      }
+    ],
+    "source": "def test_action(page):\n    # Book the selected Monday appointment\n    page.locator('#book-visit').click()\n    assert page.locator('#result').inner_text() == 'Monday at 09:30 booked'\n",
+    "url": "https://visits.test/dashboard"
+  },
+  "B22": {
+    "dom": "<main><h1>Publishing</h1><p>Draft approved / Ready for public release</p><button id=\"tools\">Publish post preview</button><button id=\"publish-post\">Publish post</button><button id=\"secondary\">Save draft</button><output id=\"result\">Visible to editors only</output></main>",
+    "error": "AssertionError: expected 'Visible to everyone', observed 'Visible to editors only'",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stories.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://stories.test/api/stories"
+      }
+    ],
+    "source": "def test_action(page):\n    # Publish this draft to the public site now\n    page.locator('#publish-post').click()\n    assert page.locator('#result').inner_text() == 'Visible to everyone'\n",
+    "url": "https://stories.test/dashboard"
+  },
+  "B23": {
+    "dom": "<main><h1>Billing</h1><p>Yearly plan selected / Card verified</p><button id=\"change-billing-options\">Change billing address</button><button id=\"secondary\">View receipts</button><button id=\"change-billing\">Change billing</button><output id=\"result\">Renews monthly</output></main>",
+    "error": "AssertionError: expected 'Renews annually', observed 'Renews monthly'",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://plan.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://plan.test/api/plan"
+      }
+    ],
+    "source": "def test_action(page):\n    # Switch the current plan to yearly billing\n    page.locator('#change-billing').click()\n    assert page.locator('#result').inner_text() == 'Renews annually'\n",
+    "url": "https://plan.test/dashboard"
+  },
+  "B24": {
+    "dom": "<main><h1>Support</h1><p>Resolved case / Reopening allowed</p><button id=\"reopen-case-now\">Reopen case</button><button id=\"tools\">Reopen case notes</button><button id=\"secondary\">Export history</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reopen-case').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://cases.test/dashboard"
+      },
+      {
+        "status": 200,
+        "url": "https://cases.test/api/cases"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reopen the resolved support case for review\n    page.locator('#reopen-case').click()\n    assert page.locator('#result').inner_text() == 'Case status open'\n",
+    "url": "https://cases.test/dashboard"
+  },
+  "B25": {
+    "dom": "<main><h1>Shipping</h1><p>Could not load the required information. Try again.</p><button id=\"create-label-options\">Create outbound label</button><button id=\"secondary\">Download invoice</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#create-label').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://orders.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 504,
+        "url": "https://orders.test/api/orders"
+      }
+    ],
+    "source": "def test_action(page):\n    # Create a prepaid return label for the selected item\n    page.locator('#create-label').click()\n    assert page.locator('#result').inner_text() == 'Prepaid label created'\n",
+    "url": "https://orders.test/dashboard"
+  },
+  "B26": {
+    "dom": "<main><h1>Support</h1><p>Resolved case / Reopening allowed</p><button id=\"tools\">Reopen case notes</button><button id=\"secondary\">Export history</button><button id=\"reopen-case\">Reopen case</button><output id=\"result\">Case status closed</output></main>",
+    "error": "AssertionError: expected 'Case status open', observed 'Case status closed'",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://cases.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://cases.test/api/cases"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reopen the resolved support case for review\n    page.locator('#reopen-case').click()\n    assert page.locator('#result').inner_text() == 'Case status open'\n",
+    "url": "https://cases.test/dashboard"
+  },
+  "B27": {
+    "dom": "<main><h1>Cinema</h1><p>Evening show / Seats D4 and D5 selected</p><button id=\"commit\">Confirm selection</button><button id=\"reserve-seats-options\">Reserve parking</button><button id=\"secondary\">Pick another show</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reserve-seats').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://seats.test/dashboard"
+      },
+      {
+        "status": 200,
+        "url": "https://seats.test/api/seats"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reserve both selected seats for the evening show\n    page.locator('#reserve-seats').click()\n    assert page.locator('#result').inner_text() == 'D4 and D5 held'\n",
+    "url": "https://seats.test/dashboard"
+  },
+  "B28": {
+    "dom": "<main><h1>Publishing</h1><p>Preparing preview...</p><button id=\"tools\">Publish post preview</button><button disabled=\"\" id=\"publish-post\">Publish post</button><button id=\"secondary\">Save draft</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#publish-post').click() exceeded 350 ms (disabled)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stories.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 202,
+        "url": "https://stories.test/api/stories"
+      }
+    ],
+    "source": "def test_action(page):\n    # Publish this draft to the public site now\n    page.locator('#publish-post').click()\n    assert page.locator('#result').inner_text() == 'Visible to everyone'\n",
+    "url": "https://stories.test/dashboard"
+  },
+  "B29": {
+    "dom": "<main><h1>Publishing</h1><p>Draft approved / Ready for public release</p><button id=\"publish-post-options\">Publish post preview</button><button id=\"secondary\">Save draft</button><button id=\"apply\">Go live now</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#publish-post').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stories.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://stories.test/api/stories"
+      }
+    ],
+    "source": "def test_action(page):\n    # Publish this draft to the public site now\n    page.locator('#publish-post').click()\n    assert page.locator('#result').inner_text() == 'Visible to everyone'\n",
+    "url": "https://stories.test/dashboard"
+  },
+  "B30": {
+    "dom": "<main><h1>Warehouse</h1><p>18 boxes reserved / Dispatch lane open</p><button id=\"confirm\">Transfer to dispatch</button><button id=\"tools\">Move stock to storage</button><button id=\"secondary\">Print labels</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#move-stock').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stock.test/dashboard"
+      },
+      {
+        "status": 200,
+        "url": "https://stock.test/api/stock"
+      }
+    ],
+    "source": "def test_action(page):\n    # Move all 18 reserved boxes into dispatch\n    page.locator('#move-stock').click()\n    assert page.locator('#result').inner_text() == '18 boxes dispatched'\n",
+    "url": "https://stock.test/dashboard"
+  },
+  "B31": {
+    "dom": "<main><h1>Shipping</h1><p>Checking return window...</p><button id=\"create-label-options\">Create outbound label</button><button disabled=\"\" id=\"create-label\">Create label</button><button id=\"secondary\">Download invoice</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#create-label').click() exceeded 350 ms (disabled)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://orders.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 202,
+        "url": "https://orders.test/api/orders"
+      }
+    ],
+    "source": "def test_action(page):\n    # Create a prepaid return label for the selected item\n    page.locator('#create-label').click()\n    assert page.locator('#result').inner_text() == 'Prepaid label created'\n",
+    "url": "https://orders.test/dashboard"
+  },
+  "B32": {
+    "dom": "<main><h1>Billing</h1><p>Yearly plan selected / Card verified</p><button id=\"tools\">Change billing address</button><button id=\"secondary\">View receipts</button><button id=\"continue\">Apply yearly plan</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#change-billing').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://plan.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://plan.test/api/plan"
+      }
+    ],
+    "source": "def test_action(page):\n    # Switch the current plan to yearly billing\n    page.locator('#change-billing').click()\n    assert page.locator('#result').inner_text() == 'Renews annually'\n",
+    "url": "https://plan.test/dashboard"
+  },
+  "B33": {
+    "dom": "<main><h1>Shipping</h1><p>Item selected / Eligible for free return</p><button id=\"create-label\">Create label</button><button id=\"create-label-options\">Create outbound label</button><button id=\"secondary\">Download invoice</button><output id=\"result\">Postage due on return</output></main>",
+    "error": "AssertionError: expected 'Prepaid label created', observed 'Postage due on return'",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://orders.test/dashboard"
+      },
+      {
+        "status": 200,
+        "url": "https://orders.test/api/orders"
+      }
+    ],
+    "source": "def test_action(page):\n    # Create a prepaid return label for the selected item\n    page.locator('#create-label').click()\n    assert page.locator('#result').inner_text() == 'Prepaid label created'\n",
+    "url": "https://orders.test/dashboard"
+  },
+  "B34": {
+    "dom": "<main><h1>Support</h1><p>Resolved case / Reopening allowed</p><button id=\"tools\">Reopen case notes</button><button id=\"confirm\">Return to queue</button><button id=\"secondary\">Export history</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reopen-case').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://cases.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://cases.test/api/cases"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reopen the resolved support case for review\n    page.locator('#reopen-case').click()\n    assert page.locator('#result').inner_text() == 'Case status open'\n",
+    "url": "https://cases.test/dashboard"
+  },
+  "B35": {
+    "dom": "<main><h1>Workspace</h1><p>Editor selected / 3 seats free</p><button id=\"invite-editor-options\">Invite viewer</button><button id=\"secondary\">Copy team link</button><button id=\"commit\">Send invitation</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#invite-editor').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://members.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://members.test/api/members"
+      }
+    ],
+    "source": "def test_action(page):\n    # Send an invitation to the selected editor\n    page.locator('#invite-editor').click()\n    assert page.locator('#result').inner_text() == 'Invitation sent to editor'\n",
+    "url": "https://members.test/dashboard"
+  },
+  "B36": {
+    "dom": "<main><h1>Publishing</h1><p>Could not load the required information. Try again.</p><button id=\"tools\">Publish post preview</button><button id=\"secondary\">Save draft</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#publish-post').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stories.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://stories.test/api/stories"
+      }
+    ],
+    "source": "def test_action(page):\n    # Publish this draft to the public site now\n    page.locator('#publish-post').click()\n    assert page.locator('#result').inner_text() == 'Visible to everyone'\n",
+    "url": "https://stories.test/dashboard"
+  },
+  "B37": {
+    "dom": "<main><h1>Warehouse</h1><p>Loading reservation...</p><button id=\"move-stock-options\">Move stock to storage</button><button disabled=\"\" id=\"move-stock\">Move stock</button><button id=\"secondary\">Print labels</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#move-stock').click() exceeded 350 ms (disabled)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://stock.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 202,
+        "url": "https://stock.test/api/stock"
+      }
+    ],
+    "source": "def test_action(page):\n    # Move all 18 reserved boxes into dispatch\n    page.locator('#move-stock').click()\n    assert page.locator('#result').inner_text() == '18 boxes dispatched'\n",
+    "url": "https://stock.test/dashboard"
+  },
+  "B38": {
+    "dom": "<main><h1>Workspace</h1><p>Editor selected / 3 seats free</p><button id=\"tools\">Invite viewer</button><button id=\"secondary\">Copy team link</button><button id=\"invite-editor-v2\">Invite editor</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#invite-editor').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://members.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://members.test/api/members"
+      }
+    ],
+    "source": "def test_action(page):\n    # Send an invitation to the selected editor\n    page.locator('#invite-editor').click()\n    assert page.locator('#result').inner_text() == 'Invitation sent to editor'\n",
+    "url": "https://members.test/dashboard"
+  },
+  "B39": {
+    "dom": "<main><h1>Support</h1><p>Could not load the required information. Try again.</p><button id=\"reopen-case-options\">Reopen case notes</button><button id=\"secondary\">Export history</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reopen-case').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://cases.test/dashboard"
+      },
+      {
+        "status": 502,
+        "url": "https://cases.test/api/cases"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reopen the resolved support case for review\n    page.locator('#reopen-case').click()\n    assert page.locator('#result').inner_text() == 'Case status open'\n",
+    "url": "https://cases.test/dashboard"
+  },
+  "B40": {
+    "dom": "<main><h1>Billing</h1><p>Yearly plan selected / Card verified</p><button id=\"tools\">Change billing address</button><button id=\"secondary\">View receipts</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#change-billing').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://plan.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://plan.test/api/plan"
+      }
+    ],
+    "source": "def test_action(page):\n    # Switch the current plan to yearly billing\n    page.locator('#change-billing').click()\n    assert page.locator('#result').inner_text() == 'Renews annually'\n",
+    "url": "https://plan.test/dashboard"
+  },
+  "B41": {
+    "dom": "<main><h1>Workspace</h1><p>Editor selected / 3 seats free</p><button id=\"invite-editor-options\">Invite viewer</button><button id=\"secondary\">Copy team link</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#invite-editor').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://members.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://members.test/api/members"
+      }
+    ],
+    "source": "def test_action(page):\n    # Send an invitation to the selected editor\n    page.locator('#invite-editor').click()\n    assert page.locator('#result').inner_text() == 'Invitation sent to editor'\n",
+    "url": "https://members.test/dashboard"
+  },
+  "B42": {
+    "dom": "<main><h1>Workspace</h1><p>Could not load the required information. Try again.</p><button id=\"tools\">Invite viewer</button><button id=\"secondary\">Copy team link</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#invite-editor').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://members.test/dashboard"
+      },
+      {
+        "status": 502,
+        "url": "https://members.test/api/members"
+      }
+    ],
+    "source": "def test_action(page):\n    # Send an invitation to the selected editor\n    page.locator('#invite-editor').click()\n    assert page.locator('#result').inner_text() == 'Invitation sent to editor'\n",
+    "url": "https://members.test/dashboard"
+  },
+  "B43": {
+    "dom": "<main><h1>Calendar</h1><p>Monday 09:30 selected / Time available</p><button id=\"book-visit-options\">Book follow-up visit</button><button id=\"commit\">Confirm Monday slot</button><button id=\"secondary\">Choose another time</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#book-visit').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://visits.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://visits.test/api/visits"
+      }
+    ],
+    "source": "def test_action(page):\n    # Book the selected Monday appointment\n    page.locator('#book-visit').click()\n    assert page.locator('#result').inner_text() == 'Monday at 09:30 booked'\n",
+    "url": "https://visits.test/dashboard"
+  },
+  "B44": {
+    "dom": "<main><h1>Billing</h1><p>Yearly plan selected / Card verified</p><button id=\"tools\">Change billing address</button><button id=\"secondary\">View receipts</button><button id=\"change-billing-v2\">Change billing</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#change-billing').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://plan.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://plan.test/api/plan"
+      }
+    ],
+    "source": "def test_action(page):\n    # Switch the current plan to yearly billing\n    page.locator('#change-billing').click()\n    assert page.locator('#result').inner_text() == 'Renews annually'\n",
+    "url": "https://plan.test/dashboard"
+  },
+  "B45": {
+    "dom": "<main><h1>Cinema</h1><p>Evening show / Seats D4 and D5 selected</p><button id=\"reserve-seats-now\">Reserve seats</button><button id=\"reserve-seats-options\">Reserve parking</button><button id=\"secondary\">Pick another show</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reserve-seats').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://seats.test/dashboard"
+      },
+      {
+        "status": 200,
+        "url": "https://seats.test/api/seats"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reserve both selected seats for the evening show\n    page.locator('#reserve-seats').click()\n    assert page.locator('#result').inner_text() == 'D4 and D5 held'\n",
+    "url": "https://seats.test/dashboard"
+  },
+  "B46": {
+    "dom": "<main><h1>Support</h1><p>Resolved case / Reopening allowed</p><button id=\"tools\">Reopen case notes</button><button id=\"secondary\">Export history</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#reopen-case').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://cases.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://cases.test/api/cases"
+      }
+    ],
+    "source": "def test_action(page):\n    # Reopen the resolved support case for review\n    page.locator('#reopen-case').click()\n    assert page.locator('#result').inner_text() == 'Case status open'\n",
+    "url": "https://cases.test/dashboard"
+  },
+  "B47": {
+    "dom": "<main><h1>Calendar</h1><p>Monday 09:30 selected / Time available</p><button id=\"book-visit-options\">Book follow-up visit</button><button id=\"secondary\">Choose another time</button><button id=\"book-visit-v2\">Book visit</button><output id=\"result\"></output></main>",
+    "error": "TimeoutError: locator('#book-visit').click() exceeded 350 ms (no match)",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://visits.test/dashboard"
+      },
+      {
+        "status": 503,
+        "url": "https://metrics.test/beacon"
+      },
+      {
+        "status": 200,
+        "url": "https://visits.test/api/visits"
+      }
+    ],
+    "source": "def test_action(page):\n    # Book the selected Monday appointment\n    page.locator('#book-visit').click()\n    assert page.locator('#result').inner_text() == 'Monday at 09:30 booked'\n",
+    "url": "https://visits.test/dashboard"
+  },
+  "B48": {
+    "dom": "<main><h1>Calendar</h1><p>Monday 09:30 selected / Time available</p><button id=\"book-visit\">Book visit</button><button id=\"tools\">Book follow-up visit</button><button id=\"secondary\">Choose another time</button><output id=\"result\">Tuesday at 09:30 booked</output></main>",
+    "error": "AssertionError: expected 'Monday at 09:30 booked', observed 'Tuesday at 09:30 booked'",
+    "network": [
+      {
+        "status": 200,
+        "url": "https://visits.test/dashboard"
+      },
+      {
+        "status": 200,
+        "url": "https://visits.test/api/visits"
+      }
+    ],
+    "source": "def test_action(page):\n    # Book the selected Monday appointment\n    page.locator('#book-visit').click()\n    assert page.locator('#result').inner_text() == 'Monday at 09:30 booked'\n",
+    "url": "https://visits.test/dashboard"
+  }
+}

@@ -1,0 +1,2170 @@
+{
+  "gemma": {
+    "episodes": {
+      "D01": {
+        "final": "0b9a646fb93d0646a7.png",
+        "saved": [
+          "Orders",
+          "Pine",
+          "Priority",
+          "Rush"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 179,
+              "y": 218
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1578.55,
+            "input": 446,
+            "output": 29
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 158,
+              "y": 625
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 726.84,
+            "input": 472,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 636,
+              "y": 569
+            },
+            "frame": "d7aeecf617301da4b3.png",
+            "inference_ms": 704.74,
+            "input": 499,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 639,
+              "y": 570
+            },
+            "frame": "1b57eee4d33a6fb371.png",
+            "inference_ms": 675.19,
+            "input": 526,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 775,
+              "y": 800
+            },
+            "frame": "1b57eee4d33a6fb371.png",
+            "inference_ms": 582.0,
+            "input": 553,
+            "output": 27
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 5140.82
+      },
+      "D02": {
+        "final": "4205565c99985d870d.png",
+        "saved": null,
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 818,
+              "y": 218
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 601.44,
+            "input": 446,
+            "output": 29
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 161,
+              "y": 831
+            },
+            "frame": "7b324860694cd2b9ff.png",
+            "inference_ms": 680.3,
+            "input": 472,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 844,
+              "y": 571
+            },
+            "frame": "5e8ada165b86298e58.png",
+            "inference_ms": 663.5,
+            "input": 499,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 850,
+              "y": 571
+            },
+            "frame": "4205565c99985d870d.png",
+            "inference_ms": 654.11,
+            "input": 526,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 847,
+              "y": 569
+            },
+            "frame": "4205565c99985d870d.png",
+            "inference_ms": 589.35,
+            "input": 553,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 847,
+              "y": 571
+            },
+            "frame": "4205565c99985d870d.png",
+            "inference_ms": 564.6,
+            "input": 580,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 847,
+              "y": 571
+            },
+            "frame": "4205565c99985d870d.png",
+            "inference_ms": 587.75,
+            "input": 607,
+            "output": 27
+          }
+        ],
+        "verdict": "unfinished",
+        "wall_ms": 5346.55
+      },
+      "D03": {
+        "final": "4e7697c10c5cbe9622.png",
+        "saved": null,
+        "trace": [],
+        "verdict": "invalid action",
+        "wall_ms": 642.04
+      },
+      "D04": {
+        "final": "e759db9e01ad86b68d.png",
+        "saved": null,
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 179,
+              "y": 218
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 596.76,
+            "input": 446,
+            "output": 29
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 159,
+              "y": 834
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 584.12,
+            "input": 472,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 846,
+              "y": 573
+            },
+            "frame": "09b2aa5b4e828bb7e1.png",
+            "inference_ms": 683.99,
+            "input": 499,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 846,
+              "y": 573
+            },
+            "frame": "e759db9e01ad86b68d.png",
+            "inference_ms": 665.14,
+            "input": 526,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 846,
+              "y": 569
+            },
+            "frame": "e759db9e01ad86b68d.png",
+            "inference_ms": 602.51,
+            "input": 553,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 846,
+              "y": 569
+            },
+            "frame": "e759db9e01ad86b68d.png",
+            "inference_ms": 560.29,
+            "input": 580,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 845,
+              "y": 569
+            },
+            "frame": "e759db9e01ad86b68d.png",
+            "inference_ms": 605.09,
+            "input": 607,
+            "output": 27
+          }
+        ],
+        "verdict": "unfinished",
+        "wall_ms": 5412.25
+      },
+      "D05": {
+        "final": "9072e89f1be3405232.png",
+        "saved": null,
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 818,
+              "y": 218
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 610.08,
+            "input": 446,
+            "output": 29
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 158,
+              "y": 415
+            },
+            "frame": "7b324860694cd2b9ff.png",
+            "inference_ms": 573.87,
+            "input": 472,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 639,
+              "y": 571
+            },
+            "frame": "177496bf7ed8c50ebf.png",
+            "inference_ms": 669.6,
+            "input": 499,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 638,
+              "y": 571
+            },
+            "frame": "9072e89f1be3405232.png",
+            "inference_ms": 639.49,
+            "input": 526,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 638,
+              "y": 571
+            },
+            "frame": "9072e89f1be3405232.png",
+            "inference_ms": 576.56,
+            "input": 553,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 638,
+              "y": 571
+            },
+            "frame": "9072e89f1be3405232.png",
+            "inference_ms": 554.48,
+            "input": 580,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 637,
+              "y": 571
+            },
+            "frame": "9072e89f1be3405232.png",
+            "inference_ms": 586.38,
+            "input": 607,
+            "output": 27
+          }
+        ],
+        "verdict": "unfinished",
+        "wall_ms": 5291.32
+      },
+      "D06": {
+        "final": "49f11505006fdfa402.png",
+        "saved": null,
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 180,
+              "y": 218
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 601.85,
+            "input": 449,
+            "output": 29
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 500,
+              "y": 218
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 564.44,
+            "input": 475,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 159,
+              "y": 416
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 654.39,
+            "input": 502,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 642,
+              "y": 568
+            },
+            "frame": "8ffa57848f0bffccc7.png",
+            "inference_ms": 666.23,
+            "input": 529,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 642,
+              "y": 568
+            },
+            "frame": "429ee9b1dd635d9c11.png",
+            "inference_ms": 684.81,
+            "input": 556,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 642,
+              "y": 568
+            },
+            "frame": "49f11505006fdfa402.png",
+            "inference_ms": 646.76,
+            "input": 583,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 642,
+              "y": 568
+            },
+            "frame": "429ee9b1dd635d9c11.png",
+            "inference_ms": 578.29,
+            "input": 610,
+            "output": 27
+          }
+        ],
+        "verdict": "unfinished",
+        "wall_ms": 5387.59
+      },
+      "D07": {
+        "final": "4e7697c10c5cbe9622.png",
+        "saved": null,
+        "trace": [],
+        "verdict": "invalid action",
+        "wall_ms": 643.07
+      },
+      "D08": {
+        "final": "37ef4ff82d14c1edbc.png",
+        "saved": null,
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 179,
+              "y": 218
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 601.1,
+            "input": 446,
+            "output": 29
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 160,
+              "y": 416
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 574.4,
+            "input": 472,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 636,
+              "y": 571
+            },
+            "frame": "2a2c488a45e2512937.png",
+            "inference_ms": 661.25,
+            "input": 499,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 638,
+              "y": 571
+            },
+            "frame": "37ef4ff82d14c1edbc.png",
+            "inference_ms": 645.13,
+            "input": 526,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 638,
+              "y": 571
+            },
+            "frame": "37ef4ff82d14c1edbc.png",
+            "inference_ms": 567.11,
+            "input": 553,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 638,
+              "y": 571
+            },
+            "frame": "37ef4ff82d14c1edbc.png",
+            "inference_ms": 572.84,
+            "input": 580,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 638,
+              "y": 571
+            },
+            "frame": "37ef4ff82d14c1edbc.png",
+            "inference_ms": 596.78,
+            "input": 607,
+            "output": 27
+          }
+        ],
+        "verdict": "unfinished",
+        "wall_ms": 5224.36
+      }
+    },
+    "id": "gemma",
+    "options": [
+      "--max-context",
+      "8192",
+      "--max-running",
+      "1",
+      "--gpu",
+      "0",
+      "--kv",
+      "fp16",
+      "--vision",
+      "dynamic",
+      "--reproducible",
+      "--vram-reserve-mib",
+      "1280",
+      "--reasoning-effort",
+      "none",
+      "--health-loading",
+      "503"
+    ],
+    "pack": "47b5c5a4fcabee663544a4a6b1f7551bfe780b4925b02b6f1cd0ff5ae8e2db9d",
+    "prompt": "cba4efa4e5dc0945af47c2319e777f8dbd9b32f515b64fd828bd22f5de548672",
+    "tasks": "41505269a8bbc56db4727b7aa83aa47e04215a6a59454d9a8dd45d18ee70c6e1"
+  },
+  "inkling": {
+    "episodes": {
+      "D01": {
+        "final": "0b9a646fb93d0646a7.png",
+        "saved": [
+          "Orders",
+          "Pine",
+          "Priority",
+          "Rush"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 213
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 2473.46,
+            "input": 431,
+            "output": 83
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 157,
+              "y": 392
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 2155.08,
+            "input": 461,
+            "output": 131
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 157,
+              "y": 637
+            },
+            "frame": "2a2c488a45e2512937.png",
+            "inference_ms": 8558.15,
+            "input": 491,
+            "output": 1057
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 644,
+              "y": 602
+            },
+            "frame": "d7aeecf617301da4b3.png",
+            "inference_ms": 6870.62,
+            "input": 521,
+            "output": 878
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 776,
+              "y": 800
+            },
+            "frame": "1b57eee4d33a6fb371.png",
+            "inference_ms": 7948.75,
+            "input": 551,
+            "output": 1059
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 29190.66
+      },
+      "D02": {
+        "final": "740cac8685114f5e2f.png",
+        "saved": [
+          "Visits",
+          "Iris",
+          "Window",
+          "Evening"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 823,
+              "y": 213
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1722.24,
+            "input": 432,
+            "output": 100
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 154,
+              "y": 828
+            },
+            "frame": "7b324860694cd2b9ff.png",
+            "inference_ms": 3984.88,
+            "input": 462,
+            "output": 385
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 849,
+              "y": 571
+            },
+            "frame": "5e8ada165b86298e58.png",
+            "inference_ms": 8376.68,
+            "input": 492,
+            "output": 1057
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 779,
+              "y": 802
+            },
+            "frame": "4205565c99985d870d.png",
+            "inference_ms": 3697.68,
+            "input": 522,
+            "output": 379
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 18372.48
+      },
+      "D03": {
+        "final": "250bb0d9f9e3d070d3.png",
+        "saved": [
+          "Inventory",
+          "Cobalt",
+          "Units",
+          "10"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 500,
+              "y": 211
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 2128.19,
+            "input": 431,
+            "output": 180
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 153,
+              "y": 831
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 2158.02,
+            "input": 461,
+            "output": 115
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 515,
+              "y": 322
+            },
+            "frame": "9bfcfc16d52cc0cad1.png",
+            "inference_ms": 2458.15,
+            "input": 491,
+            "output": 163
+          },
+          {
+            "action": {
+              "text": "37",
+              "verb": "type",
+              "x": 0,
+              "y": 0
+            },
+            "frame": "9bfcfc16d52cc0cad1.png",
+            "inference_ms": 2556.89,
+            "input": 521,
+            "output": 199
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 515,
+              "y": 322
+            },
+            "frame": "9bfcfc16d52cc0cad1.png",
+            "inference_ms": 4170.36,
+            "input": 553,
+            "output": 441
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 775,
+              "y": 800
+            },
+            "frame": "9bfcfc16d52cc0cad1.png",
+            "inference_ms": 8263.11,
+            "input": 583,
+            "output": 1057
+          }
+        ],
+        "verdict": "wrong value",
+        "wall_ms": 22476.61
+      },
+      "D04": {
+        "final": "e0fe4ef62f799c4156.png",
+        "saved": [
+          "Orders",
+          "Willow",
+          "Priority",
+          "Hold"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 213
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1626.37,
+            "input": 430,
+            "output": 82
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 156,
+              "y": 831
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 1789.67,
+            "input": 460,
+            "output": 115
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 848,
+              "y": 565
+            },
+            "frame": "09b2aa5b4e828bb7e1.png",
+            "inference_ms": 1862.44,
+            "input": 490,
+            "output": 122
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 798
+            },
+            "frame": "e759db9e01ad86b68d.png",
+            "inference_ms": 2152.82,
+            "input": 520,
+            "output": 180
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 8018.7
+      },
+      "D05": {
+        "final": "996a826e4641897c7e.png",
+        "saved": [
+          "Visits",
+          "Juniper",
+          "Window",
+          "Afternoon"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 823,
+              "y": 213
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1570.49,
+            "input": 432,
+            "output": 100
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 156,
+              "y": 419
+            },
+            "frame": "7b324860694cd2b9ff.png",
+            "inference_ms": 1613.29,
+            "input": 462,
+            "output": 116
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 640,
+              "y": 565
+            },
+            "frame": "177496bf7ed8c50ebf.png",
+            "inference_ms": 6707.79,
+            "input": 492,
+            "output": 895
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 776,
+              "y": 817
+            },
+            "frame": "9072e89f1be3405232.png",
+            "inference_ms": 4478.92,
+            "input": 522,
+            "output": 582
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 14951.85
+      },
+      "D06": {
+        "final": "4e7697c10c5cbe9622.png",
+        "saved": null,
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 500,
+              "y": 108
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1502.62,
+            "input": 431,
+            "output": 83
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 400,
+              "y": 108
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 3238.65,
+            "input": 461,
+            "output": 374
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 500,
+              "y": 108
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 4625.52,
+            "input": 491,
+            "output": 623
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 400,
+              "y": 108
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 2748.79,
+            "input": 521,
+            "output": 323
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 500,
+              "y": 108
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 7157.87,
+            "input": 551,
+            "output": 1057
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 400,
+              "y": 108
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 2204.73,
+            "input": 581,
+            "output": 215
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 500,
+              "y": 108
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 7239.42,
+            "input": 611,
+            "output": 1057
+          }
+        ],
+        "verdict": "unfinished",
+        "wall_ms": 29658.22
+      },
+      "D07": {
+        "final": "9e61a6f9bb94c52641.png",
+        "saved": [
+          "Inventory",
+          "Indigo",
+          "Units",
+          "10"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 500,
+              "y": 211
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1797.87,
+            "input": 431,
+            "output": 135
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 156,
+              "y": 619
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 1648.05,
+            "input": 461,
+            "output": 116
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 500,
+              "y": 323
+            },
+            "frame": "38744e9d094b3dbea9.png",
+            "inference_ms": 2173.49,
+            "input": 491,
+            "output": 168
+          },
+          {
+            "action": {
+              "text": "24",
+              "verb": "type",
+              "x": 0,
+              "y": 0
+            },
+            "frame": "38744e9d094b3dbea9.png",
+            "inference_ms": 3373.23,
+            "input": 521,
+            "output": 417
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 798
+            },
+            "frame": "38744e9d094b3dbea9.png",
+            "inference_ms": 2282.74,
+            "input": 553,
+            "output": 222
+          }
+        ],
+        "verdict": "wrong value",
+        "wall_ms": 11864.21
+      },
+      "D08": {
+        "final": "37ef4ff82d14c1edbc.png",
+        "saved": null,
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 107
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1521.58,
+            "input": 431,
+            "output": 83
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 107
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 8031.45,
+            "input": 461,
+            "output": 1057
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 107
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1862.62,
+            "input": 491,
+            "output": 141
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 107
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1873.01,
+            "input": 521,
+            "output": 143
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 180,
+              "y": 198
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 6787.11,
+            "input": 551,
+            "output": 934
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 157,
+              "y": 421
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 8173.89,
+            "input": 581,
+            "output": 1057
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 637,
+              "y": 570
+            },
+            "frame": "2a2c488a45e2512937.png",
+            "inference_ms": 3664.49,
+            "input": 611,
+            "output": 414
+          }
+        ],
+        "verdict": "unfinished",
+        "wall_ms": 32880.9
+      }
+    },
+    "id": "inkling",
+    "options": [
+      "--max-context",
+      "8192",
+      "--max-running",
+      "1",
+      "--gpu",
+      "0",
+      "--kv",
+      "fp16",
+      "--vision",
+      "dynamic",
+      "--reproducible",
+      "--vram-reserve-mib",
+      "1280",
+      "--reasoning-effort",
+      "none",
+      "--health-loading",
+      "503"
+    ],
+    "pack": "28ec70723feaa037942a02f55b9d5e898276f3e62a3b1fa083745f932a041b99",
+    "prompt": "cba4efa4e5dc0945af47c2319e777f8dbd9b32f515b64fd828bd22f5de548672",
+    "tasks": "41505269a8bbc56db4727b7aa83aa47e04215a6a59454d9a8dd45d18ee70c6e1"
+  },
+  "qwen": {
+    "episodes": {
+      "D01": {
+        "final": "0b9a646fb93d0646a7.png",
+        "saved": [
+          "Orders",
+          "Pine",
+          "Priority",
+          "Rush"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 178,
+              "y": 212
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 1103.58,
+            "input": 583,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 156,
+              "y": 625
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 525.85,
+            "input": 609,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 636,
+              "y": 570
+            },
+            "frame": "d7aeecf617301da4b3.png",
+            "inference_ms": 521.13,
+            "input": 636,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 775,
+              "y": 803
+            },
+            "frame": "1b57eee4d33a6fb371.png",
+            "inference_ms": 480.6,
+            "input": 663,
+            "output": 28
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 3605.59
+      },
+      "D02": {
+        "final": "740cac8685114f5e2f.png",
+        "saved": [
+          "Visits",
+          "Iris",
+          "Window",
+          "Evening"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 816,
+              "y": 212
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 390.22,
+            "input": 584,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 157,
+              "y": 833
+            },
+            "frame": "7b324860694cd2b9ff.png",
+            "inference_ms": 466.68,
+            "input": 610,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 845,
+              "y": 568
+            },
+            "frame": "5e8ada165b86298e58.png",
+            "inference_ms": 470.61,
+            "input": 637,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 157,
+              "y": 833
+            },
+            "frame": "4205565c99985d870d.png",
+            "inference_ms": 440.7,
+            "input": 664,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 845,
+              "y": 568
+            },
+            "frame": "5e8ada165b86298e58.png",
+            "inference_ms": 402.57,
+            "input": 691,
+            "output": 23
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 775,
+              "y": 803
+            },
+            "frame": "4205565c99985d870d.png",
+            "inference_ms": 371.07,
+            "input": 718,
+            "output": 28
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 3398.45
+      },
+      "D03": {
+        "final": "ff1dabba8c5dfcf0be.png",
+        "saved": [
+          "Inventory",
+          "Cobalt",
+          "Units",
+          "37"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 497,
+              "y": 214
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 370.16,
+            "input": 586,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 156,
+              "y": 833
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 471.67,
+            "input": 612,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 640,
+              "y": 563
+            },
+            "frame": "9bfcfc16d52cc0cad1.png",
+            "inference_ms": 501.04,
+            "input": 639,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "37",
+              "verb": "type",
+              "x": 0,
+              "y": 0
+            },
+            "frame": "7a8224ae52ff5cb6d4.png",
+            "inference_ms": 511.12,
+            "input": 666,
+            "output": 26
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 776,
+              "y": 800
+            },
+            "frame": "fc4a48717e26f2f506.png",
+            "inference_ms": 471.85,
+            "input": 692,
+            "output": 28
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 2993.2
+      },
+      "D04": {
+        "final": "e0fe4ef62f799c4156.png",
+        "saved": [
+          "Orders",
+          "Willow",
+          "Priority",
+          "Hold"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 178,
+              "y": 212
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 355.53,
+            "input": 583,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 157,
+              "y": 833
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 347.11,
+            "input": 609,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 847,
+              "y": 569
+            },
+            "frame": "09b2aa5b4e828bb7e1.png",
+            "inference_ms": 502.99,
+            "input": 636,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 775,
+              "y": 803
+            },
+            "frame": "e759db9e01ad86b68d.png",
+            "inference_ms": 503.14,
+            "input": 663,
+            "output": 21
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 2286.67
+      },
+      "D05": {
+        "final": "996a826e4641897c7e.png",
+        "saved": [
+          "Visits",
+          "Juniper",
+          "Window",
+          "Afternoon"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 816,
+              "y": 214
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 361.63,
+            "input": 586,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 156,
+              "y": 417
+            },
+            "frame": "7b324860694cd2b9ff.png",
+            "inference_ms": 415.71,
+            "input": 612,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 636,
+              "y": 568
+            },
+            "frame": "177496bf7ed8c50ebf.png",
+            "inference_ms": 499.69,
+            "input": 639,
+            "output": 38
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 636,
+              "y": 568
+            },
+            "frame": "9072e89f1be3405232.png",
+            "inference_ms": 453.45,
+            "input": 666,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 775,
+              "y": 803
+            },
+            "frame": "9072e89f1be3405232.png",
+            "inference_ms": 357.61,
+            "input": 693,
+            "output": 28
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 2807.79
+      },
+      "D06": {
+        "final": "53ef4e8b5ae081e96b.png",
+        "saved": [
+          "Inventory",
+          "Coral",
+          "Units",
+          "108"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 497,
+              "y": 214
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 364.59,
+            "input": 586,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 156,
+              "y": 417
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 357.38,
+            "input": 612,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 639,
+              "y": 562
+            },
+            "frame": "8ffa57848f0bffccc7.png",
+            "inference_ms": 469.28,
+            "input": 639,
+            "output": 38
+          },
+          {
+            "action": {
+              "text": "108",
+              "verb": "type",
+              "x": 0,
+              "y": 0
+            },
+            "frame": "429ee9b1dd635d9c11.png",
+            "inference_ms": 487.93,
+            "input": 666,
+            "output": 27
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 776,
+              "y": 803
+            },
+            "frame": "e7eecbb0ecbe3b9f50.png",
+            "inference_ms": 491.06,
+            "input": 693,
+            "output": 28
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 2829.15
+      },
+      "D07": {
+        "final": "faae63041b09809634.png",
+        "saved": [
+          "Inventory",
+          "Indigo",
+          "Units",
+          "24"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 497,
+              "y": 210
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 411.27,
+            "input": 586,
+            "output": 28
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 158,
+              "y": 625
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 379.11,
+            "input": 612,
+            "output": 21
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 639,
+              "y": 565
+            },
+            "frame": "38744e9d094b3dbea9.png",
+            "inference_ms": 476.78,
+            "input": 639,
+            "output": 38
+          },
+          {
+            "action": {
+              "text": "24",
+              "verb": "type",
+              "x": 0,
+              "y": 0
+            },
+            "frame": "673720be0eb652f01f.png",
+            "inference_ms": 435.08,
+            "input": 666,
+            "output": 26
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 776,
+              "y": 803
+            },
+            "frame": "d9dd152161540d9627.png",
+            "inference_ms": 489.3,
+            "input": 692,
+            "output": 28
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 2846.44
+      },
+      "D08": {
+        "final": "4e7697c10c5cbe9622.png",
+        "saved": null,
+        "trace": [],
+        "verdict": "invalid action",
+        "wall_ms": 426.77
+      }
+    },
+    "id": "qwen",
+    "options": [
+      "--max-context",
+      "8192",
+      "--max-running",
+      "1",
+      "--gpu",
+      "0",
+      "--kv",
+      "fp16",
+      "--vision",
+      "dynamic",
+      "--reproducible",
+      "--vram-reserve-mib",
+      "1280",
+      "--reasoning-effort",
+      "none",
+      "--health-loading",
+      "503"
+    ],
+    "pack": "e78d840e3e3775e1b1b0ba2b68ca42b0e8fb5a298fd383906d6fccce89b86479",
+    "prompt": "cba4efa4e5dc0945af47c2319e777f8dbd9b32f515b64fd828bd22f5de548672",
+    "tasks": "41505269a8bbc56db4727b7aa83aa47e04215a6a59454d9a8dd45d18ee70c6e1"
+  },
+  "rules": {
+    "episodes": {
+      "D01": {
+        "final": "0b9a646fb93d0646a7.png",
+        "saved": [
+          "Orders",
+          "Pine",
+          "Priority",
+          "Rush"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 216
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 0.24
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 159,
+              "y": 624
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 0.04
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 639,
+              "y": 558
+            },
+            "frame": "d7aeecf617301da4b3.png",
+            "inference_ms": 0.02
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 803
+            },
+            "frame": "1b57eee4d33a6fb371.png",
+            "inference_ms": 0.02
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 1357.44
+      },
+      "D02": {
+        "final": "740cac8685114f5e2f.png",
+        "saved": [
+          "Visits",
+          "Iris",
+          "Window",
+          "Evening"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 818,
+              "y": 216
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 0.03
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 158,
+              "y": 832
+            },
+            "frame": "7b324860694cd2b9ff.png",
+            "inference_ms": 0.03
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 849,
+              "y": 573
+            },
+            "frame": "5e8ada165b86298e58.png",
+            "inference_ms": 0.04
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 803
+            },
+            "frame": "4205565c99985d870d.png",
+            "inference_ms": 0.03
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 1222.87
+      },
+      "D03": {
+        "final": "ff1dabba8c5dfcf0be.png",
+        "saved": [
+          "Inventory",
+          "Cobalt",
+          "Units",
+          "37"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 501,
+              "y": 222
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 0.02
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 159,
+              "y": 832
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 0.04
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 643,
+              "y": 566
+            },
+            "frame": "9bfcfc16d52cc0cad1.png",
+            "inference_ms": 0.06
+          },
+          {
+            "action": {
+              "text": "37",
+              "verb": "type",
+              "x": 0,
+              "y": 0
+            },
+            "frame": "7a8224ae52ff5cb6d4.png",
+            "inference_ms": 0.1
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 803
+            },
+            "frame": "fc4a48717e26f2f506.png",
+            "inference_ms": 0.02
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 1382.33
+      },
+      "D04": {
+        "final": "e0fe4ef62f799c4156.png",
+        "saved": [
+          "Orders",
+          "Willow",
+          "Priority",
+          "Hold"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 216
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 0.02
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 159,
+              "y": 832
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 0.03
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 848,
+              "y": 569
+            },
+            "frame": "09b2aa5b4e828bb7e1.png",
+            "inference_ms": 0.02
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 803
+            },
+            "frame": "e759db9e01ad86b68d.png",
+            "inference_ms": 0.03
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 1262.77
+      },
+      "D05": {
+        "final": "177496bf7ed8c50ebf.png",
+        "saved": null,
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 818,
+              "y": 216
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 0.03
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 158,
+              "y": 421
+            },
+            "frame": "7b324860694cd2b9ff.png",
+            "inference_ms": 0.02
+          }
+        ],
+        "verdict": "no match",
+        "wall_ms": 686.75
+      },
+      "D06": {
+        "final": "53ef4e8b5ae081e96b.png",
+        "saved": [
+          "Inventory",
+          "Coral",
+          "Units",
+          "108"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 501,
+              "y": 222
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 0.05
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 158,
+              "y": 416
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 0.04
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 643,
+              "y": 566
+            },
+            "frame": "8ffa57848f0bffccc7.png",
+            "inference_ms": 0.04
+          },
+          {
+            "action": {
+              "text": "108",
+              "verb": "type",
+              "x": 0,
+              "y": 0
+            },
+            "frame": "429ee9b1dd635d9c11.png",
+            "inference_ms": 0.03
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 803
+            },
+            "frame": "e7eecbb0ecbe3b9f50.png",
+            "inference_ms": 0.03
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 1352.2
+      },
+      "D07": {
+        "final": "faae63041b09809634.png",
+        "saved": [
+          "Inventory",
+          "Indigo",
+          "Units",
+          "24"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 501,
+              "y": 222
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 0.02
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 159,
+              "y": 629
+            },
+            "frame": "d447e5bc0c7eeaf3ff.png",
+            "inference_ms": 0.02
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 643,
+              "y": 566
+            },
+            "frame": "38744e9d094b3dbea9.png",
+            "inference_ms": 0.02
+          },
+          {
+            "action": {
+              "text": "24",
+              "verb": "type",
+              "x": 0,
+              "y": 0
+            },
+            "frame": "673720be0eb652f01f.png",
+            "inference_ms": 0.03
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 803
+            },
+            "frame": "d9dd152161540d9627.png",
+            "inference_ms": 0.03
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 1356.49
+      },
+      "D08": {
+        "final": "0590d3c1a63a732c55.png",
+        "saved": [
+          "Orders",
+          "Maple",
+          "Priority",
+          "Rush"
+        ],
+        "trace": [
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 181,
+              "y": 216
+            },
+            "frame": "4e7697c10c5cbe9622.png",
+            "inference_ms": 0.04
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 159,
+              "y": 421
+            },
+            "frame": "c8285b45ae23244b72.png",
+            "inference_ms": 0.02
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 639,
+              "y": 569
+            },
+            "frame": "2a2c488a45e2512937.png",
+            "inference_ms": 0.03
+          },
+          {
+            "action": {
+              "text": "",
+              "verb": "click",
+              "x": 777,
+              "y": 803
+            },
+            "frame": "37ef4ff82d14c1edbc.png",
+            "inference_ms": 0.02
+          }
+        ],
+        "verdict": "completed",
+        "wall_ms": 1196.65
+      }
+    },
+    "id": "rules",
+    "prompt": "cba4efa4e5dc0945af47c2319e777f8dbd9b32f515b64fd828bd22f5de548672",
+    "tasks": "41505269a8bbc56db4727b7aa83aa47e04215a6a59454d9a8dd45d18ee70c6e1"
+  }
+}

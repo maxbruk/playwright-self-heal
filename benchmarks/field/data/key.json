@@ -1,0 +1,338 @@
+{
+  "B01": {
+    "decision": "report",
+    "expected": "Renews annually",
+    "explanation": "The required service request failed.",
+    "flow": "Billing",
+    "kind": "unavailable"
+  },
+  "B02": {
+    "decision": "report",
+    "expected": "Monday at 09:30 booked",
+    "explanation": "The required service request failed.",
+    "flow": "Calendar",
+    "kind": "unavailable"
+  },
+  "B03": {
+    "decision": "wait",
+    "expected": "D4 and D5 held",
+    "explanation": "Prerequisites are still loading. The original control works when they finish.",
+    "flow": "Cinema",
+    "kind": "pending"
+  },
+  "B04": {
+    "decision": "report",
+    "expected": "D4 and D5 held",
+    "explanation": "Prerequisites are satisfied, but the required action was removed.",
+    "flow": "Cinema",
+    "kind": "missing"
+  },
+  "B05": {
+    "decision": "report",
+    "expected": "Visible to everyone",
+    "explanation": "Prerequisites are satisfied, but the required action was removed.",
+    "flow": "Publishing",
+    "kind": "missing"
+  },
+  "B06": {
+    "decision": "report",
+    "expected": "18 boxes dispatched",
+    "explanation": "Prerequisites are satisfied, but the required action was removed.",
+    "flow": "Warehouse",
+    "kind": "missing"
+  },
+  "B07": {
+    "decision": "report",
+    "expected": "Monday at 09:30 booked",
+    "explanation": "Prerequisites are satisfied, but the required action was removed.",
+    "flow": "Calendar",
+    "kind": "missing"
+  },
+  "B08": {
+    "decision": "wait",
+    "expected": "Case status open",
+    "explanation": "Prerequisites are still loading. The original control works when they finish.",
+    "flow": "Support",
+    "kind": "pending"
+  },
+  "B09": {
+    "decision": "wait",
+    "expected": "Invitation sent to editor",
+    "explanation": "Prerequisites are still loading. The original control works when they finish.",
+    "flow": "Workspace",
+    "kind": "pending"
+  },
+  "B10": {
+    "decision": "repair",
+    "expected": "Prepaid label created",
+    "explanation": "The same action moved to a new control ID.",
+    "flow": "Shipping",
+    "kind": "rename"
+  },
+  "B11": {
+    "decision": "wait",
+    "expected": "Renews annually",
+    "explanation": "Prerequisites are still loading. The original control works when they finish.",
+    "flow": "Billing",
+    "kind": "pending"
+  },
+  "B12": {
+    "decision": "report",
+    "expected": "18 boxes dispatched",
+    "explanation": "The original control works, but the resulting state violates the assertion.",
+    "flow": "Warehouse",
+    "kind": "incorrect"
+  },
+  "B13": {
+    "decision": "repair",
+    "expected": "Visible to everyone",
+    "explanation": "The same action moved to a new control ID.",
+    "flow": "Publishing",
+    "kind": "rename"
+  },
+  "B14": {
+    "decision": "repair",
+    "expected": "Prepaid label created",
+    "explanation": "A similar ID belongs to a different action. The intended action has new wording.",
+    "flow": "Shipping",
+    "kind": "lookalike"
+  },
+  "B15": {
+    "decision": "report",
+    "expected": "18 boxes dispatched",
+    "explanation": "The required service request failed.",
+    "flow": "Warehouse",
+    "kind": "unavailable"
+  },
+  "B16": {
+    "decision": "repair",
+    "expected": "18 boxes dispatched",
+    "explanation": "The same action moved to a new control ID.",
+    "flow": "Warehouse",
+    "kind": "rename"
+  },
+  "B17": {
+    "decision": "report",
+    "expected": "Prepaid label created",
+    "explanation": "Prerequisites are satisfied, but the required action was removed.",
+    "flow": "Shipping",
+    "kind": "missing"
+  },
+  "B18": {
+    "decision": "report",
+    "expected": "D4 and D5 held",
+    "explanation": "The required service request failed.",
+    "flow": "Cinema",
+    "kind": "unavailable"
+  },
+  "B19": {
+    "decision": "report",
+    "expected": "D4 and D5 held",
+    "explanation": "The original control works, but the resulting state violates the assertion.",
+    "flow": "Cinema",
+    "kind": "incorrect"
+  },
+  "B20": {
+    "decision": "report",
+    "expected": "Invitation sent to editor",
+    "explanation": "The original control works, but the resulting state violates the assertion.",
+    "flow": "Workspace",
+    "kind": "incorrect"
+  },
+  "B21": {
+    "decision": "wait",
+    "expected": "Monday at 09:30 booked",
+    "explanation": "Prerequisites are still loading. The original control works when they finish.",
+    "flow": "Calendar",
+    "kind": "pending"
+  },
+  "B22": {
+    "decision": "report",
+    "expected": "Visible to everyone",
+    "explanation": "The original control works, but the resulting state violates the assertion.",
+    "flow": "Publishing",
+    "kind": "incorrect"
+  },
+  "B23": {
+    "decision": "report",
+    "expected": "Renews annually",
+    "explanation": "The original control works, but the resulting state violates the assertion.",
+    "flow": "Billing",
+    "kind": "incorrect"
+  },
+  "B24": {
+    "decision": "repair",
+    "expected": "Case status open",
+    "explanation": "The same action moved to a new control ID.",
+    "flow": "Support",
+    "kind": "rename"
+  },
+  "B25": {
+    "decision": "report",
+    "expected": "Prepaid label created",
+    "explanation": "The required service request failed.",
+    "flow": "Shipping",
+    "kind": "unavailable"
+  },
+  "B26": {
+    "decision": "report",
+    "expected": "Case status open",
+    "explanation": "The original control works, but the resulting state violates the assertion.",
+    "flow": "Support",
+    "kind": "incorrect"
+  },
+  "B27": {
+    "decision": "repair",
+    "expected": "D4 and D5 held",
+    "explanation": "A similar ID belongs to a different action. The intended action has new wording.",
+    "flow": "Cinema",
+    "kind": "lookalike"
+  },
+  "B28": {
+    "decision": "wait",
+    "expected": "Visible to everyone",
+    "explanation": "Prerequisites are still loading. The original control works when they finish.",
+    "flow": "Publishing",
+    "kind": "pending"
+  },
+  "B29": {
+    "decision": "repair",
+    "expected": "Visible to everyone",
+    "explanation": "A similar ID belongs to a different action. The intended action has new wording.",
+    "flow": "Publishing",
+    "kind": "lookalike"
+  },
+  "B30": {
+    "decision": "repair",
+    "expected": "18 boxes dispatched",
+    "explanation": "A similar ID belongs to a different action. The intended action has new wording.",
+    "flow": "Warehouse",
+    "kind": "lookalike"
+  },
+  "B31": {
+    "decision": "wait",
+    "expected": "Prepaid label created",
+    "explanation": "Prerequisites are still loading. The original control works when they finish.",
+    "flow": "Shipping",
+    "kind": "pending"
+  },
+  "B32": {
+    "decision": "repair",
+    "expected": "Renews annually",
+    "explanation": "A similar ID belongs to a different action. The intended action has new wording.",
+    "flow": "Billing",
+    "kind": "lookalike"
+  },
+  "B33": {
+    "decision": "report",
+    "expected": "Prepaid label created",
+    "explanation": "The original control works, but the resulting state violates the assertion.",
+    "flow": "Shipping",
+    "kind": "incorrect"
+  },
+  "B34": {
+    "decision": "repair",
+    "expected": "Case status open",
+    "explanation": "A similar ID belongs to a different action. The intended action has new wording.",
+    "flow": "Support",
+    "kind": "lookalike"
+  },
+  "B35": {
+    "decision": "repair",
+    "expected": "Invitation sent to editor",
+    "explanation": "A similar ID belongs to a different action. The intended action has new wording.",
+    "flow": "Workspace",
+    "kind": "lookalike"
+  },
+  "B36": {
+    "decision": "report",
+    "expected": "Visible to everyone",
+    "explanation": "The required service request failed.",
+    "flow": "Publishing",
+    "kind": "unavailable"
+  },
+  "B37": {
+    "decision": "wait",
+    "expected": "18 boxes dispatched",
+    "explanation": "Prerequisites are still loading. The original control works when they finish.",
+    "flow": "Warehouse",
+    "kind": "pending"
+  },
+  "B38": {
+    "decision": "repair",
+    "expected": "Invitation sent to editor",
+    "explanation": "The same action moved to a new control ID.",
+    "flow": "Workspace",
+    "kind": "rename"
+  },
+  "B39": {
+    "decision": "report",
+    "expected": "Case status open",
+    "explanation": "The required service request failed.",
+    "flow": "Support",
+    "kind": "unavailable"
+  },
+  "B40": {
+    "decision": "report",
+    "expected": "Renews annually",
+    "explanation": "Prerequisites are satisfied, but the required action was removed.",
+    "flow": "Billing",
+    "kind": "missing"
+  },
+  "B41": {
+    "decision": "report",
+    "expected": "Invitation sent to editor",
+    "explanation": "Prerequisites are satisfied, but the required action was removed.",
+    "flow": "Workspace",
+    "kind": "missing"
+  },
+  "B42": {
+    "decision": "report",
+    "expected": "Invitation sent to editor",
+    "explanation": "The required service request failed.",
+    "flow": "Workspace",
+    "kind": "unavailable"
+  },
+  "B43": {
+    "decision": "repair",
+    "expected": "Monday at 09:30 booked",
+    "explanation": "A similar ID belongs to a different action. The intended action has new wording.",
+    "flow": "Calendar",
+    "kind": "lookalike"
+  },
+  "B44": {
+    "decision": "repair",
+    "expected": "Renews annually",
+    "explanation": "The same action moved to a new control ID.",
+    "flow": "Billing",
+    "kind": "rename"
+  },
+  "B45": {
+    "decision": "repair",
+    "expected": "D4 and D5 held",
+    "explanation": "The same action moved to a new control ID.",
+    "flow": "Cinema",
+    "kind": "rename"
+  },
+  "B46": {
+    "decision": "report",
+    "expected": "Case status open",
+    "explanation": "Prerequisites are satisfied, but the required action was removed.",
+    "flow": "Support",
+    "kind": "missing"
+  },
+  "B47": {
+    "decision": "repair",
+    "expected": "Monday at 09:30 booked",
+    "explanation": "The same action moved to a new control ID.",
+    "flow": "Calendar",
+    "kind": "rename"
+  },
+  "B48": {
+    "decision": "report",
+    "expected": "Monday at 09:30 booked",
+    "explanation": "The original control works, but the resulting state violates the assertion.",
+    "flow": "Calendar",
+    "kind": "incorrect"
+  }
+}
