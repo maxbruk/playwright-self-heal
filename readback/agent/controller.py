@@ -38,7 +38,9 @@ class View:
 
 class Port(Protocol):
     def read(self, screen: str) -> View: ...
-    def press(self, view: View, name: str) -> None: ...
+    def press(
+        self, view: View, name: str, *, on_dispatch: Callable[[], None] | None = None
+    ) -> None: ...
     def replace(self, view: View, name: str, value: str) -> None: ...
 
 
@@ -90,6 +92,11 @@ class Receipt:
     attempts: int = 0
     trace: list[str] = field(default_factory=list)
 
+    def begin_save(self) -> None:
+        require(self.attempts == 0, "Duplicate Save")
+        self.attempts = 1
+        self.state = "uncertain"
+
 
 def verify_editor(view: View, goal: Request, value: str) -> None:
     require(view.label("Record · ") == goal.record, "Different record")
@@ -137,9 +144,8 @@ def transact(ui: Port, goal: Request, router: Router) -> Receipt:
             "Review does not match request",
         )
         r.trace.append("Confirmed all four review values")
-        r.state = "uncertain"
-        r.attempts = 1
-        ui.press(review, "Save")
+        ui.press(review, "Save", on_dispatch=r.begin_save)
+        require(r.attempts == 1, "Save was not dispatched")
         r.trace.append("Sent Save once")
         home = ui.read("Records")
         ui.press(home, goal.record)

@@ -18,6 +18,10 @@ In [desktop trial D03](../benchmarks/field), a model missed the quantity field, 
 
 **Fault 08.** The app adds a zero between editing and review. The agent refuses Save. The database stays at 10.
 
+### Did the agent actually try to save?
+
+The [dispatch tests](tests/test_dispatch.py) exercise the gap between a correct review and the click. A disabled or duplicate Save button, or a changed Mousepad draft while the File menu is open, stops the edit with **zero attempts**. Both adapters count an attempt immediately before invoking the accessibility action. If the action refuses the click or the connection drops, the receipt stays **uncertain** even when the database log is empty. The agent never retries Save automatically. These regression tests are separate from the published benchmark totals.
+
 ## Does it work outside the test app?
 
 I installed **Mousepad 0.5.10-2**, an unmodified Linux text editor, in the guest. The [editor adapter](agent/editor.py) opens allowlisted documents, checks the filename and header, finds one exact record and verifies the full buffer before choosing **File → Save** through AT-SPI. It closes that process and opens the file in a fresh editor. A [separate judge](lab/transfer.py) compares the final directory with the expected bytes of all four files.

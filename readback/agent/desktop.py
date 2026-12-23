@@ -79,13 +79,20 @@ class Desktop:
         require(item.getState().contains(a11y.STATE_ENABLED), "Disabled control")
         return item
 
-    def press(self, view: View, name: str) -> None:
-        item = self.control(view, name, a11y.ROLE_PUSH_BUTTON)
-        action = item.queryAction()
-        clicks = [i for i in range(action.nActions) if action.getName(i) == "click"]
-        require(len(clicks) == 1, "Missing click action")
-        self.actions += 1
-        require(action.doAction(clicks[0]), "Click refused")
+    def press(
+        self, view: View, name: str, *, on_dispatch: Callable[[], None] | None = None
+    ) -> None:
+        try:
+            item = self.control(view, name, a11y.ROLE_PUSH_BUTTON)
+            action = item.queryAction()
+            clicks = [i for i in range(action.nActions) if action.getName(i) == "click"]
+            require(len(clicks) == 1, "Missing click action")
+            if on_dispatch is not None:
+                on_dispatch()
+            self.actions += 1
+            require(action.doAction(clicks[0]), "Click refused")
+        except GLib.Error as error:
+            raise Stop("Accessibility connection interrupted during click") from error
 
     def replace(self, view: View, name: str, value: str) -> None:
         item = self.control(view, name, a11y.ROLE_TEXT)

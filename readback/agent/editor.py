@@ -99,7 +99,9 @@ class Editor:
         require(entry.queryEditableText().setTextContents(target), "Edit rejected")
         require(self.read(True) == target, "Draft mismatch")
 
-    def menu(self, role, name: str, expected: str):
+    def menu(
+        self, role, name: str, expected: str, *, on_dispatch: Callable[[], None] | None = None
+    ) -> None:
         def find():
             window = self.window(True)
             if window is None:
@@ -117,6 +119,8 @@ class Editor:
         require(self.read(True) == expected, "Draft changed while opening menu")
         action = node.queryAction()
         require(action.nActions == 1 and action.getName(0) == "click", "Unexpected action")
+        if on_dispatch is not None:
+            on_dispatch()
         require(action.doAction(0), "Menu action refused")
 
 
@@ -150,6 +154,11 @@ class FileReceipt:
     saves: int = 0
     reopened: bool = False
 
+    def begin_save(self) -> None:
+        require(self.saves == 0, "Duplicate Save")
+        self.saves = 1
+        self.state = "uncertain"
+
 
 def edit(
     work: Path,
@@ -174,9 +183,8 @@ def edit(
                 if capture:
                     capture("draft")
                 editor.menu(a11y.ROLE_MENU, "File", draft)
-                result.state = "uncertain"
-                result.saves = 1
-                editor.menu(a11y.ROLE_MENU_ITEM, "Save", draft)
+                editor.menu(a11y.ROLE_MENU_ITEM, "Save", draft, on_dispatch=result.begin_save)
+                require(result.saves == 1, "Save was not dispatched")
                 require(editor.read() == draft, "Unexpected text after Save")
             with document(work, name) as fresh:
                 result.reopened = True

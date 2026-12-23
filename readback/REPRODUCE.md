@@ -39,7 +39,7 @@ docker @guest readback-editor:local test
 docker @guest readback-editor:local editor > editor-rerun.json
 ```
 
-The editor image enables the extra live Mousepad integration test. The other images skip it. The controller reads and edits through the AT-SPI accessibility bus. The judge reads the guest files only before and after the controller runs. A new directory and a new set of synthetic files are created per task. When AT-SPI opens the File menu, GTK can emit a warning about a missing trigger event. A successful trial requires reading the updated buffer in a fresh process and a matching directory comparison.
+The editor image enables the live Mousepad tests, including a draft change while the File menu is open. The other images skip these tests. The controller reads and edits through the AT-SPI accessibility bus. The judge reads the guest files only before and after the controller runs. A new directory and a new set of synthetic files are created per task. When AT-SPI opens the File menu, GTK can emit a warning about a missing trigger event. A successful trial requires reading the updated buffer in a fresh process and a matching directory comparison.
 
 Use `editor --frames` in place of `editor` for a capture run. It emits lines of `OUTPUT filename base64` for mousepad-before.png, mousepad-draft.png, mousepad-reopened.png and mousepad.json. The normal command returns JSON.
 

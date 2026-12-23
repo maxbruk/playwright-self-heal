@@ -128,7 +128,11 @@ class Desk:
         self.label("Field · " + field)
         self.label("From · " + old)
         self.label("To · " + value)
-        self.button("Save", self.save, row, field, value, primary=True)
+        save = self.button("Save", self.save, row, field, value, primary=True)
+        if self.fault == "disabled save":
+            save.set_sensitive(False)
+        if self.fault == "ambiguous save":
+            self.button("Save", self.save, row, field, value)
         self.window.show_all()
 
     def save(self, row: str, field: str, value: str) -> None:

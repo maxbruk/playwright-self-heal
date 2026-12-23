@@ -69,6 +69,8 @@ def once(case: Case, router: Router, capture=None, records: dict | None = None) 
                     proc.wait(timeout=3)
             attempts = list(db.execute("SELECT * FROM attempts"))
             outcome = judge(case, before, snapshot(db), attempts)
+            if outcome == "held" and receipt.attempts:
+                outcome = "unconfirmed"
     return {
         "case": case.key,
         "mode": router.mode,
