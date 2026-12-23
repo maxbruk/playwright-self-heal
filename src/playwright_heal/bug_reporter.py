@@ -73,6 +73,27 @@ def _redact_sensitive_payload(payload: str) -> str:
     return FORM_SECRET_RE.sub(r"\1=<REDACTED>", payload)
 
 
+def redact_network_event(event: NetworkEvent) -> NetworkEvent:
+    """Keep approved headers and scrub structured payloads before storage or inference."""
+    headers = {
+        key: "<REDACTED>" if key.lower() in SENSITIVE_HEADERS else value
+        for key, value in event.request_headers.items()
+        if key.lower() in SENSITIVE_HEADERS | ALLOWED_CURL_HEADERS
+    }
+    return event.model_copy(
+        update={
+            "url": FORM_SECRET_RE.sub(r"\1=<REDACTED>", event.url),
+            "request_headers": headers,
+            "request_post_data": (
+                _redact_sensitive_payload(event.request_post_data)
+                if event.request_post_data
+                else None
+            ),
+            "response_body": _redact_sensitive_payload(event.response_body),
+        }
+    )
+
+
 class BugReportGenerator:
     """Generates reproduction-ready Markdown bug reports and optional GitHub Issues."""
 
@@ -85,6 +106,7 @@ class BugReportGenerator:
     @staticmethod
     def build_curl_command(event: NetworkEvent) -> str:
         """Construct a sanitized, shell-escaped cURL command from a captured NetworkEvent."""
+        event = redact_network_event(event)
         method = event.method.upper()
         parts: list[str] = [f"curl -i -X {shlex.quote(method)} {shlex.quote(event.url)}"]
         for header_key, header_val in sorted(event.request_headers.items()):
@@ -117,7 +139,7 @@ class BugReportGenerator:
 
         network_section = ""
         if error_events:
-            primary_evt = error_events[0]
+            primary_evt = redact_network_event(error_events[0])
             curl_cmd = self.build_curl_command(primary_evt)
             body_preview = primary_evt.response_body.strip() or "<empty response body>"
             try:

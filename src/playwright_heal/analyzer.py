@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import logging
 import os
 import re
 from dataclasses import dataclass
 from typing import Any, Literal
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 import litellm
@@ -79,6 +80,8 @@ class _LocatorCallMatch:
 def resolve_configured_model(cli_model: str | None = None) -> str:
     """Resolve model name using 12-Factor precedence: CLI flag -> PLAYWRIGHT_HEAL_MODEL env -> default."""
     candidate = (cli_model or os.environ.get("PLAYWRIGHT_HEAL_MODEL", "") or DEFAULT_MODEL).strip()
+    if candidate == "heuristic":
+        return candidate
     if "/" not in candidate and not candidate.startswith(("gpt-", "claude-", "gemini-")):
         return f"ollama/{candidate}"
     return candidate
@@ -99,13 +102,18 @@ def _is_same_origin_or_app_host(event_url: str, page_url: str) -> bool:
     page_parsed = urlparse(page_url)
     if not page_parsed.netloc:
         return True
-    event_parsed = urlparse(event_url)
+    event_parsed = urlparse(urljoin(page_url, event_url))
     if not event_parsed.netloc:
         return True
-    return (
-        event_parsed.scheme.lower() == page_parsed.scheme.lower()
-        and event_parsed.netloc.lower() == page_parsed.netloc.lower()
-    )
+    if event_parsed.scheme != page_parsed.scheme or event_parsed.hostname != page_parsed.hostname:
+        return False
+    default_port = {"http": 80, "https": 443}.get(page_parsed.scheme)
+    try:
+        event_port = event_parsed.port if event_parsed.port is not None else default_port
+        page_port = page_parsed.port if page_parsed.port is not None else default_port
+    except ValueError:
+        return False
+    return event_port == page_port
 
 
 def _find_locator_calls(source_text: str) -> list[_LocatorCallMatch]:
@@ -126,8 +134,7 @@ def _find_locator_calls(source_text: str) -> list[_LocatorCallMatch]:
 def _has_attr_value(soup: BeautifulSoup, attr_name: str, expected: str) -> bool:
     """Return True if any element in the pruned DOM has attr_name == expected."""
     return any(
-        isinstance(tag, Tag) and tag.get(attr_name) == expected
-        for tag in soup.find_all(True)
+        isinstance(tag, Tag) and tag.get(attr_name) == expected for tag in soup.find_all(True)
     )
 
 
@@ -152,11 +159,16 @@ def _locator_exists_in_dom(soup: BeautifulSoup, call: _LocatorCallMatch) -> bool
         )
     if call.method == "get_by_text":
         target_lower = call.query_text.lower()
-        return any(target_lower in tag.get_text(" ", strip=True).lower() for tag in soup.find_all(True))
+        return any(
+            target_lower in tag.get_text(" ", strip=True).lower() for tag in soup.find_all(True)
+        )
     if call.method == "get_by_role":
         target_lower = call.query_text.lower()
         return any(
-            target_lower in (tag.get_text(" ", strip=True).lower() + " " + str(tag.get("aria-label", "")).lower())
+            target_lower
+            in (
+                tag.get_text(" ", strip=True).lower() + " " + str(tag.get("aria-label", "")).lower()
+            )
             for tag in soup.find_all(True)
         )
     return False
@@ -197,6 +209,23 @@ def _detect_app_5xx_signal(manifest: FailureManifest) -> tuple[bool, NetworkEven
         return True, None
 
     return False, None
+
+
+def _test_span(manifest: FailureManifest) -> tuple[int, int]:
+    """Limit candidate generation to the failing test, including parametrized tests."""
+    tree = ast.parse(manifest.test_source)
+    name = manifest.test_name.partition("[")[0]
+    functions = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name
+    ]
+    for node in functions:
+        start = min([node.lineno, *(d.lineno for d in node.decorator_list)])
+        end = node.end_lineno or node.lineno
+        if start <= manifest.line_number <= end or len(functions) == 1:
+            return node.lineno, end
+    return 0, 0
 
 
 class LLMRootCauseEngine:
@@ -328,7 +357,9 @@ class LLMRootCauseEngine:
         best_tag: Tag | None = None
         best_score = 0.0
 
-        candidates = soup.find_all(["button", "input", "a", "select", "textarea", "img", "div", "span"])
+        candidates = soup.find_all(
+            ["button", "input", "a", "select", "textarea", "img", "div", "span"]
+        )
         for tag in candidates:
             if not isinstance(tag, Tag):
                 continue
@@ -454,11 +485,13 @@ class LLMRootCauseEngine:
                     analysis.category = FailureCategory.BACKEND_API_ERROR
                     analysis.is_app_bug = True
                     analysis.suggested_locator = None
-                elif analysis.category in {
-                    FailureCategory.UI_SELECTOR_DRIFT,
-                    FailureCategory.FLAKY_TIMEOUT,
+                elif analysis.is_app_bug or analysis.category in {
+                    FailureCategory.BACKEND_API_ERROR,
+                    FailureCategory.BUSINESS_LOGIC_BUG,
+                    FailureCategory.ASSERTION_FAIL,
                 }:
-                    analysis.is_app_bug = False
+                    analysis.is_app_bug = True
+                    analysis.suggested_locator = None
                 return analysis
             except Exception as exc:
                 logger.debug("LLM FailureAnalysis validation failed: %s", exc)
@@ -466,7 +499,11 @@ class LLMRootCauseEngine:
 
         self.last_inference_source = "heuristic"
         if has_app_5xx:
-            url = primary_5xx_evt.url if primary_5xx_evt else (manifest.current_url or "unknown-endpoint")
+            url = (
+                primary_5xx_evt.url
+                if primary_5xx_evt
+                else (manifest.current_url or "unknown-endpoint")
+            )
             status = primary_5xx_evt.status if primary_5xx_evt else 500
             payload = primary_5xx_evt.response_body if primary_5xx_evt else ""
             return FailureAnalysis(
@@ -485,7 +522,9 @@ class LLMRootCauseEngine:
         soup = BeautifulSoup(manifest.pruned_dom, "html.parser")
         suggested_locators: list[str] = []
 
-        for call in _find_locator_calls(manifest.test_source):
+        start, end = _test_span(manifest)
+        source = "\n".join(manifest.test_source.splitlines()[start - 1 : end]) if start else ""
+        for call in _find_locator_calls(source):
             if not _locator_exists_in_dom(soup, call):
                 _, suggested = self._find_best_dom_element(soup, call.query_text)
                 if suggested and suggested not in suggested_locators:
@@ -553,7 +592,9 @@ class LLMRootCauseEngine:
         updated_lines = list(source_lines)
         replacements_desc: list[str] = []
 
-        for idx, line in enumerate(source_lines):
+        start, end = _test_span(manifest)
+        for idx in range(start, end):
+            line = source_lines[idx]
             line_calls = _find_locator_calls(line)
             if not line_calls:
                 continue
@@ -563,11 +604,7 @@ class LLMRootCauseEngine:
 
             _, new_selector = self._find_best_dom_element(soup, call.query_text)
             if new_selector:
-                new_line = (
-                    line[: call.start]
-                    + f"page.locator('{new_selector}')"
-                    + line[call.end :]
-                )
+                new_line = line[: call.start] + f"page.locator({new_selector!r})" + line[call.end :]
                 if new_line != line:
                     updated_lines[idx] = new_line
                     changed_indices.append(idx)
@@ -621,12 +658,17 @@ class LLMRootCauseEngine:
         if llm_json is not None:
             try:
                 llm_plan = PatchPlan.model_validate(llm_json)
-                if llm_plan.can_heal and llm_plan.old_snippet.strip() in manifest.test_source:
+                if (
+                    llm_plan.can_heal
+                    and llm_plan.old_snippet.strip()
+                    and llm_plan.old_snippet in "\n".join(source_lines[start:end])
+                    and manifest.test_source.count(llm_plan.old_snippet) == 1
+                ):
                     patched_preview = manifest.test_source.replace(
                         llm_plan.old_snippet, llm_plan.new_snippet, 1
                     )
                     CodePatcher.validate_code_safety(manifest.test_source, patched_preview)
-                    return llm_plan
+                    return llm_plan.model_copy(update={"target_file": manifest.test_file})
             except Exception as exc:
                 logger.debug("LLM PatchPlan validation fell back to AST/DOM plan: %s", exc)
                 self.last_inference_source = "heuristic"
@@ -654,9 +696,7 @@ class LLMRootCauseEngine:
         fill_re = re.compile(
             r"""page\.\w+\(\s*(?P<q1>['"])(?P<loc>.+?)(?P=q1)[^)]*\)\.fill\(\s*(?P<q2>['"])(?P<val>.*?)(?P=q2)\s*\)"""
         )
-        click_re = re.compile(
-            r"""page\.\w+\(\s*(?P<q1>['"])(?P<loc>.+?)(?P=q1)[^)]*\)\.click\("""
-        )
+        click_re = re.compile(r"""page\.\w+\(\s*(?P<q1>['"])(?P<loc>.+?)(?P=q1)[^)]*\)\.click\(""")
 
         steps: list[str] = []
         for raw_line in manifest.test_source.splitlines():

@@ -223,7 +223,9 @@ def test_runner_preserves_parametrized_nodeids_and_rolls_back_on_unresolved(
         if len(calls) == 1:
             stdout = f"{nodeid_a} FAILED [ 50%]\n{nodeid_b} PASSED [100%]\n"
             return subprocess.CompletedProcess(args=[], returncode=1, stdout=stdout, stderr="")
-        return subprocess.CompletedProcess(args=[], returncode=1, stdout=f"{nodeid_a} FAILED\n", stderr="")
+        return subprocess.CompletedProcess(
+            args=[], returncode=1, stdout=f"{nodeid_a} FAILED\n", stderr=""
+        )
 
     monkeypatch.setattr(runner, "_run_pytest_command", _fake_pytest)
     summary = runner.run_suite()
@@ -257,9 +259,7 @@ def test_cli_returns_nonzero_on_pytest_collection_error(
 
     monkeypatch.setattr(subprocess, "run", _fake_subprocess_run)
 
-    exit_code = cli.main(
-        ["run", suite_dir.as_posix(), "--artifact-dir", artifact_dir.as_posix()]
-    )
+    exit_code = cli.main(["run", suite_dir.as_posix(), "--artifact-dir", artifact_dir.as_posix()])
     assert exit_code == 1
 
     summary_file = artifact_dir / "last_run_summary.json"
@@ -311,11 +311,11 @@ def test_analyzer_bug_report_extracts_nested_quote_steps_and_masks_passwords(
 
     manifest = _make_manifest(
         test_source=(
-            'def test_checkout(page):\n'
+            "def test_checkout(page):\n"
             '    page.goto("https://app.example.com/")\n'
             '    page.locator(\'[data-test="username"]\').fill("alice")\n'
             '    page.locator(\'[data-test="password"]\').fill("TopSecret99!")\n'
-            '    page.locator(\'[data-test="login-button"]\').click()\n'
+            "    page.locator('[data-test=\"login-button\"]').click()\n"
         ),
         network_logs=[
             NetworkEvent(
@@ -411,7 +411,9 @@ def test_cli_status_analyze_and_reset_subcommands(
     suite_dir = tmp_path / "suite"
     suite_dir.mkdir()
     test_file = suite_dir / "test_sample.py"
-    original_code = 'def test_demo(page):\n    page.locator("#old").click()\n    assert True is not False\n'
+    original_code = (
+        'def test_demo(page):\n    page.locator("#old").click()\n    assert True is not False\n'
+    )
     test_file.write_text(original_code, encoding="utf-8")
 
     # Apply a patch so backups exist for `reset`
@@ -421,7 +423,7 @@ def test_cli_status_analyze_and_reset_subcommands(
             can_heal=True,
             target_file=test_file.as_posix(),
             old_snippet='page.locator("#old").click()',
-            new_snippet='page.locator(\'[data-test="new"]\').click()',
+            new_snippet="page.locator('[data-test=\"new\"]').click()",
             explanation="Heal drifted locator",
         )
     )
@@ -459,3 +461,134 @@ def test_cli_status_analyze_and_reset_subcommands(
     assert cli.main(["analyze", "--artifact-dir", artifact_dir.as_posix()]) == 0
     assert cli.main(["reset", suite_dir.as_posix(), "--artifact-dir", artifact_dir.as_posix()]) == 0
     assert test_file.read_text(encoding="utf-8") == original_code
+
+
+@pytest.mark.parametrize(
+    ("origin", "is_bug"),
+    [
+        ("https://app.example.com:443/orders", True),
+        ("//app.example.com/orders", True),
+        ("https://app.example.com:8443/orders", False),
+        ("https://third.example.com/orders", False),
+    ],
+)
+def test_network_origin_uses_effective_port(origin: str, is_bug: bool) -> None:
+    manifest = _make_manifest(network_logs=[NetworkEvent(url=origin, status=503)])
+    assert LLMRootCauseEngine("heuristic").analyze_failure(manifest).is_app_bug is is_bug
+
+
+@pytest.mark.parametrize(
+    ("category", "flag"),
+    [
+        ("UI_SELECTOR_DRIFT", True),
+        ("BUSINESS_LOGIC_BUG", False),
+        ("BACKEND_API_ERROR", False),
+    ],
+)
+def test_inconsistent_model_cannot_override_defect(
+    category: str, flag: bool, monkeypatch: Any
+) -> None:
+    engine = LLMRootCauseEngine("heuristic")
+    monkeypatch.setattr(
+        engine,
+        "_call_litellm_json",
+        lambda *_: {
+            "category": category,
+            "confidence_score": 0.88,
+            "summary": "Conflict detected",
+            "root_cause": "Model returned conflicting evidence.",
+            "is_app_bug": flag,
+            "suggested_locator": "#other",
+        },
+    )
+    analysis = engine.analyze_failure(_make_manifest())
+    assert analysis.is_app_bug
+    assert analysis.suggested_locator is None
+
+
+def test_model_path_is_bound_to_manifest_and_heuristic_scopes_test(monkeypatch: Any) -> None:
+    engine = LLMRootCauseEngine("heuristic")
+    manifest = _make_manifest()
+    manifest.test_source += '\ndef test_other(page):\n    page.locator("#other-submit").click()\n'
+    analysis = engine.analyze_failure(manifest)
+    plan = engine.generate_patch_plan(manifest, analysis)
+    assert "#old-submit" in plan.old_snippet
+    assert "#other-submit" not in plan.old_snippet
+    monkeypatch.setattr(
+        engine,
+        "_call_litellm_json",
+        lambda *_: {
+            **plan.model_dump(),
+            "target_file": "test_other.py",
+            "explanation": "Model path ignored",
+        },
+    )
+    model_plan = engine.generate_patch_plan(manifest, analysis)
+    assert model_plan.explanation == "Model path ignored"
+    assert model_plan.target_file == manifest.test_file
+
+
+def test_empty_suite_fails_closed(tmp_path: Path, monkeypatch: Any) -> None:
+    runner = SelfHealingRunner(tmp_path, artifact_root=tmp_path / "out")
+    monkeypatch.setattr(
+        runner, "_run_pytest_command", lambda _: subprocess.CompletedProcess([], 5, "", "")
+    )
+    assert runner.run_suite().collection_error
+
+
+def test_network_secrets_removed_before_manifest_and_prompt(tmp_path: Path) -> None:
+    event = NetworkEvent(
+        url="https://app.example.com/api?token=query-value",
+        status=500,
+        request_headers={"Authorization": "Bearer private-header", "X-Internal": "private-value"},
+        request_post_data='{"user":{"password":"private-password"}}',
+        response_body='{"access_token":"private-token","error":"offline"}',
+    )
+    collector = FailureCollector(artifact_root=tmp_path)
+    manifest = collector.save_failure_artifact(
+        test_name="test_flow",
+        nodeid="demo.py::test_flow",
+        test_file="demo.py",
+        line_number=1,
+        current_url="https://app.example.com",
+        error_message="500",
+        traceback_text="",
+        test_source="def test_flow(): pass",
+        raw_dom="<main/>",
+        network_logs=[event],
+    )
+    prompt = LLMRootCauseEngine._wrap_untrusted_context(manifest)
+    saved = next(tmp_path.glob("*/manifest.json")).read_text(encoding="utf-8")
+    for text in (saved, prompt):
+        assert "private-" not in text
+        assert "query-value" not in text
+        assert "offline" in text
+
+
+def test_pytest_summary_lines_do_not_create_phantom_failures() -> None:
+    output = (
+        "case.py::test_order[a b] FAILED [100%]\n"
+        "FAILED case.py::test_order[a b] - AssertionError\n"
+        "FAILED case.py::test_order[a b] - AssertionError\n"
+    )
+    assert SelfHealingRunner._parse_pytest_outcomes(output) == {
+        "case.py::test_order[a b]": "FAILED"
+    }
+
+
+def test_nested_pytest_root_resolves_displayed_windows_paths(tmp_path: Path) -> None:
+    collector = FailureCollector(artifact_root=tmp_path)
+    manifest = collector.save_failure_artifact(
+        test_name="test_cart",
+        nodeid="nested/tests/test_shop.py::Cart::test_cart[blue]",
+        test_file="tests/test_shop.py",
+        line_number=1,
+        current_url="about:blank",
+        error_message="failure",
+        traceback_text="",
+        test_source="",
+        raw_dom="",
+    )
+    assert collector.load_manifest(r"tests\test_shop.py::Cart::test_cart[blue]") == manifest
+    assert collector.load_manifest("tests/test_shop.py::Cart::test_cart[red]") is None
+    assert collector.load_manifest("else/test_shop.py::Cart::test_cart[blue]") is None

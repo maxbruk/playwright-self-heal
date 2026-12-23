@@ -52,7 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--model",
         default=None,
         help=(
-            "LiteLLM model identifier (overrides PLAYWRIGHT_HEAL_MODEL env var; "
+            "Use heuristic to skip model discovery, or a LiteLLM model identifier (overrides PLAYWRIGHT_HEAL_MODEL, "
             "defaults to ollama/llama3.2 with local Ollama model auto-discovery)."
         ),
     )

@@ -1,5 +1,4 @@
-name: Playwright Self-Heal CI & RCA Pipeline
-
+name: Playwright Self-Heal
 on:
   push:
     branches: ["main", "master"]
@@ -9,57 +8,44 @@ on:
 
 permissions:
   contents: read
-  issues: write
+
+env:
+  LITELLM_LOCAL_MODEL_COST_MAP: "True"
 
 jobs:
   self-healing-e2e:
-    name: Closed-Loop Self-Healing & Root Cause Analysis
+    name: Verify repairs, rollback and defect reports
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Install uv & Python 3.12
-        uses: astral-sh/setup-uv@v4
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
         with:
-          enable-cache: true
           python-version: "3.12"
-
-      - name: Install Project Dependencies
-        run: uv sync --extra dev
-
-      - name: Run Ruff Static Analysis
-        run: uv run ruff check .
-
-      - name: Run Mypy Static Type Check
-        run: uv run mypy src/playwright_heal
-
-      - name: Run Core Framework Unit Tests
-        run: uv run pytest tests/ -v
-
-      - name: Install Playwright Chromium Browser
-        run: uv run playwright install --with-deps chromium
-
-      - name: Execute Playwright Self-Healing Benchmark Suite
-        env:
-          PLAYWRIGHT_HEAL_MODEL: ${{ vars.PLAYWRIGHT_HEAL_MODEL || 'ollama/llama3.2' }}
-          PLAYWRIGHT_HEAL_CREATE_ISSUES: "false"
-          OLLAMA_API_BASE: ${{ secrets.OLLAMA_API_BASE || 'http://127.0.0.1:11434' }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: uv run playwright-heal run demo_tests/
-
-      - name: Upload Self-Healing Artifacts & Bug Reports
+          enable-cache: true
+      - run: uv sync --frozen --extra dev
+      - run: uv run ruff check .
+      - run: uv run mypy src/playwright_heal
+      - run: uv run pytest tests/ -v
+      - name: Check labeled diagnoses and inference sources
+        run: |
+          uv run python benchmarks/evaluate.py --output .heal_artifacts/baseline.json
+          diff -u benchmarks/baseline.json .heal_artifacts/baseline.json
+      - run: uv run playwright install --with-deps chromium
+      - name: Exercise the local browser benchmark
+        run: uv run pytest benchmarks/ -v
+      - name: Run the public SauceDemo benchmark
+        run: uv run playwright-heal run demo_tests/ --model heuristic
+      - name: Require the expected outcomes
+        run: uv run python benchmarks/check_demo.py
+      - name: Upload demo summary and defect reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-heal-artifacts
+          name: playwright-heal-demo
+          include-hidden-files: true
           path: |
-            .heal_artifacts/
-            !.heal_artifacts/backups/
+            .heal_artifacts/baseline.json
+            .heal_artifacts/last_run_summary.json
+            .heal_artifacts/bug_reports/*.md
           retention-days: 14

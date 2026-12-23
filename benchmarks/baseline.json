@@ -1,0 +1,81 @@
+{
+  "requested_model": "heuristic",
+  "fallbacks": 0,
+  "correct": 8,
+  "missed_defect": 0,
+  "false_alarm": 0,
+  "cases": [
+    {
+      "case": "button renamed",
+      "source": "heuristic",
+      "expected": "UI_SELECTOR_DRIFT",
+      "actual": "UI_SELECTOR_DRIFT",
+      "correct": true,
+      "missed_defect": false,
+      "false_alarm": false
+    },
+    {
+      "case": "analytics outage",
+      "source": "heuristic",
+      "expected": "UI_SELECTOR_DRIFT",
+      "actual": "UI_SELECTOR_DRIFT",
+      "correct": true,
+      "missed_defect": false,
+      "false_alarm": false
+    },
+    {
+      "case": "different port",
+      "source": "heuristic",
+      "expected": "UI_SELECTOR_DRIFT",
+      "actual": "UI_SELECTOR_DRIFT",
+      "correct": true,
+      "missed_defect": false,
+      "false_alarm": false
+    },
+    {
+      "case": "API outage",
+      "source": "heuristic",
+      "expected": "BACKEND_API_ERROR",
+      "actual": "BACKEND_API_ERROR",
+      "correct": true,
+      "missed_defect": false,
+      "false_alarm": false
+    },
+    {
+      "case": "default HTTPS port",
+      "source": "heuristic",
+      "expected": "BACKEND_API_ERROR",
+      "actual": "BACKEND_API_ERROR",
+      "correct": true,
+      "missed_defect": false,
+      "false_alarm": false
+    },
+    {
+      "case": "gateway failure",
+      "source": "heuristic",
+      "expected": "BACKEND_API_ERROR",
+      "actual": "BACKEND_API_ERROR",
+      "correct": true,
+      "missed_defect": false,
+      "false_alarm": false
+    },
+    {
+      "case": "disabled button",
+      "source": "heuristic",
+      "expected": "FLAKY_TIMEOUT",
+      "actual": "FLAKY_TIMEOUT",
+      "correct": true,
+      "missed_defect": false,
+      "false_alarm": false
+    },
+    {
+      "case": "wrong total",
+      "source": "heuristic",
+      "expected": "ASSERTION_FAIL",
+      "actual": "ASSERTION_FAIL",
+      "correct": true,
+      "missed_defect": false,
+      "false_alarm": false
+    }
+  ]
+}

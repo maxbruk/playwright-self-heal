@@ -11,6 +11,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from playwright_heal.bug_reporter import redact_network_event
 from playwright_heal.models import FailureManifest, NetworkEvent, TokenReductionStats
 from playwright_heal.pruner import DOMPruner
 
@@ -114,7 +115,7 @@ class FailureCollector:
             pruned_dom_path=pruned_dom_path.as_posix(),
             pruned_dom=pruned_dom,
             token_stats=token_stats,
-            network_logs=network_logs or [],
+            network_logs=[redact_network_event(evt) for evt in network_logs or []],
             console_logs=console_logs or [],
         )
 
@@ -137,6 +138,18 @@ class FailureCollector:
         for manifest in manifests:
             if manifest.nodeid == key:
                 return manifest
+        # pytest prints paths relative to its invocation directory, while item.nodeid
+        # uses rootdir. Match the entire class/test/parameter suffix in either case.
+        file_part, separator, suffix = key.partition("::")
+        if separator:
+            displayed = Path(file_part.replace("\\", "/")).resolve()
+            for manifest in manifests:
+                if (
+                    manifest.nodeid.partition("::")[2] == suffix
+                    and Path(manifest.test_file).resolve() == displayed
+                ):
+                    return manifest
+            return None
         for manifest in manifests:
             if manifest.test_name == key:
                 return manifest

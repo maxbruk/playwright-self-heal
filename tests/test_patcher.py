@@ -29,14 +29,20 @@ def test_patcher_applies_valid_locator_patch_and_generates_diff(tmp_path: Path) 
         can_heal=True,
         target_file=test_file.as_posix(),
         old_snippet='page.locator("button#add-to-cart-sauce-labs-backpack_drifted_id").click()',
-        new_snippet='page.locator(\'[data-test="add-to-cart-sauce-labs-backpack"]\').click()',
+        new_snippet="page.locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]').click()",
         explanation="Use resilient data-test attribute.",
     )
 
     result = patcher.apply_patch(plan)
     assert result.applied is True
-    assert '-    page.locator("button#add-to-cart-sauce-labs-backpack_drifted_id").click()' in result.unified_diff
-    assert '+    page.locator(\'[data-test="add-to-cart-sauce-labs-backpack"]\').click()' in result.unified_diff
+    assert (
+        '-    page.locator("button#add-to-cart-sauce-labs-backpack_drifted_id").click()'
+        in result.unified_diff
+    )
+    assert (
+        "+    page.locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]').click()"
+        in result.unified_diff
+    )
     assert 'data-test="add-to-cart-sauce-labs-backpack"' in test_file.read_text(encoding="utf-8")
 
     # Verify rollback restores exact original code
@@ -58,7 +64,7 @@ def test_patcher_blocks_removal_of_expect_or_assert(tmp_path: Path) -> None:
             '    page.locator("button#add-to-cart-sauce-labs-backpack_drifted_id").click()\n'
             '    expect(page.locator(\'[data-test="shopping-cart-badge"]\')).to_have_text("1")'
         ),
-        new_snippet='    page.locator(\'[data-test="add-to-cart-sauce-labs-backpack"]\').click()',
+        new_snippet="    page.locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]').click()",
         explanation="Delete failing assertion to make test pass.",
     )
 
@@ -79,7 +85,7 @@ def test_patcher_blocks_syntax_errors_and_disabled_can_heal(tmp_path: Path) -> N
         can_heal=True,
         target_file=test_file.as_posix(),
         old_snippet='page.locator("button#add-to-cart-sauce-labs-backpack_drifted_id").click()',
-        new_snippet='page.locator(\'[data-test="unclosed_paren"\').click(((',
+        new_snippet="page.locator('[data-test=\"unclosed_paren\"').click(((",
         explanation="Broken syntax patch.",
     )
     with pytest.raises(PatchValidationError, match="AST syntax validation"):
@@ -89,7 +95,7 @@ def test_patcher_blocks_syntax_errors_and_disabled_can_heal(tmp_path: Path) -> N
         can_heal=False,
         target_file=test_file.as_posix(),
         old_snippet='page.locator("button#add-to-cart-sauce-labs-backpack_drifted_id").click()',
-        new_snippet='page.locator(\'[data-test="add-to-cart-sauce-labs-backpack"]\').click()',
+        new_snippet="page.locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]').click()",
         explanation="Should not heal when can_heal is False.",
     )
     with pytest.raises(PatchValidationError, match="can_heal is False"):
@@ -211,3 +217,42 @@ def test_patcher_nested_dir_backups_do_not_collide(tmp_path: Path) -> None:
     assert len(restored) == 2
     assert file_a.read_text(encoding="utf-8") == code_a
     assert file_b.read_text(encoding="utf-8") == code_b
+
+
+@pytest.mark.parametrize(
+    "new_line",
+    [
+        "return",
+        "page.reload()",
+        'page.locator("#new").click()\n    return',
+        "page.locator(get_selector()).click()",
+        'page.locator("#new").click(force=True)',
+    ],
+)
+def test_rejects_edits_outside_literal_lookups(new_line: str) -> None:
+    original = 'def test_x(page):\n    page.locator("#old").click()\n    assert page.url'
+    with pytest.raises(PatchValidationError, match="literal locator"):
+        CodePatcher.validate_code_safety(
+            original, original.replace('page.locator("#old").click()', new_line)
+        )
+
+
+def test_rollback_preserves_an_earlier_verified_edit(tmp_path: Path) -> None:
+    path = tmp_path / "test_x.py"
+    source = 'def test_x(page):\n    page.locator("#old").click()\n    assert page.url\n'
+    path.write_text(source, encoding="utf-8")
+    patcher = CodePatcher(tmp_path / "backups")
+    plan = PatchPlan(
+        can_heal=True,
+        target_file=str(path),
+        old_snippet="#old",
+        new_snippet="#one",
+        explanation="Try the first candidate",
+    )
+    patcher.apply_patch(plan)
+    patcher.accept(path)
+    patcher.apply_patch(plan.model_copy(update={"old_snippet": "#one", "new_snippet": "#two"}))
+    assert patcher.rollback(path)
+    assert path.read_text(encoding="utf-8") == source.replace("#old", "#one")
+    patcher.restore_all_backups(tmp_path)
+    assert path.read_text(encoding="utf-8") == source

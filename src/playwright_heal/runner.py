@@ -22,6 +22,8 @@ from playwright_heal.analyzer import (
 from playwright_heal.bug_reporter import BugReportGenerator
 from playwright_heal.collector import DEFAULT_ARTIFACT_ROOT, FailureCollector
 from playwright_heal.models import (
+    FailureAnalysis,
+    FailureManifest,
     PatchPlan,
     SuiteSummary,
     TestHealingOutcome,
@@ -86,6 +88,7 @@ class SelfHealingRunner:
             [
                 "-v",
                 "--tb=short",
+                "--color=no",
                 "-o",
                 f"testpaths={testpaths_dir.as_posix()}",
             ]
@@ -105,7 +108,7 @@ class SelfHealingRunner:
         """Parse pytest -v output lines while preserving full parametrized nodeids."""
         results: dict[str, Literal["PASSED", "FAILED"]] = {}
         pattern = re.compile(
-            r"^(?P<nodeid>.+?\.py::.+?)\s+(?P<status>PASSED|FAILED|ERROR)(?:\s|$)",
+            r"^(?!FAILED |ERROR )(?P<nodeid>.+?\.py::.+?)[ \t]+(?P<status>PASSED|FAILED|ERROR)(?:[ \t]|$)",
             re.MULTILINE,
         )
         for match in pattern.finditer(stdout):
@@ -127,6 +130,44 @@ class SelfHealingRunner:
         if sources == {"heuristic"}:
             return "heuristic"
         return "mixed"
+
+    def _report_defect(
+        self,
+        manifest: FailureManifest,
+        analysis: FailureAnalysis,
+        analysis_source: Literal["litellm", "heuristic"],
+        attempts: int,
+    ) -> TestHealingOutcome:
+        bug_report = self.rca_engine.generate_bug_report(manifest, analysis)
+        report_source = self.rca_engine.last_inference_source
+        outcome_source: Literal["litellm", "heuristic"] = (
+            "litellm" if analysis_source == "litellm" or report_source == "litellm" else "heuristic"
+        )
+        report_path, gh_url = self.bug_reporter.write_report(
+            bug_report,
+            analysis,
+            manifest,
+            create_github_issue=self.create_github_issue,
+        )
+        self.reporter.print_app_bug_alert(
+            manifest,
+            analysis,
+            report_path,
+            github_issue_url=gh_url,
+        )
+        return TestHealingOutcome(
+            test_name=manifest.nodeid.partition("::")[2],
+            nodeid=manifest.nodeid,
+            test_file=manifest.test_file,
+            initial_status="FAILED",
+            final_status="APP_BUG",
+            attempts_used=attempts,
+            analysis=analysis,
+            bug_report_path=report_path.as_posix(),
+            github_issue_url=gh_url,
+            token_stats=manifest.token_stats,
+            inference_source=outcome_source,
+        )
 
     def run_suite(self) -> SuiteSummary:
         """Execute the full closed-loop self-healing workflow across target_dir."""
@@ -156,10 +197,16 @@ class SelfHealingRunner:
 
         parsed_outcomes = self._parse_pytest_outcomes(initial_proc.stdout)
 
-        if not parsed_outcomes and initial_proc.returncode not in (0, 5):
+        if (
+            initial_proc.returncode not in (0, 1)
+            or not parsed_outcomes
+            or (initial_proc.returncode == 1 and "FAILED" not in parsed_outcomes.values())
+        ):
             err_text = (initial_proc.stderr or initial_proc.stdout).strip()[:1500]
             if not err_text:
-                err_text = f"pytest exited with code {initial_proc.returncode} and collected 0 tests."
+                err_text = (
+                    f"pytest exited with code {initial_proc.returncode} and collected 0 tests."
+                )
             self.reporter.print_collection_error(err_text)
             summary = SuiteSummary(
                 target_dir=self.target_dir.as_posix(),
@@ -213,40 +260,7 @@ class SelfHealingRunner:
             self.reporter.print_original_failure(manifest, analysis)
 
             if analysis.is_app_bug:
-                bug_report = self.rca_engine.generate_bug_report(manifest, analysis)
-                report_source = self.rca_engine.last_inference_source
-                outcome_source: Literal["litellm", "heuristic"] = (
-                    "litellm"
-                    if analysis_source == "litellm" or report_source == "litellm"
-                    else "heuristic"
-                )
-                report_path, gh_url = self.bug_reporter.write_report(
-                    bug_report,
-                    analysis,
-                    manifest,
-                    create_github_issue=self.create_github_issue,
-                )
-                self.reporter.print_app_bug_alert(
-                    manifest,
-                    analysis,
-                    report_path,
-                    github_issue_url=gh_url,
-                )
-                outcomes.append(
-                    TestHealingOutcome(
-                        test_name=test_func,
-                        nodeid=nodeid,
-                        test_file=manifest.test_file,
-                        initial_status="FAILED",
-                        final_status="APP_BUG",
-                        attempts_used=0,
-                        analysis=analysis,
-                        bug_report_path=report_path.as_posix(),
-                        github_issue_url=gh_url,
-                        token_stats=manifest.token_stats,
-                        inference_source=outcome_source,
-                    )
-                )
+                outcomes.append(self._report_defect(manifest, analysis, analysis_source, 0))
                 continue
 
             healed = False
@@ -257,43 +271,61 @@ class SelfHealingRunner:
             current_analysis = analysis
             used_litellm = analysis_source == "litellm"
 
-            for attempt in range(1, self.max_attempts + 1):
-                attempts_used = attempt
-                plan = self.rca_engine.generate_patch_plan(current_manifest, current_analysis)
-                if self.rca_engine.last_inference_source == "litellm":
-                    used_litellm = True
-                last_plan = plan
-                if not plan.can_heal:
-                    break
-
-                self.reporter.print_healing_attempt(attempt, self.max_attempts, plan)
-                try:
-                    patch_res = self.patcher.apply_patch(plan)
-                    last_diff = patch_res.unified_diff
-                except PatchValidationError as exc:
-                    logger.warning("Patch rejected by safety guard: %s", exc)
-                    break
-
-                rerun_proc = self._run_pytest_command(nodeid)
-                if rerun_proc.returncode == 0:
-                    healed = True
-                    self.reporter.print_healed_success(
-                        nodeid=nodeid,
-                        attempt=attempt,
-                        max_attempts=self.max_attempts,
-                        unified_diff=last_diff,
-                    )
-                    break
-
-                refreshed = self.collector.load_manifest(nodeid)
-                if refreshed is not None:
-                    current_manifest = refreshed
-                    current_analysis = self.rca_engine.analyze_failure(current_manifest)
+            target = Path(manifest.test_file).resolve()
+            scope = self.target_dir.resolve()
+            applied = False
+            try:
+                for attempt in range(1, self.max_attempts + 1):
+                    attempts_used = attempt
+                    plan = self.rca_engine.generate_patch_plan(current_manifest, current_analysis)
                     if self.rca_engine.last_inference_source == "litellm":
                         used_litellm = True
-                    if current_analysis.is_app_bug:
-                        self.patcher.rollback(manifest.test_file)
+                    last_plan = plan
+                    if not plan.can_heal:
                         break
+
+                    if (
+                        Path(plan.target_file).resolve() != target
+                        or not (target == scope or target.is_relative_to(scope))
+                        or target.suffix != ".py"
+                    ):
+                        logger.warning("Rejected patch outside the failing test file.")
+                        break
+                    self.reporter.print_healing_attempt(attempt, self.max_attempts, plan)
+                    try:
+                        patch_res = self.patcher.apply_patch(plan)
+                        applied = True
+                        last_diff = patch_res.unified_diff
+                    except PatchValidationError as exc:
+                        logger.warning("Patch rejected by safety guard: %s", exc)
+                        break
+
+                    rerun_proc = self._run_pytest_command(nodeid)
+                    if (
+                        rerun_proc.returncode == 0
+                        and self._parse_pytest_outcomes(rerun_proc.stdout).get(nodeid) == "PASSED"
+                    ):
+                        healed = True
+                        self.patcher.accept(target)
+                        self.reporter.print_healed_success(
+                            nodeid=nodeid,
+                            attempt=attempt,
+                            max_attempts=self.max_attempts,
+                            unified_diff=last_diff,
+                        )
+                        break
+
+                    refreshed = self.collector.load_manifest(nodeid)
+                    if refreshed is not None:
+                        current_manifest = refreshed
+                        current_analysis = self.rca_engine.analyze_failure(current_manifest)
+                        if self.rca_engine.last_inference_source == "litellm":
+                            used_litellm = True
+                        if current_analysis.is_app_bug:
+                            break
+            finally:
+                if applied and not healed:
+                    self.patcher.rollback(target)
 
             final_source: Literal["litellm", "heuristic"] = (
                 "litellm" if used_litellm else "heuristic"
@@ -315,7 +347,13 @@ class SelfHealingRunner:
                     )
                 )
             else:
-                self.patcher.rollback(manifest.test_file)
+                if current_analysis.is_app_bug:
+                    outcomes.append(
+                        self._report_defect(
+                            current_manifest, current_analysis, final_source, attempts_used
+                        )
+                    )
+                    continue
                 self.reporter.print_unresolved_failure(nodeid, self.max_attempts)
                 outcomes.append(
                     TestHealingOutcome(

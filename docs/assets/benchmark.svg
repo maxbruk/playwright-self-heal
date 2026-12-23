@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 506" width="1200" height="506" role="img" aria-labelledby="title desc">
+  <title id="title">Playwright Self-Heal benchmark</title>
+  <desc id="desc">In a four-test SauceDemo run, login passed, inventory and checkout were repaired, and the deliberate HTTP 500 produced a report. Bars compare raw and retained DOM characters using the same scale.</desc>
+  <rect width="1200" height="506" rx="18" fill="#0d211e"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f4f7fb">
+    <text x="44" y="48" fill="#80e4ac" font-size="19" font-weight="bold" letter-spacing="3">SAUCEDEMO  /  CHROMIUM  /  HEURISTIC MODE</text>
+    <text x="44" y="110" font-size="44" font-weight="bold">Two repairs. One defect left intact.</text>
+    <text x="45" y="156" fill="#bacfc9">Login passed on the first run. The three failures below triggered triage.</text>
+    <g fill="#a3bcb5" font-weight="bold" font-size="17" letter-spacing="1.5">
+      <text x="46" y="219">FAILURE</text>
+      <text x="302" y="219">DOM CHARACTERS</text>
+      <text x="901" y="219" text-anchor="end">RAW → KEPT</text>
+      <text x="1154" y="219" text-anchor="end">OUTCOME</text>
+    </g>
+    <path d="M45 235H1155M45 427H1155" stroke="#35504d" stroke-width="2"/>
+    <g>
+      <text x="45" y="280" font-weight="bold">Add to cart</text>
+      <rect x="302" y="260" width="348" height="21" fill="#506964" rx="5"/>
+      <rect x="302" y="260" width="122" height="21" fill="#74e5ab" rx="5"/>
+      <text x="901" y="280" text-anchor="end" font-family="Consolas, Liberation Mono, monospace" font-size="22">18,578 → 6,488</text>
+      <text x="1154" y="280" text-anchor="end" font-weight="bold" fill="#83edb2">Healed in 1 retry</text>
+    </g>
+    <g>
+      <text x="45" y="340" font-weight="bold">Checkout</text>
+      <rect x="302" y="320" width="249" height="21" fill="#506964" rx="5"/>
+      <rect x="302" y="320" width="31" height="21" fill="#74e5ab" rx="5"/>
+      <text x="901" y="340" text-anchor="end" font-family="Consolas, Liberation Mono, monospace" font-size="22">13,283 → 1,666</text>
+      <text x="1154" y="340" text-anchor="end" font-weight="bold" fill="#83edb2">Healed in 1 retry</text>
+    </g>
+    <g>
+      <text x="45" y="400" font-weight="bold">Injected 500</text>
+      <rect x="302" y="380" width="252" height="21" fill="#506964" rx="5"/>
+      <rect x="302" y="380" width="37" height="21" fill="#74e5ab" rx="5"/>
+      <text x="901" y="400" text-anchor="end" font-family="Consolas, Liberation Mono, monospace" font-size="22">13,471 → 1,956</text>
+      <text x="1154" y="400" text-anchor="end" font-weight="bold" fill="#ffbd95">Defect report</text>
+    </g>
+    <rect x="46" y="455" width="18" height="18" rx="3" fill="#506964"/>
+    <text x="77" y="472" fill="#c0d2cd" font-size="21">Raw page</text>
+    <rect x="236" y="455" width="18" height="18" rx="3" fill="#74e5ab"/>
+    <text x="269" y="472" fill="#c0d2cd" font-size="21">Retained context</text>
+    <text x="1154" y="472" text-anchor="end" font-size="22">45,332 → 10,110 characters across three failures</text>
+  </g>
+</svg>
