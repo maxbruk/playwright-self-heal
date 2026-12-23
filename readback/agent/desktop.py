@@ -8,6 +8,9 @@ from gi.repository import GLib
 
 from .controller import Option, Stop, View, require
 
+SAVE_WAIT_SECONDS = 0.8
+POLL_SECONDS = 0.04
+
 OPTION_ROLES = {
     a11y.ROLE_CHECK_BOX: "checkbox",
     a11y.ROLE_TOGGLE_BUTTON: "toggle",
@@ -88,20 +91,46 @@ class Desktop:
             sleep(0.01)
         raise Stop(f"Timed out waiting for {screen}")
 
-    def control(self, view: View, name: str, role):
+    def resolve(self, view: View, name: str, role):
         current, controls = self.snapshot()
         require(current == view, "Screen changed")
         matches = [n for n in controls if n.getRole() == role and n.name == name]
         require(len(matches) == 1, "Need one matching control")
-        item = matches[0]
+        return matches[0]
+
+    def control(self, view: View, name: str, role):
+        item = self.resolve(view, name, role)
         require(item.getState().contains(a11y.STATE_ENABLED), "Disabled control")
         return item
+
+    def save_control(self, view: View):
+        """Only observe while validation is pending. Never retry an action."""
+        deadline = monotonic() + SAVE_WAIT_SECONDS
+        item = self.resolve(view, "Save", a11y.ROLE_PUSH_BUTTON)
+        current = item
+        while not current.getState().contains(a11y.STATE_ENABLED):
+            remaining = deadline - monotonic()
+            require(remaining > 0, "Disabled control")
+            sleep(min(POLL_SECONDS, remaining))
+            require(monotonic() < deadline, "Disabled control")
+            current = self.resolve(view, "Save", a11y.ROLE_PUSH_BUTTON)
+            require(current == item, "Save control replaced")
+        # The button may have become enabled partway through the snapshot.
+        # Revalidate all fields after observing readiness.
+        confirmed = self.control(view, "Save", a11y.ROLE_PUSH_BUTTON)
+        require(confirmed == item, "Save control replaced")
+        require(monotonic() < deadline, "Save readiness deadline expired")
+        return confirmed
 
     def press(
         self, view: View, name: str, *, on_dispatch: Callable[[], None] | None = None
     ) -> None:
         try:
-            item = self.control(view, name, a11y.ROLE_PUSH_BUTTON)
+            item = (
+                self.save_control(view)
+                if name == "Save" and on_dispatch is not None
+                else self.control(view, name, a11y.ROLE_PUSH_BUTTON)
+            )
             action = item.queryAction()
             clicks = [i for i in range(action.nActions) if action.getName(i) == "click"]
             require(len(clicks) == 1, "Missing click action")
