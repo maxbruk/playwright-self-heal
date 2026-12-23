@@ -12,5 +12,6 @@
 !evidence
 !evidence/results.json
 !evidence/rotation.json
+!evidence/mousepad.json
 !evidence/positions.svg
 !evidence/*.png

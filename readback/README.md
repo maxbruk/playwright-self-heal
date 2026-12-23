@@ -18,6 +18,18 @@ In [desktop trial D03](../benchmarks/field), a model missed the quantity field, 
 
 **Fault 08.** The app adds a zero between editing and review. The agent refuses Save. The database stays at 10.
 
+## Does it work outside the test app?
+
+I installed **Mousepad 0.5.10-2**, an unmodified Linux text editor, in the guest. The [editor adapter](agent/editor.py) opens allowlisted documents, checks the filename and header, finds one exact record and verifies the full buffer before choosing **File → Save** through AT-SPI. It closes that process and opens the file in a fresh editor. A [separate judge](lab/transfer.py) compares the final directory with the expected bytes of all four files.
+
+| Before editing Stock.txt | Reopened in a fresh process |
+| --- | --- |
+| ![Three similar keys in Mousepad each have quantity 10](evidence/mousepad-before.png) | ![Only COBALT-18 now has 37, while its neighbors still read 10](evidence/mousepad-reopened.png) |
+
+**18 trials, with [the complete trace](evidence/mousepad.json).** Each policy verified five edits and refused four requests involving a duplicate ID, an unexpected prior value, a missing record or a malformed line. Neither changed an unintended byte in the fixture directory. Qwen made four calls and inspected exactly the same documents as menu-order search. The rules alone were enough here.
+
+This checks whether the approach transfers to a stock application with a different adapter. The document format and contents are controlled, the task names overlap the first suite and the file list comes from the harness. Mousepad has no separate review screen. Its adapter verifies the full draft again with the menu open. [Run this trial](REPRODUCE.md#stock-editor-trial).
+
 ## What earned its compute?
 
 | Navigation policy | Completed / 41 | Held | Unconfirmed | UI actions | Model calls | Tokens | Time |
@@ -91,7 +103,7 @@ The last command audits the checked-in evidence. To audit the fresh run, use `Ge
 
 ## What this measures
 
-This is a public development suite in **one purpose-built GTK application**. The desktop is real. Its records, menu variations and faults are synthetic. Each attempt gets a fresh database and process. Within a policy, memory persists in suite order. Cold and repeated examples are correlated. Several records share initial values, so the judge checks record identity and collateral changes too. Actions count clicks, focus requests and text replacements, including recovery and reopening. Latency sums wall time from the first ready screen through the controller's return. It excludes target startup, shared model initialization and the judge. Token totals include prompts. Timings will vary.
+The 205-run development suite and the menu rotations use **one purpose-built GTK application**. The Mousepad transfer trial is reported separately. The desktop is real. Its records, menu variations and faults are synthetic. Each attempt gets a fresh database and process. Within a policy, memory persists in suite order. Cold and repeated examples are correlated. Several records share initial values, so the judge checks record identity and collateral changes too. Actions count clicks, focus requests and text replacements, including recovery and reopening. Latency sums wall time from the first ready screen through the controller's return. It excludes target startup, shared model initialization and the judge. Token totals include prompts. Timings will vary.
 
 A truthful review screen and reversible navigation are assumptions. A malicious or faulty app can write something else after verification. The judge can detect that in this lab, and a post-save check cannot undo it. These results give no universal error guarantee. The controller has no general desktop access, pixel grounding, payment flow or arbitrary shell tool.
 

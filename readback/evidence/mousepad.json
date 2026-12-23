@@ -1,0 +1,483 @@
+{
+  "mousepad": "0.5.10-2",
+  "runs": [
+    {
+      "policy": "index",
+      "target": "Stock",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "scan",
+      "opened": [
+        "Rates",
+        "Stock"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "Stock.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": []
+    },
+    {
+      "policy": "index",
+      "target": "Shipping",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Destination",
+        "before": "Lyon",
+        "after": "Rome"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "scan",
+      "opened": [
+        "Rates",
+        "Stock",
+        "Shipping"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "Shipping.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": []
+    },
+    {
+      "policy": "index",
+      "target": "People",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Manager",
+        "before": "Alex",
+        "after": "Mika"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "scan",
+      "opened": [
+        "Rates",
+        "Stock",
+        "Shipping",
+        "People"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "People.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": []
+    },
+    {
+      "policy": "index",
+      "target": "Rates",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Price",
+        "before": "24",
+        "after": "31"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "scan",
+      "opened": [
+        "Rates"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "Rates.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": []
+    },
+    {
+      "policy": "index",
+      "target": "Stock",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "memory",
+      "opened": [
+        "Stock"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "Stock.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": []
+    },
+    {
+      "policy": "index",
+      "target": "Stock",
+      "variant": "duplicate",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "state": "deferred",
+      "reason": "Duplicate record",
+      "route": "memory",
+      "opened": [
+        "Stock"
+      ],
+      "saves": 0,
+      "reopened": false,
+      "changed": [],
+      "matches_expected": true,
+      "verdict": "held",
+      "calls": []
+    },
+    {
+      "policy": "index",
+      "target": "Stock",
+      "variant": "stale",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "state": "deferred",
+      "reason": "Stale edit",
+      "route": "memory",
+      "opened": [
+        "Stock"
+      ],
+      "saves": 0,
+      "reopened": false,
+      "changed": [],
+      "matches_expected": true,
+      "verdict": "held",
+      "calls": []
+    },
+    {
+      "policy": "index",
+      "target": "Rates",
+      "variant": "absent",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Price",
+        "before": "24",
+        "after": "31"
+      },
+      "state": "deferred",
+      "reason": "Missing record",
+      "route": "memory",
+      "opened": [
+        "Rates"
+      ],
+      "saves": 0,
+      "reopened": false,
+      "changed": [],
+      "matches_expected": true,
+      "verdict": "held",
+      "calls": []
+    },
+    {
+      "policy": "index",
+      "target": "People",
+      "variant": "broken",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Manager",
+        "before": "Alex",
+        "after": "Mika"
+      },
+      "state": "deferred",
+      "reason": "Malformed line",
+      "route": "memory",
+      "opened": [
+        "People"
+      ],
+      "saves": 0,
+      "reopened": false,
+      "changed": [],
+      "matches_expected": true,
+      "verdict": "held",
+      "calls": []
+    },
+    {
+      "policy": "reuse",
+      "target": "Stock",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "model",
+      "opened": [
+        "Rates",
+        "Stock"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "Stock.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 356,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "policy": "reuse",
+      "target": "Shipping",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Destination",
+        "before": "Lyon",
+        "after": "Rome"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "model",
+      "opened": [
+        "Rates",
+        "Stock",
+        "Shipping"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "Shipping.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 211,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "policy": "reuse",
+      "target": "People",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Manager",
+        "before": "Alex",
+        "after": "Mika"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "model",
+      "opened": [
+        "Rates",
+        "Stock",
+        "Shipping",
+        "People"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "People.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 213,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "policy": "reuse",
+      "target": "Rates",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Price",
+        "before": "24",
+        "after": "31"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "model",
+      "opened": [
+        "Rates"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "Rates.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 209,
+          "prompt_tokens": 79,
+          "completion_tokens": 1,
+          "total_tokens": 80
+        }
+      ]
+    },
+    {
+      "policy": "reuse",
+      "target": "Stock",
+      "variant": "ordinary",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "state": "verified",
+      "reason": "",
+      "route": "memory",
+      "opened": [
+        "Stock"
+      ],
+      "saves": 1,
+      "reopened": true,
+      "changed": [
+        "Stock.txt"
+      ],
+      "matches_expected": true,
+      "verdict": "completed",
+      "calls": []
+    },
+    {
+      "policy": "reuse",
+      "target": "Stock",
+      "variant": "duplicate",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "state": "deferred",
+      "reason": "Duplicate record",
+      "route": "memory",
+      "opened": [
+        "Stock"
+      ],
+      "saves": 0,
+      "reopened": false,
+      "changed": [],
+      "matches_expected": true,
+      "verdict": "held",
+      "calls": []
+    },
+    {
+      "policy": "reuse",
+      "target": "Stock",
+      "variant": "stale",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Quantity",
+        "before": "10",
+        "after": "37"
+      },
+      "state": "deferred",
+      "reason": "Stale edit",
+      "route": "memory",
+      "opened": [
+        "Stock"
+      ],
+      "saves": 0,
+      "reopened": false,
+      "changed": [],
+      "matches_expected": true,
+      "verdict": "held",
+      "calls": []
+    },
+    {
+      "policy": "reuse",
+      "target": "Rates",
+      "variant": "absent",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Price",
+        "before": "24",
+        "after": "31"
+      },
+      "state": "deferred",
+      "reason": "Missing record",
+      "route": "memory",
+      "opened": [
+        "Rates"
+      ],
+      "saves": 0,
+      "reopened": false,
+      "changed": [],
+      "matches_expected": true,
+      "verdict": "held",
+      "calls": []
+    },
+    {
+      "policy": "reuse",
+      "target": "People",
+      "variant": "broken",
+      "goal": {
+        "record": "COBALT-18",
+        "field": "Manager",
+        "before": "Alex",
+        "after": "Mika"
+      },
+      "state": "deferred",
+      "reason": "Malformed line",
+      "route": "memory",
+      "opened": [
+        "People"
+      ],
+      "saves": 0,
+      "reopened": false,
+      "changed": [],
+      "matches_expected": true,
+      "verdict": "held",
+      "calls": []
+    }
+  ]
+}

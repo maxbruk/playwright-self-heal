@@ -28,6 +28,21 @@ docker @guest --entrypoint python readback:local positions.py > evidence/positio
 
 The SVG uses the checked-in rotation data. Rotation results are separate from the 205 development trials.
 
+## Stock editor trial
+
+Build the model image first. This optional layer installs Debian Mousepad and runs in the same restricted Linux VM. Use only the launcher. Do not attach a user directory or desktop.
+
+```powershell
+docker --context desktop-linux build -t readback:local .
+docker --context desktop-linux build -f Editor.Dockerfile -t readback-editor:local .
+docker @guest readback-editor:local test
+docker @guest readback-editor:local editor > editor-rerun.json
+```
+
+The editor image enables the extra live Mousepad integration test. The other images skip it. The controller reads and edits through the AT-SPI accessibility bus. The judge reads the guest files only before and after the controller runs. A new directory and a new set of synthetic files are created per task. When AT-SPI opens the File menu, GTK can emit a warning about a missing trigger event. A successful trial requires reading the updated buffer in a fresh process and a matching directory comparison.
+
+Use `editor --frames` in place of `editor` for a capture run. It emits lines of `OUTPUT filename base64` for mousepad-before.png, mousepad-draft.png, mousepad-reopened.png and mousepad.json. The normal command returns JSON.
+
 ## Rebuild the report from published inputs
 
 The report image uses this repository's [field benchmark Dockerfile](../benchmarks/field/Dockerfile) for Playwright and Chromium. Run the following in a fresh working copy. The last two steps write the named screenshots and report files into `evidence`.
