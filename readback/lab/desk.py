@@ -142,6 +142,17 @@ class Desk:
                 self.db.execute(
                     "UPDATE data SET value=? WHERE record=? AND field=?", (value, row, field)
                 )
+            if self.fault == "duplicate update":
+                self.db.execute(
+                    "UPDATE data SET value=? WHERE record=? AND field=?", (value, row, field)
+                )
+            if self.fault in ("collateral change", "restored neighbor"):
+                neighbor = next(key for key in self.rows if key != row)
+                prior = self.value(neighbor, field)
+                update = "UPDATE data SET value=? WHERE record=? AND field=?"
+                self.db.execute(update, (value, neighbor, field))
+                if self.fault == "restored neighbor":
+                    self.db.execute(update, (prior, neighbor, field))
         self.home()
 
 

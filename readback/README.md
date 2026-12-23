@@ -22,6 +22,26 @@ In [desktop trial D03](../benchmarks/field), a model missed the quantity field, 
 
 The [dispatch tests](tests/test_dispatch.py) exercise the gap between a correct review and the click. A disabled or duplicate Save button, or a changed Mousepad draft while the File menu is open, stops the edit with **zero attempts**. Both adapters count an attempt immediately before invoking the accessibility action. If the action refuses the click or the connection drops, the receipt stays **uncertain** even when the database log is empty. The agent never retries Save automatically. These regression tests are separate from the published benchmark totals.
 
+### Could the app still write the wrong data?
+
+**A single Save produced three updates.** In one deliberately faulty run the app wrote `COBALT-81` from 10 to 37, changed `COBALT-18` from 10 to 37, then put the second record back to 10. The final database and the Save log looked correct. The original judge accepted that run and a duplicate update.
+
+I added [SQLite triggers](lab/journal.py) to record each committed row operation after setup. The harness releases the batch and retains new routes only when the UI check and independent judge both pass. These five controlled runs use the same literal request, with one Save each and no inference. **They are separate from the 205 benchmark attempts.**
+
+| App behavior | Reopened target | Final database and Save log | Row operations | New verdict |
+| --- | --- | --- | ---: | --- |
+| Correct update | 37 | Pass | 1 | Accept |
+| Overwrite a neighbor | 37 | Reject | 2 | Reject |
+| Repeat the same update | 37 | Pass | 2 | Reject |
+| Overwrite and restore a neighbor | 37 | Pass | 3 | Reject |
+| Drop the Save | 10 | Unconfirmed | 0 | Unconfirmed |
+
+I replayed all 205 development attempts with the journal enabled. The 121 completions each produced one expected row operation. The remaining 84 produced none. Every outcome, UI action count and decision trace matched the original report. This replay checks the same tasks again and adds no new examples.
+
+[Read the five traces](evidence/controls.json) · [Reproduce the controls](REPRODUCE.md#check-the-judge) · [Inspect the regression tests](tests/test_journal.py)
+
+The journal detects defects in the disposable database after they happen. It assumes the app leaves the triggers intact. It cannot roll back actions in another system.
+
 ## Does it work outside the test app?
 
 I installed **Mousepad 0.5.10-2**, an unmodified Linux text editor, in the guest. The [editor adapter](agent/editor.py) opens allowlisted documents, checks the filename and header, finds one exact record and verifies the full buffer before choosing **File → Save** through AT-SPI. It closes that process and opens the file in a fresh editor. A [separate judge](lab/transfer.py) compares the final directory with the expected bytes of all four files.
@@ -73,7 +93,7 @@ In `new-01`, Qwen opened Rates for Quantity. The editor said Price. Readback bac
 | [Controller](agent/controller.py) | Checks the literal target and expected previous value. Tries each reversible section at most once. Reuses section names only after a verified task, keyed by field and the unordered menu labels. |
 | [Desktop adapter](agent/desktop.py) | Reads the Linux accessibility tree via AT-SPI in a separate GTK process. Requires two matching observations, rechecks the view before acting and targets an enabled control with a unique role and name. |
 | [Native target](lab/desk.py) | Displays actual forms, persists records in SQLite and injects [specified faults](lab/cases.py). Runs on a private Xvfb display. |
-| [Judge](lab/run.py) | Compares the entire database to the expected change and counts Save attempts. A second Save, a collateral edit or a mismatched value fails the run. |
+| [Judge](lab/run.py) | Compares the entire database, Save log and committed row operations to the single requested edit. The original report predates row-level tracking. |
 | [Evidence audit](audit.py) | Detects missing or duplicate attempts, inconsistent token counts, unexpected writes and unsupported verification claims in the saved report. |
 
 ## Run a batch

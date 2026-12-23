@@ -15,6 +15,20 @@ Get-Content -Raw rerun.json | docker @guest -i --entrypoint python readback:loca
 
 The 41 cases are ordered deliberately. Every policy starts empty. Memory uses only route names observed in earlier verified transactions during the same policy run. The `always` baseline asks Qwen even on literal matches when a unique record and valid menu exist. `reuse` starts with exact matching, then tries a remembered section or the model's first choice. It checks any remaining sections in display order on a mismatch. `index` uses the same search and memory without inference. `scan` probes in display order without memory on a literal miss.
 
+## Check the judge
+
+Run five instrumented controls without loading the model. The GTK app performs deliberate extra writes in three cases. The test harness creates a fresh SQLite database in the guest for each run.
+
+```powershell
+docker @guest readback-rules:local controls > control-rerun.json
+if ($LASTEXITCODE) { throw "Control run failed." }
+Get-Content -Raw control-rerun.json | docker @guest -i --entrypoint python readback-rules:local -c 'import sys,json,audit; audit.audit_controls(json.load(sys.stdin))'
+```
+
+In [controls.json](evidence/controls.json), `state` describes the UI readback, `writes` lists Save requests seen by the app, `snapshot_verdict` grades the final contents and those requests, and `outcome` also checks the ordered `events` from the journal. SQLite rolls back trigger inserts when their transaction rolls back. A compensating update in a committed transaction remains visible. Only the successful control should retain a route.
+
+The original `results.json` contains no trigger data. Fresh `bench` runs identify the journal as `sqlite-v1` and store `mutation_count` per trial. The evidence audit requires one update for each completion and zero for a hold or a dropped Save. The harness checks the exact row and values before publishing the count.
+
 ## Repeat the position test
 
 The fixed reference and new task definitions are in [rotation.py](lab/rotation.py). Each policy gets a fresh router for every request. The loaded Qwen instance is reused. The report checker reconstructs the actual inspection order from the chosen digit, verifies the expected number of actions, checks the recorded write and requires one observation per position.

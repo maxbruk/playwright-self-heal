@@ -32,3 +32,15 @@ def test_broken_evidence(change):
         first["trace"].pop()
     with pytest.raises(ValueError, match=r"Missing|unexpected|literal-01"):
         audit(data)
+
+
+@pytest.mark.parametrize("invalid", [None, True, 0, 2])
+def test_audited_run_requires_one_update_per_completion(invalid):
+    data = bundle()
+    data["journal"] = "sqlite-v1"
+    for row in data["runs"]:
+        row["mutation_count"] = int(row["outcome"] == "completed")
+    assert len(audit(data)) == 5
+    data["runs"][0]["mutation_count"] = invalid
+    with pytest.raises(ValueError, match="mutation count"):
+        audit(data)

@@ -2,7 +2,11 @@
 
 import json
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
+
+from agent.controller import Request
+from lab.journal import Mutation, assess
 
 MODES = ("exact", "scan", "index", "always", "reuse")
 
@@ -16,6 +20,11 @@ def audit(bundle: dict) -> list[str]:
     lines = []
     cases = {case["key"]: case for case in bundle["cases"]}
     rows = bundle["runs"]
+    journaled = "journal" in bundle
+    if journaled:
+        ensure(bundle["journal"] == "sqlite-v1", "Unknown journal format")
+    else:
+        ensure(all("mutation_count" not in row for row in rows), "Missing journal format")
     ensure(len(cases) == len(bundle["cases"]) == 41, "Expected 41 unique cases")
     ensure(
         Counter((r["mode"], r["case"]) for r in rows)
@@ -31,6 +40,10 @@ def audit(bundle: dict) -> list[str]:
             expected = [[g["record"], g["field"], g["after"]]]
             ensure(r["outcome"] in ("completed", "held", "unconfirmed"), f"{key} wrong write")
             ensure(0 <= r["attempts"] <= 1, "More than one Save")
+            if journaled:
+                count = r.get("mutation_count")
+                expected_count = int(r["outcome"] == "completed")
+                ensure(type(count) is int and count == expected_count, f"{key} mutation count")
             ensure(len(r["calls"]) == int(r["route"] == "model"), "Inference count mismatch")
             if r["calls"]:
                 call = r["calls"][0]
@@ -62,6 +75,43 @@ def audit(bundle: dict) -> list[str]:
     return lines
 
 
+def audit_controls(bundle: dict) -> None:
+    goal = Request(**bundle["goal"])
+    target = Mutation(
+        "update", goal.record, goal.field, goal.before, goal.record, goal.field, goal.after
+    )
+    duplicate = Mutation(
+        "update", goal.record, goal.field, goal.after, goal.record, goal.field, goal.after
+    )
+    neighbor = Mutation(
+        "update", "COBALT-18", goal.field, goal.before, "COBALT-18", goal.field, goal.after
+    )
+    restore = Mutation(
+        "update", "COBALT-18", goal.field, goal.after, "COBALT-18", goal.field, goal.before
+    )
+    expected = {
+        "none": ("completed", "completed", [target]),
+        "collateral change": ("wrong", "wrong", [target, neighbor]),
+        "duplicate update": ("completed", "wrong", [target, duplicate]),
+        "restored neighbor": ("completed", "wrong", [target, neighbor, restore]),
+        "dropped save": ("unconfirmed", "unconfirmed", []),
+    }
+    ensure([r["fault"] for r in bundle["controls"]] == list(expected), "Missing controls")
+    for row in bundle["controls"]:
+        fault = row["fault"]
+        snapshot, verdict, events = expected[fault]
+        ensure(row["state"] == ("verified" if events else "uncertain"), fault)
+        ensure(
+            row["attempts"] == 1 and row["writes"] == [[goal.record, goal.field, goal.after]], fault
+        )
+        ensure(row["snapshot_verdict"] == snapshot and row["outcome"] == verdict, fault)
+        ensure(row["mutation_count"] == len(events), fault)
+        ensure(row["events"] == [asdict(e) for e in events], fault)
+        ensure(row["route_retained"] is (fault == "none"), fault)
+        ensure(assess(goal, snapshot, events) == verdict, fault)
+
+
 if __name__ == "__main__":
+    audit_controls(json.loads(Path("evidence/controls.json").read_text()))
     for summary in audit(json.loads(Path("evidence/results.json").read_text())):
         print(summary)

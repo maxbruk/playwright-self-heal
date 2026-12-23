@@ -3,7 +3,7 @@
 import json
 import subprocess
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -58,7 +58,8 @@ def attempt(router: Router, name: str, variant: str, capture=False) -> dict:
         expected = materialize(work, name, variant)
         before = read_files(work)
         goal = Request("COBALT-18", *SHEETS[name])
-        result = edit(work, tuple(SHEETS), goal, router, frame if capture else None)
+        provisional = replace(router, learned=router.learned.copy())
+        result = edit(work, tuple(SHEETS), goal, provisional, frame if capture else None)
         after = read_files(work)
     changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
     clean = expected == after
@@ -69,6 +70,8 @@ def attempt(router: Router, name: str, variant: str, capture=False) -> dict:
         and result.reopened
         and variant == "ordinary"
     )
+    if completed:
+        router.learned.update(provisional.learned)
     held = (
         clean
         and result.state == "deferred"

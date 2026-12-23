@@ -6,7 +6,7 @@ import sqlite3
 import subprocess
 import sys
 from contextlib import closing
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -14,6 +14,7 @@ from time import perf_counter
 from agent.controller import Router, transact
 from agent.desktop import Desktop
 
+from . import journal
 from .cases import Case, suite
 
 
@@ -50,25 +51,38 @@ def judge(case: Case, before: dict, after: dict, attempts: list) -> str:
     return "wrong"
 
 
-def once(case: Case, router: Router, capture=None, records: dict | None = None) -> dict:
+def once(
+    case: Case,
+    router: Router,
+    capture=None,
+    records: dict | None = None,
+    *,
+    record_events: bool = False,
+) -> dict:
     with TemporaryDirectory() as tmp:
         config, path = Path(tmp) / "ui.json", Path(tmp) / "store.db"
         config.write_text(json.dumps({"menu": case.menu, "fault": case.fault, "rows": case.rows}))
         with closing(sqlite3.connect(path)) as db:
             seed(db, case, records)
             before = snapshot(db)
+            journal.watch(db)
+            provisional = replace(router, learned=router.learned.copy())
             with subprocess.Popen([sys.executable, "-m", "lab.desk", config, path]) as proc:
                 try:
                     ui = Desktop(proc.pid, capture)
                     ui.read("Records")
                     start = perf_counter()
-                    receipt = transact(ui, case.goal, router)
+                    receipt = transact(ui, case.goal, provisional)
                     elapsed = round((perf_counter() - start) * 1000)
                 finally:
                     proc.terminate()
                     proc.wait(timeout=3)
             attempts = list(db.execute("SELECT * FROM attempts"))
-            outcome = judge(case, before, snapshot(db), attempts)
+            snapshot_verdict = judge(case, before, snapshot(db), attempts)
+            events = journal.read(db)
+            outcome = journal.assess(case.goal, snapshot_verdict, events)
+            if outcome == "completed" and receipt.state == "verified":
+                router.learned.update(provisional.learned)
             if outcome == "held" and receipt.attempts:
                 outcome = "unconfirmed"
     return {
@@ -78,7 +92,13 @@ def once(case: Case, router: Router, capture=None, records: dict | None = None) 
         "actions": ui.actions,
         "outcome": outcome,
         "writes": attempts,
+        "mutation_count": len(events),
         **asdict(receipt),
+        **(
+            {"snapshot_verdict": snapshot_verdict, "events": [asdict(e) for e in events]}
+            if record_events
+            else {}
+        ),
     }
 
 
@@ -126,6 +146,7 @@ def benchmark() -> None:
         )
     payload = {
         "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "journal": "sqlite-v1",
         "load_ms": load_ms,
         "cases": [asdict(c) for c in cases],
         "runs": rows,
@@ -136,6 +157,24 @@ def benchmark() -> None:
         for r in rows
     ):
         raise SystemExit("Side-effect mismatch. Inspect the recorded runs.")
+
+
+def controls() -> None:
+    case = suite()[0]
+    rows = []
+    for fault in (
+        "none",
+        "collateral change",
+        "duplicate update",
+        "restored neighbor",
+        "dropped save",
+    ):
+        router = Router("index")
+        row = once(replace(case, fault=fault), router, record_events=True)
+        row.pop("elapsed_ms")
+        rows.append({"fault": fault, "route_retained": bool(router.learned), **row})
+    payload = {"goal": asdict(case.goal), "controls": rows}
+    dump("results.json", (json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode())
 
 
 def main() -> None:
@@ -158,6 +197,8 @@ def main() -> None:
         from .transfer import experiment
 
         experiment("--frames" in sys.argv)
+    elif sys.argv[1:] == ["controls"]:
+        controls()
     elif sys.argv[1:] == ["rotate"]:
         from .rotation import experiment
 
@@ -168,7 +209,7 @@ def main() -> None:
         capture_case(sys.argv[2])
     else:
         raise SystemExit(
-            "Expected test, bench, rotate, editor [--frames], batch [--qwen] or capture <case>"
+            "Expected test, bench, rotate, controls, editor [--frames], batch [--qwen] or capture <case>"
         )
 
 

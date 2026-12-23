@@ -11,6 +11,7 @@
 !agent/*.py
 !evidence
 !evidence/results.json
+!evidence/controls.json
 !evidence/rotation.json
 !evidence/mousepad.json
 !evidence/positions.svg

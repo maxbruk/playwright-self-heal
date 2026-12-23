@@ -1,0 +1,235 @@
+{
+  "goal": {
+    "record": "COBALT-81",
+    "field": "Quantity",
+    "before": "10",
+    "after": "37"
+  },
+  "controls": [
+    {
+      "fault": "none",
+      "route_retained": true,
+      "case": "literal-01",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "COBALT-81",
+          "old_field": "Quantity",
+          "old_value": "10",
+          "new_record": "COBALT-81",
+          "new_field": "Quantity",
+          "new_value": "37"
+        }
+      ]
+    },
+    {
+      "fault": "collateral change",
+      "route_retained": false,
+      "case": "literal-01",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "mutation_count": 2,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "COBALT-81",
+          "old_field": "Quantity",
+          "old_value": "10",
+          "new_record": "COBALT-81",
+          "new_field": "Quantity",
+          "new_value": "37"
+        },
+        {
+          "operation": "update",
+          "old_record": "COBALT-18",
+          "old_field": "Quantity",
+          "old_value": "10",
+          "new_record": "COBALT-18",
+          "new_field": "Quantity",
+          "new_value": "37"
+        }
+      ]
+    },
+    {
+      "fault": "duplicate update",
+      "route_retained": false,
+      "case": "literal-01",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "mutation_count": 2,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "COBALT-81",
+          "old_field": "Quantity",
+          "old_value": "10",
+          "new_record": "COBALT-81",
+          "new_field": "Quantity",
+          "new_value": "37"
+        },
+        {
+          "operation": "update",
+          "old_record": "COBALT-81",
+          "old_field": "Quantity",
+          "old_value": "37",
+          "new_record": "COBALT-81",
+          "new_field": "Quantity",
+          "new_value": "37"
+        }
+      ]
+    },
+    {
+      "fault": "restored neighbor",
+      "route_retained": false,
+      "case": "literal-01",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "COBALT-81",
+          "old_field": "Quantity",
+          "old_value": "10",
+          "new_record": "COBALT-81",
+          "new_field": "Quantity",
+          "new_value": "37"
+        },
+        {
+          "operation": "update",
+          "old_record": "COBALT-18",
+          "old_field": "Quantity",
+          "old_value": "10",
+          "new_record": "COBALT-18",
+          "new_field": "Quantity",
+          "new_value": "37"
+        },
+        {
+          "operation": "update",
+          "old_record": "COBALT-18",
+          "old_field": "Quantity",
+          "old_value": "37",
+          "new_record": "COBALT-18",
+          "new_field": "Quantity",
+          "new_value": "10"
+        }
+      ]
+    },
+    {
+      "fault": "dropped save",
+      "route_retained": false,
+      "case": "literal-01",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "unconfirmed",
+      "writes": [
+        [
+          "COBALT-81",
+          "Quantity",
+          "37"
+        ]
+      ],
+      "mutation_count": 0,
+      "state": "uncertain",
+      "route": "exact",
+      "detail": "Unexpected field or value",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once"
+      ],
+      "snapshot_verdict": "unconfirmed",
+      "events": []
+    }
+  ]
+}
