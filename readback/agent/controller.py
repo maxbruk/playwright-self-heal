@@ -25,10 +25,20 @@ class Request:
 
 
 @dataclass(frozen=True)
+class Option:
+    kind: str
+    name: str
+    active: bool
+    mixed: bool = False
+    enabled: bool = True
+
+
+@dataclass(frozen=True)
 class View:
     labels: tuple[str, ...]
     buttons: tuple[str, ...]
     entries: tuple[tuple[str, str], ...]
+    options: tuple[Option, ...] = ()
 
     def label(self, prefix: str) -> str:
         values = [s.removeprefix(prefix) for s in self.labels if s.startswith(prefix)]
@@ -104,6 +114,30 @@ def verify_editor(view: View, goal: Request, value: str) -> None:
     require(view.entries == ((goal.field, value),), "Unexpected field or value")
 
 
+def verify_scope(review: View) -> None:
+    """Only the documented single-record variants of the Dispatch review are actionable."""
+    chrome = {"DISPATCH     /     WORK ORDERS", "Review", "Check the record, field and both values"}
+    require(
+        len(review.labels) == len(chrome) + 4 and chrome.issubset(review.labels),
+        "Unexpected review text",
+    )
+    require(review.buttons == ("Save",), "Need one matching control")
+    if not review.options:
+        return
+    bulk = "Apply to all records"
+    if len(review.options) == 1:
+        single = review.options[0] in (
+            Option("checkbox", bulk, False),
+            Option("toggle", bulk, False),
+        )
+    else:
+        single = len(review.options) == 2 and set(review.options) == {
+            Option("radio", "This record only", True),
+            Option("radio", bulk, False),
+        }
+    require(single, "Cannot confirm single-record scope")
+
+
 def transact(ui: Port, goal: Request, router: Router) -> Receipt:
     r = Receipt()
     try:
@@ -144,6 +178,7 @@ def transact(ui: Port, goal: Request, router: Router) -> Receipt:
             "Review does not match request",
         )
         r.trace.append("Confirmed all four review values")
+        verify_scope(review)
         ui.press(review, "Save", on_dispatch=r.begin_save)
         require(r.attempts == 1, "Save was not dispatched")
         r.trace.append("Sent Save once")

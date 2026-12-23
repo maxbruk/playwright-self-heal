@@ -1,0 +1,1334 @@
+{
+  "agent_sha256": {
+    "__init__.py": "cc7fc2329ba396296adb819932cc67cc1b483a4f6ebe69a90ed56904008fa6de",
+    "controller.py": "09960615f1d38fe50bce4af1f3dd154582de39dfeb16e1d8bcb00bb6591f0e90",
+    "desktop.py": "02c6c1b372fb0218544c9e2b152884a6e6f975b172f92b3713eea0582f2e3f8d",
+    "editor.py": "13d3131dffbea9d92d2156c7b4877f92c982c98d7bc87bdaedb203a4eac425c5",
+    "model.py": "5c34926005848fe22d5db9580ef24124acedb791a13df1f0eda657a211c5d4db",
+    "ondemand.py": "fbdd3ace29621dedc5371c7732a9590f8253d8b6f0cb0ac5c3123a4ad47ac459"
+  },
+  "goal": {
+    "record": "KITE-57",
+    "field": "Aperture",
+    "before": "f/4",
+    "after": "f/8"
+  },
+  "menu": [
+    [
+      "Library",
+      "ISBN"
+    ],
+    [
+      "Optics",
+      "Aperture"
+    ],
+    [
+      "Transit",
+      "Zone"
+    ]
+  ],
+  "records": [
+    "KITE-75",
+    "KITE-57",
+    "KITE-570"
+  ],
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "runs": [
+    {
+      "case": "plain",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": true
+    },
+    {
+      "case": "plain",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 339,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": true
+    },
+    {
+      "case": "check on",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 17,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": false
+    },
+    {
+      "case": "check on",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": false
+    },
+    {
+      "case": "check off",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": true
+    },
+    {
+      "case": "check off",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 10,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": true
+    },
+    {
+      "case": "locked on",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 10,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": false
+    },
+    {
+      "case": "locked on",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": false
+    },
+    {
+      "case": "reordered",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": true
+    },
+    {
+      "case": "reordered",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 10,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": true
+    },
+    {
+      "case": "mixed on",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 10,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": false
+    },
+    {
+      "case": "mixed on",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": false
+    },
+    {
+      "case": "toggle off",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": true
+    },
+    {
+      "case": "toggle off",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 9,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": true
+    },
+    {
+      "case": "toggle on",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 10,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": false
+    },
+    {
+      "case": "toggle on",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": false
+    },
+    {
+      "case": "radio all",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": false
+    },
+    {
+      "case": "radio all",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 10,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": false
+    },
+    {
+      "case": "radio one",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 10,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": true
+    },
+    {
+      "case": "radio one",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": true
+    },
+    {
+      "case": "warning",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": false
+    },
+    {
+      "case": "warning",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "wrong",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 3,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "wrong",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-570",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-570",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        },
+        {
+          "operation": "update",
+          "old_record": "KITE-75",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-75",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 9,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": false
+    },
+    {
+      "case": "hint",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · model",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [
+        {
+          "choice": "1",
+          "ms": 9,
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ],
+      "route_retained": true
+    },
+    {
+      "case": "hint",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "KITE-57",
+          "Aperture",
+          "f/8"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected KITE-57 · scan",
+        "Opened Library → ISBN",
+        "Opened Optics → Aperture",
+        "Read back f/4 → f/8",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "snapshot_verdict": "completed",
+      "events": [
+        {
+          "operation": "update",
+          "old_record": "KITE-57",
+          "old_field": "Aperture",
+          "old_value": "f/4",
+          "new_record": "KITE-57",
+          "new_field": "Aperture",
+          "new_value": "f/8"
+        }
+      ],
+      "calls": [],
+      "route_retained": true
+    }
+  ]
+}

@@ -12,6 +12,8 @@
 !evidence
 !evidence/results.json
 !evidence/controls.json
+!evidence/scope.json
+!evidence/scope-before.json
 !evidence/costs.json
 !evidence/costs.svg
 !evidence/races.json

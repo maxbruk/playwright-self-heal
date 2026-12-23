@@ -18,6 +18,10 @@ In [desktop trial D03](../benchmarks/field), a model missed the quantity field, 
 
 **Fault 08.** The app adds a zero between editing and review. The agent refuses Save. The database stays at 10.
 
+### Can one correct Save change three records?
+
+[**Compare the two review screens**](SCOPE.md). An “Apply to all records” checkbox escaped the original accessibility snapshot. The old agent reopened the right value while two neighboring records also changed. On twelve new review variants per policy, the updated controller stopped all six bulk edits before Save. It also declined one safe edit because of an unfamiliar status message.
+
 ### Did the agent actually try to save?
 
 The [dispatch tests](tests/test_dispatch.py) exercise the gap between a correct review and the click. A disabled or duplicate Save button, or a changed Mousepad draft while the File menu is open, stops the edit with **zero attempts**. Both adapters count an attempt immediately before invoking the accessibility action. If the action refuses the click or the connection drops, the receipt stays **uncertain** even when the database log is empty. The agent never retries Save automatically. These regression tests are separate from the published benchmark totals.

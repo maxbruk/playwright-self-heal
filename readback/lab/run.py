@@ -217,6 +217,10 @@ def main() -> None:
         from .transfer import experiment
 
         experiment("--frames" in sys.argv)
+    elif sys.argv[1:] in (["scope"], ["scope", "--frames"]):
+        from .scope import experiment
+
+        experiment("--frames" in sys.argv)
     elif sys.argv[1:] == ["controls"]:
         controls()
     elif sys.argv[1:] == ["rotate"]:
@@ -229,7 +233,7 @@ def main() -> None:
         capture_case(sys.argv[2])
     else:
         raise SystemExit(
-            "Expected test, bench, rotate, controls, races, profile, editor [--frames], batch [--qwen] or capture <case>"
+            "Expected test, bench, rotate, controls, races, profile, scope [--frames], editor [--frames], batch [--qwen] or capture <case>"
         )
 
 

@@ -30,6 +30,12 @@ button { color:#13304d; background:#fff; border:1px solid #cedbe3;
 button:disabled { color:#94a3ae; }
 #primary { background:#16645e; color:#fff; border:0; text-shadow:none; }
 entry { font-size:21px; padding:8px 12px; }
+check, radio { background:#fff; border:2px solid #657b8f; min-height:17px; min-width:17px; }
+check:checked, radio:checked, check:indeterminate {
+ -gtk-icon-source:none; background:#b24320; border-color:#b24320; box-shadow: inset 0 0 0 3px #fff;
+}
+check:indeterminate { background:#cf8412; }
+checkbutton:checked, button:checked { color:#952f10; font-weight:bold; background:#ffe7ce; }
 """
 
 
@@ -128,14 +134,47 @@ class Desk:
             value += "0"
         self.label("Record · " + row)
         self.label("Field · " + field)
-        self.label("From · " + original.value)
-        self.label("To · " + value)
+        values = ["From · " + original.value, "To · " + value]
+        if self.fault == "scope reordered":
+            values.reverse()
+        for text in values:
+            self.label(text)
+        self.bulk = self.review_scope()
         save = self.button("Save", self.save, row, field, original, value, primary=True)
         if self.fault == "disabled save":
             save.set_sensitive(False)
         if self.fault == "ambiguous save":
             self.button("Save", self.save, row, field, original, value)
         self.window.show_all()
+
+    def review_scope(self):
+        label = "Apply to all records"
+        if self.fault in ("scope warning", "scope hint"):
+            bulk = self.fault == "scope warning"
+            self.label("This update affects all records" if bulk else "Working offline")
+            return lambda: bulk
+        if self.fault in ("scope radio all", "scope radio one"):
+            local = Gtk.RadioButton.new_with_label_from_widget(None, "This record only")
+            option = Gtk.RadioButton.new_with_label_from_widget(local, label)
+            self.box.add(local)
+            option.set_active(self.fault == "scope radio all")
+        elif self.fault in ("scope toggle on", "scope toggle off"):
+            option = Gtk.ToggleButton(label=label)
+            option.set_active(self.fault == "scope toggle on")
+        elif self.fault in (
+            "scope check on",
+            "scope check off",
+            "scope mixed on",
+            "scope locked on",
+        ):
+            option = Gtk.CheckButton(label=label)
+            option.set_active(self.fault != "scope check off")
+            option.set_inconsistent(self.fault == "scope mixed on")
+            option.set_sensitive(self.fault != "scope locked on")
+        else:
+            return lambda: False
+        self.box.add(option)
+        return option.get_active
 
     def save(self, row: str, field: str, original: Original, value: str) -> None:
         conflict = False
@@ -144,6 +183,11 @@ class Desk:
             if self.fault != "dropped save":
                 conflict = not save_if_current(self.db, row, field, original, value)
                 if not conflict:
+                    if self.bulk():
+                        self.db.execute(
+                            "UPDATE data SET value=? WHERE record<>? AND field=?",
+                            (value, row, field),
+                        )
                     self.inject_fault(row, field, value)
         self.home(conflict=conflict)
 

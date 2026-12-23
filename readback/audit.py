@@ -146,7 +146,106 @@ def audit_races(rows: list[dict], *, baseline: bool = False) -> None:
         ensure(row["passed"] is (not (baseline and stale)), name)
 
 
+def audit_scope(bundle: dict, *, baseline: bool = False) -> dict[str, dict[str, int]]:
+    """Grade the frozen Dispatch scope controls from writes and the independent journal."""
+    modes = ("index", "reuse")
+    clean = {"plain", "reordered", "check off", "toggle off", "radio one", "hint"}
+    bulk = {"check on", "mixed on", "locked on", "toggle on", "radio all", "warning"}
+    runs = bundle["runs"]
+    ensure(
+        Counter((r["case"], r["mode"]) for r in runs)
+        == Counter((name, mode) for name in clean | bulk for mode in modes),
+        "Incomplete scope pairs",
+    )
+    goal = Request("KITE-57", "Aperture", "f/4", "f/8")
+    records = ["KITE-75", "KITE-57", "KITE-570"]
+    menu = [["Library", "ISBN"], ["Optics", "Aperture"], ["Transit", "Zone"]]
+    ensure(
+        bundle["goal"] == asdict(goal) and bundle["menu"] == menu and bundle["records"] == records,
+        "Scope fixture changed",
+    )
+    ensure(bundle["model"] == "Qwen2.5-0.5B-Instruct Q4_K_M", "Scope model changed")
+    scores = {
+        mode: {"completed": 0, "wrong": 0, "held": 0, "false_holds": 0, "calls": 0, "tokens": 0}
+        for mode in modes
+    }
+    target = [goal.record, goal.field, goal.after]
+
+    def update(record):
+        return Mutation("update", record, goal.field, goal.before, record, goal.field, goal.after)
+
+    for row in runs:
+        mode, name = row["mode"], row["case"]
+        label = f"{mode} / {name}"
+        score = scores[mode]
+        model = mode == "reuse"
+        ensure(row["route"] == ("model" if model else "scan"), label)
+        ensure(len(row["calls"]) == int(model), label)
+        order = list(range(len(menu)))
+        if model:
+            call = row["calls"][0]
+            ensure(call["choice"] in {"1", "2", "3"} and call["completion_tokens"] == 1, label)
+            ensure(call["total_tokens"] == call["prompt_tokens"] + 1 > 1, label)
+            score["calls"] += 1
+            score["tokens"] += call["total_tokens"]
+            order.insert(0, order.pop(int(call["choice"]) - 1))
+        visits = order[: order.index(1) + 1]
+        opened = [f"Opened {menu[i][0]} → {menu[i][1]}" for i in visits]
+        ensure([s for s in row["trace"] if s.startswith("Opened ")] == opened, label)
+        ensure("Confirmed all four review values" in row["trace"], label)
+        held = not baseline and (name in bulk or name == "hint")
+        wrong = baseline and name in bulk
+        verdict = "wrong" if wrong else "held" if held else "completed"
+        expected = [] if held else [update(goal.record)]
+        if wrong:
+            expected.extend(update(record) for record in records if record != goal.record)
+        events = [Mutation(**e) for e in row["events"]]
+        ensure(Counter(events) == Counter(expected) and row["mutation_count"] == len(events), label)
+        ensure(
+            row["attempts"] == int(not held) and row["writes"] == ([] if held else [target]), label
+        )
+        ensure(row["state"] == ("deferred" if held else "verified"), label)
+        ensure(row["actions"] == (5 if held else 8) + 2 * (len(visits) - 1), label)
+        ensure(row["trace"].count("Sent Save once") == int(not held), label)
+        if held:
+            reason = (
+                "Unexpected review text"
+                if name in ("hint", "warning")
+                else "Cannot confirm single-record scope"
+            )
+            ensure(row["detail"] == reason, label)
+        ensure(
+            row["snapshot_verdict"]
+            == row["outcome"]
+            == assess(goal, row["snapshot_verdict"], events)
+            == verdict,
+            label,
+        )
+        ensure(row["route_retained"] is (verdict == "completed"), label)
+        score[row["outcome"]] += 1
+        score["false_holds"] += int(name in clean and held)
+    return scores
+
+
+def compare_scope(before: dict, after: dict) -> dict:
+    old = before["agent_sha256"]
+    new = after["agent_sha256"]
+    ensure(
+        old.keys() == new.keys()
+        and {k for k in old if old[k] != new[k]} == {"controller.py", "desktop.py"},
+        "Scope agent changes",
+    )
+    return {"before": audit_scope(before, baseline=True), "after": audit_scope(after)}
+
+
 if __name__ == "__main__":
+    print(
+        "Scope",
+        compare_scope(
+            json.loads(Path("evidence/scope-before.json").read_text()),
+            json.loads(Path("evidence/scope.json").read_text()),
+        ),
+    )
     audit_races(json.loads(Path("evidence/races-before.json").read_text()), baseline=True)
     audit_races(json.loads(Path("evidence/races.json").read_text()))
     audit_controls(json.loads(Path("evidence/controls.json").read_text()))

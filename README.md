@@ -31,6 +31,8 @@ In task D03, Qwen4 clicked the number field and saved 37. Inkling clicked above 
 
 **The model saved ten desktop actions. Rules finished 1.9 seconds sooner.** Both completed 31 tasks, held nine before Save and marked one dropped Save as unconfirmed. No incorrect writes appeared in the 205 attempts across all five policies. These are controlled cases in a single app.
 
+[**A later test caught an error the original benchmark missed.**](readback/SCOPE.md) A preselected checkbox let one Save change three records. In the new study, the updated controller stopped all 12 bulk edits across both policies. It also declined two safe edits.
+
 [**Download the desktop replay**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip) · [Compare peak driver memory](readback/COSTS.md) · [Inspect the controller](readback/agent/controller.py) · [Run the VM demo](readback#run-a-batch)
 
 ## Try the browser loop locally

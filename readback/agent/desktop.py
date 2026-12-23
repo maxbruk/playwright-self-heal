@@ -6,7 +6,13 @@ from time import monotonic, sleep
 import pyatspi as a11y
 from gi.repository import GLib
 
-from .controller import Stop, View, require
+from .controller import Option, Stop, View, require
+
+OPTION_ROLES = {
+    a11y.ROLE_CHECK_BOX: "checkbox",
+    a11y.ROLE_TOGGLE_BUTTON: "toggle",
+    a11y.ROLE_RADIO_BUTTON: "radio",
+}
 
 
 def walk(node):
@@ -36,7 +42,7 @@ class Desktop:
         if not frames:
             return None, []
         require(len(frames) == 1 and frames[0].name == "Dispatch", "Unexpected window")
-        labels, buttons, entries, controls = [], [], [], []
+        labels, buttons, entries, controls, options = [], [], [], [], []
         for node in walk(frames[0]):
             state = node.getState()
             if not state.contains(a11y.STATE_SHOWING):
@@ -50,7 +56,19 @@ class Desktop:
             elif role == a11y.ROLE_TEXT:
                 entries.append((node.name, node.queryText().getText(0, -1)))
                 controls.append(node)
-        return View(tuple(labels), tuple(buttons), tuple(entries)), controls
+            elif node is not frames[0] and not (role == a11y.ROLE_FILLER and not node.name):
+                options.append(
+                    Option(
+                        kind=OPTION_ROLES.get(role, "unsupported"),
+                        name=node.name,
+                        active=state.contains(a11y.STATE_CHECKED)
+                        or state.contains(a11y.STATE_PRESSED)
+                        or state.contains(a11y.STATE_SELECTED),
+                        mixed=state.contains(a11y.STATE_INDETERMINATE),
+                        enabled=state.contains(a11y.STATE_ENABLED),
+                    )
+                )
+        return View(tuple(labels), tuple(buttons), tuple(entries), tuple(options)), controls
 
     def read(self, screen: str) -> View:
         deadline = monotonic() + 2

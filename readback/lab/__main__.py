@@ -62,14 +62,8 @@ def main() -> None:
         "-screen 0 760x460x24 -nolisten tcp",
         *args,
     ]
-    if sys.argv[1:2] in (
-        ["batch"],
-        ["bench"],
-        ["rotate"],
-        ["controls"],
-        ["races"],
-        ["profile"],
-    ) or sys.argv[1:] == ["editor"]:
+    structured = {"batch", "bench", "rotate", "controls", "races", "profile", "scope", "editor"}
+    if len(sys.argv) > 1 and sys.argv[1] in structured and "--frames" not in sys.argv[2:]:
         result = subprocess.run(command, stdout=subprocess.PIPE, check=False)
         for line in result.stdout.splitlines():
             if line.startswith(b"BATCH "):
