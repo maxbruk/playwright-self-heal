@@ -43,6 +43,8 @@ def main() -> None:
     require_guest()
     Path("/tmp/.X11-unix").mkdir(mode=0o700, exist_ok=True)
     args = ["python", "-m", "lab.run", *sys.argv[1:]]
+    if sys.argv[1:] == ["races"]:
+        args = ["python", "-m", "lab.races"]
     if sys.argv[1:] == ["test"]:
         args = ["python", "-m", "pytest", "-p", "no:cacheprovider", "-q", "tests"]
     os.environ["GTK_A11Y"] = "always"
@@ -58,9 +60,9 @@ def main() -> None:
         "-screen 0 760x460x24 -nolisten tcp",
         *args,
     ]
-    if sys.argv[1:2] in (["batch"], ["bench"], ["rotate"], ["controls"]) or sys.argv[1:] == [
-        "editor"
-    ]:
+    if sys.argv[1:2] in (["batch"], ["bench"], ["rotate"], ["controls"], ["races"]) or sys.argv[
+        1:
+    ] == ["editor"]:
         result = subprocess.run(command, stdout=subprocess.PIPE, check=False)
         for line in result.stdout.splitlines():
             if line.startswith(b"BATCH "):

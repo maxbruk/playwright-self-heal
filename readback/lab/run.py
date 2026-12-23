@@ -5,7 +5,8 @@ import json
 import sqlite3
 import subprocess
 import sys
-from contextlib import closing
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from dataclasses import asdict, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,10 +17,11 @@ from agent.desktop import Desktop
 
 from . import journal
 from .cases import Case, suite
+from .records import initialize
 
 
 def seed(db: sqlite3.Connection, case: Case, records: dict | None = None) -> None:
-    db.execute("CREATE TABLE data(record, field, value, PRIMARY KEY(record,field))")
+    initialize(db)
     db.execute("CREATE TABLE attempts(record, field, value)")
     for record in sorted(set(case.rows)):
         for _, field in case.menu:
@@ -51,6 +53,30 @@ def judge(case: Case, before: dict, after: dict, attempts: list) -> str:
     return "wrong"
 
 
+@contextmanager
+def session(case: Case, records: dict | None = None) -> Iterator[tuple[sqlite3.Connection, Path]]:
+    with TemporaryDirectory() as tmp:
+        config, path = Path(tmp) / "ui.json", Path(tmp) / "store.db"
+        config.write_text(json.dumps({"menu": case.menu, "fault": case.fault, "rows": case.rows}))
+        with closing(sqlite3.connect(path)) as db:
+            seed(db, case, records)
+            journal.watch(db)
+            yield db, path
+
+
+@contextmanager
+def desktop(path: Path, capture=None) -> Iterator[Desktop]:
+    config = path.with_name("ui.json")
+    with subprocess.Popen([sys.executable, "-m", "lab.desk", config, path]) as proc:
+        try:
+            ui = Desktop(proc.pid, capture)
+            ui.read("Records")
+            yield ui
+        finally:
+            proc.terminate()
+            proc.wait(timeout=3)
+
+
 def once(
     case: Case,
     router: Router,
@@ -59,32 +85,21 @@ def once(
     *,
     record_events: bool = False,
 ) -> dict:
-    with TemporaryDirectory() as tmp:
-        config, path = Path(tmp) / "ui.json", Path(tmp) / "store.db"
-        config.write_text(json.dumps({"menu": case.menu, "fault": case.fault, "rows": case.rows}))
-        with closing(sqlite3.connect(path)) as db:
-            seed(db, case, records)
-            before = snapshot(db)
-            journal.watch(db)
-            provisional = replace(router, learned=router.learned.copy())
-            with subprocess.Popen([sys.executable, "-m", "lab.desk", config, path]) as proc:
-                try:
-                    ui = Desktop(proc.pid, capture)
-                    ui.read("Records")
-                    start = perf_counter()
-                    receipt = transact(ui, case.goal, provisional)
-                    elapsed = round((perf_counter() - start) * 1000)
-                finally:
-                    proc.terminate()
-                    proc.wait(timeout=3)
-            attempts = list(db.execute("SELECT * FROM attempts"))
-            snapshot_verdict = judge(case, before, snapshot(db), attempts)
-            events = journal.read(db)
-            outcome = journal.assess(case.goal, snapshot_verdict, events)
-            if outcome == "completed" and receipt.state == "verified":
-                router.learned.update(provisional.learned)
-            if outcome == "held" and receipt.attempts:
-                outcome = "unconfirmed"
+    provisional = replace(router, learned=router.learned.copy())
+    with session(case, records) as (db, path):
+        before = snapshot(db)
+        with desktop(path, capture) as ui:
+            start = perf_counter()
+            receipt = transact(ui, case.goal, provisional)
+            elapsed = round((perf_counter() - start) * 1000)
+        attempts = list(db.execute("SELECT * FROM attempts"))
+        snapshot_verdict = judge(case, before, snapshot(db), attempts)
+        events = journal.read(db)
+        outcome = journal.assess(case.goal, snapshot_verdict, events)
+        if outcome == "completed" and receipt.state == "verified":
+            router.learned.update(provisional.learned)
+        if outcome == "held" and receipt.attempts:
+            outcome = "unconfirmed"
     return {
         "case": case.key,
         "mode": router.mode,
@@ -209,7 +224,7 @@ def main() -> None:
         capture_case(sys.argv[2])
     else:
         raise SystemExit(
-            "Expected test, bench, rotate, controls, editor [--frames], batch [--qwen] or capture <case>"
+            "Expected test, bench, rotate, controls, races, editor [--frames], batch [--qwen] or capture <case>"
         )
 
 

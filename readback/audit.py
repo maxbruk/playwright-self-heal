@@ -111,7 +111,44 @@ def audit_controls(bundle: dict) -> None:
         ensure(assess(goal, snapshot, events) == verdict, fault)
 
 
+def audit_races(rows: list[dict], *, baseline: bool = False) -> None:
+    record, field = "COBALT-81", "Quantity"
+
+    def update(old: str, new: str, key: str = record) -> dict:
+        return asdict(Mutation("update", key, field, old, key, field, new))
+
+    scenarios = {
+        "unchanged": ("10", []),
+        "other record": ("10", [update("10", "19", "COBALT-18")]),
+        "new value": ("19", [update("10", "19")]),
+        "same as request": ("37", [update("10", "37")]),
+        "restored value": ("10", [update("10", "19"), update("19", "10")]),
+        "recreated row": (
+            "10",
+            [
+                asdict(Mutation("delete", record, field, "10", None, None, None)),
+                asdict(Mutation("insert", None, None, None, record, field, "10")),
+            ],
+        ),
+    }
+    ensure([row["scenario"] for row in rows] == list(scenarios), "Incomplete race evidence")
+    for row in rows:
+        name = row["scenario"]
+        current, external = scenarios[name]
+        stale = name not in ("unchanged", "other record")
+        blocked = stale and not baseline
+        ensure(row["competing_operations"] == external, name)
+        ensure((row["prior"], row["requested"], row["before_save"]) == ("10", "37", current), name)
+        ensure(row["save_log"] == [[record, field, "37"]] and row["receipt"]["attempts"] == 1, name)
+        ensure(row["application_operations"] == ([] if blocked else [update(current, "37")]), name)
+        ensure(row["final"] == (current if blocked else "37"), name)
+        ensure(row["receipt"]["state"] == ("conflict" if blocked else "verified"), name)
+        ensure(row["passed"] is (not (baseline and stale)), name)
+
+
 if __name__ == "__main__":
+    audit_races(json.loads(Path("evidence/races-before.json").read_text()), baseline=True)
+    audit_races(json.loads(Path("evidence/races.json").read_text()))
     audit_controls(json.loads(Path("evidence/controls.json").read_text()))
     for summary in audit(json.loads(Path("evidence/results.json").read_text())):
         print(summary)

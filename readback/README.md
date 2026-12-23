@@ -42,6 +42,10 @@ I replayed all 205 development attempts with the journal enabled. The 121 comple
 
 The journal detects defects in the disposable database after they happen. It assumes the app leaves the triggers intact. It cannot roll back actions in another system.
 
+### What if someone else edits the record during review?
+
+[**See the six concurrency tests**](CONCURRENCY.md) · The first version overwrote another writer’s 19 with the requested 37 and reported success. A conditional update in the GTK app now rejects all four stale drafts while allowing both valid edits. Readback reports a conflict and stops without a second Save.
+
 ## Does it work outside the test app?
 
 I installed **Mousepad 0.5.10-2**, an unmodified Linux text editor, in the guest. The [editor adapter](agent/editor.py) opens allowlisted documents, checks the filename and header, finds one exact record and verifies the full buffer before choosing **File → Save** through AT-SPI. It closes that process and opens the file in a fresh editor. A [separate judge](lab/transfer.py) compares the final directory with the expected bytes of all four files.

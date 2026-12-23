@@ -29,6 +29,10 @@ In [controls.json](evidence/controls.json), `state` describes the UI readback, `
 
 The original `results.json` contains no trigger data. Fresh `bench` runs identify the journal as `sqlite-v1` and store `mutation_count` per trial. The evidence audit requires one update for each completion and zero for a hold or a dropped Save. The harness checks the exact row and values before publishing the count.
 
+## Competing edits during review
+
+The [concurrency study](CONCURRENCY.md#repeat-the-experiment) shows how to run six deterministic two-connection schedules with the rules-only image and audit both published versions.
+
 ## Repeat the position test
 
 The fixed reference and new task definitions are in [rotation.py](lab/rotation.py). Each policy gets a fresh router for every request. The loaded Qwen instance is reused. The report checker reconstructs the actual inspection order from the chosen digit, verifies the expected number of actions, checks the recorded write and requires one observation per position.

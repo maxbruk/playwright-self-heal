@@ -148,6 +148,11 @@ def transact(ui: Port, goal: Request, router: Router) -> Receipt:
         require(r.attempts == 1, "Save was not dispatched")
         r.trace.append("Sent Save once")
         home = ui.read("Records")
+        if "Save conflict · Record changed" in home.labels:
+            r.state = "conflict"
+            r.detail = "Record changed since the editor opened"
+            r.trace.append("Application rejected stale edit")
+            return r
         ui.press(home, goal.record)
         again = ui.read("Sections")
         require(again.label("Record · ") == goal.record, "Reopen mismatch")

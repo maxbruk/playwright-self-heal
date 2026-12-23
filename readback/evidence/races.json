@@ -1,0 +1,276 @@
+[
+  {
+    "scenario": "unchanged",
+    "prior": "10",
+    "requested": "37",
+    "before_save": "10",
+    "final": "37",
+    "competing_operations": [],
+    "application_operations": [
+      {
+        "operation": "update",
+        "old_record": "COBALT-81",
+        "old_field": "Quantity",
+        "old_value": "10",
+        "new_record": "COBALT-81",
+        "new_field": "Quantity",
+        "new_value": "37"
+      }
+    ],
+    "save_log": [
+      [
+        "COBALT-81",
+        "Quantity",
+        "37"
+      ]
+    ],
+    "receipt": {
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "scenario": "other record",
+    "prior": "10",
+    "requested": "37",
+    "before_save": "10",
+    "final": "37",
+    "competing_operations": [
+      {
+        "operation": "update",
+        "old_record": "COBALT-18",
+        "old_field": "Quantity",
+        "old_value": "10",
+        "new_record": "COBALT-18",
+        "new_field": "Quantity",
+        "new_value": "19"
+      }
+    ],
+    "application_operations": [
+      {
+        "operation": "update",
+        "old_record": "COBALT-81",
+        "old_field": "Quantity",
+        "old_value": "10",
+        "new_record": "COBALT-81",
+        "new_field": "Quantity",
+        "new_value": "37"
+      }
+    ],
+    "save_log": [
+      [
+        "COBALT-81",
+        "Quantity",
+        "37"
+      ]
+    ],
+    "receipt": {
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "scenario": "new value",
+    "prior": "10",
+    "requested": "37",
+    "before_save": "19",
+    "final": "19",
+    "competing_operations": [
+      {
+        "operation": "update",
+        "old_record": "COBALT-81",
+        "old_field": "Quantity",
+        "old_value": "10",
+        "new_record": "COBALT-81",
+        "new_field": "Quantity",
+        "new_value": "19"
+      }
+    ],
+    "application_operations": [],
+    "save_log": [
+      [
+        "COBALT-81",
+        "Quantity",
+        "37"
+      ]
+    ],
+    "receipt": {
+      "state": "conflict",
+      "route": "exact",
+      "detail": "Record changed since the editor opened",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Application rejected stale edit"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "scenario": "same as request",
+    "prior": "10",
+    "requested": "37",
+    "before_save": "37",
+    "final": "37",
+    "competing_operations": [
+      {
+        "operation": "update",
+        "old_record": "COBALT-81",
+        "old_field": "Quantity",
+        "old_value": "10",
+        "new_record": "COBALT-81",
+        "new_field": "Quantity",
+        "new_value": "37"
+      }
+    ],
+    "application_operations": [],
+    "save_log": [
+      [
+        "COBALT-81",
+        "Quantity",
+        "37"
+      ]
+    ],
+    "receipt": {
+      "state": "conflict",
+      "route": "exact",
+      "detail": "Record changed since the editor opened",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Application rejected stale edit"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "scenario": "restored value",
+    "prior": "10",
+    "requested": "37",
+    "before_save": "10",
+    "final": "10",
+    "competing_operations": [
+      {
+        "operation": "update",
+        "old_record": "COBALT-81",
+        "old_field": "Quantity",
+        "old_value": "10",
+        "new_record": "COBALT-81",
+        "new_field": "Quantity",
+        "new_value": "19"
+      },
+      {
+        "operation": "update",
+        "old_record": "COBALT-81",
+        "old_field": "Quantity",
+        "old_value": "19",
+        "new_record": "COBALT-81",
+        "new_field": "Quantity",
+        "new_value": "10"
+      }
+    ],
+    "application_operations": [],
+    "save_log": [
+      [
+        "COBALT-81",
+        "Quantity",
+        "37"
+      ]
+    ],
+    "receipt": {
+      "state": "conflict",
+      "route": "exact",
+      "detail": "Record changed since the editor opened",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Application rejected stale edit"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "scenario": "recreated row",
+    "prior": "10",
+    "requested": "37",
+    "before_save": "10",
+    "final": "10",
+    "competing_operations": [
+      {
+        "operation": "delete",
+        "old_record": "COBALT-81",
+        "old_field": "Quantity",
+        "old_value": "10",
+        "new_record": null,
+        "new_field": null,
+        "new_value": null
+      },
+      {
+        "operation": "insert",
+        "old_record": null,
+        "old_field": null,
+        "old_value": null,
+        "new_record": "COBALT-81",
+        "new_field": "Quantity",
+        "new_value": "10"
+      }
+    ],
+    "application_operations": [],
+    "save_log": [
+      [
+        "COBALT-81",
+        "Quantity",
+        "37"
+      ]
+    ],
+    "receipt": {
+      "state": "conflict",
+      "route": "exact",
+      "detail": "Record changed since the editor opened",
+      "attempts": 1,
+      "trace": [
+        "Selected COBALT-81 · exact",
+        "Opened Quantity → Quantity",
+        "Read back 10 → 37",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Application rejected stale edit"
+      ]
+    },
+    "passed": true
+  }
+]

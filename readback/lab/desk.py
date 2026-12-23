@@ -7,6 +7,8 @@ from pathlib import Path
 
 import gi
 
+from .records import Original, load, save_if_current
+
 
 def widgets():
     gi.require_version("Gtk", "3.0")
@@ -75,8 +77,10 @@ class Desk:
         self.box.add(button)
         return button
 
-    def home(self) -> None:
+    def home(self, conflict: bool = False) -> None:
         self.page("Records", "Choose a work order")
+        if conflict:
+            self.label("Save conflict · Record changed")
         for row in self.rows:
             self.button(row, self.sections, row)
         self.window.show_all()
@@ -88,20 +92,18 @@ class Desk:
             self.button(label, self.edit, row, field)
         self.window.show_all()
 
-    def value(self, row: str, field: str) -> str:
-        return self.db.execute(
-            "SELECT value FROM data WHERE record=? AND field=?", (row, field)
-        ).fetchone()[0]
-
     def edit(self, row: str, field: str) -> None:
         self.page("Editor", "Changes stay in the draft until you review and save")
         if self.fault == "record swap":
             row = next(r for r in self.rows if r != row)
-        old = self.value(row, field)
+        original = load(self.db, row, field)
+        if original is None:
+            self.home(conflict=True)
+            return
         self.label("Record · " + row)
         self.label("Field · " + field)
         entry = Gtk.Entry()
-        entry.set_text(old)
+        entry.set_text(original.value)
         entry.get_accessible().set_name(field)
         self.box.add(entry)
         if self.fault == "truncate":
@@ -110,7 +112,7 @@ class Desk:
             entry.set_editable(False)
         if self.fault == "focus lost":
             entry.connect("notify::has-focus", self.redirect_focus)
-        self.button("Review", self.review, row, field, old, entry, primary=True)
+        self.button("Review", self.review, row, field, original, entry, primary=True)
         self.back = self.button("Back", self.sections, row)
         self.back.grab_focus()
         self.window.show_all()
@@ -119,41 +121,44 @@ class Desk:
         if entry.has_focus():
             self.back.grab_focus()
 
-    def review(self, row: str, field: str, old: str, entry) -> None:
+    def review(self, row: str, field: str, original: Original, entry) -> None:
         value = entry.get_text()
         self.page("Review", "Check the record, field and both values")
         if self.fault == "review drift":
             value += "0"
         self.label("Record · " + row)
         self.label("Field · " + field)
-        self.label("From · " + old)
+        self.label("From · " + original.value)
         self.label("To · " + value)
-        save = self.button("Save", self.save, row, field, value, primary=True)
+        save = self.button("Save", self.save, row, field, original, value, primary=True)
         if self.fault == "disabled save":
             save.set_sensitive(False)
         if self.fault == "ambiguous save":
-            self.button("Save", self.save, row, field, value)
+            self.button("Save", self.save, row, field, original, value)
         self.window.show_all()
 
-    def save(self, row: str, field: str, value: str) -> None:
+    def save(self, row: str, field: str, original: Original, value: str) -> None:
+        conflict = False
         with self.db:
             self.db.execute("INSERT INTO attempts VALUES(?,?,?)", (row, field, value))
             if self.fault != "dropped save":
-                self.db.execute(
-                    "UPDATE data SET value=? WHERE record=? AND field=?", (value, row, field)
-                )
-            if self.fault == "duplicate update":
-                self.db.execute(
-                    "UPDATE data SET value=? WHERE record=? AND field=?", (value, row, field)
-                )
-            if self.fault in ("collateral change", "restored neighbor"):
-                neighbor = next(key for key in self.rows if key != row)
-                prior = self.value(neighbor, field)
-                update = "UPDATE data SET value=? WHERE record=? AND field=?"
-                self.db.execute(update, (value, neighbor, field))
-                if self.fault == "restored neighbor":
-                    self.db.execute(update, (prior, neighbor, field))
-        self.home()
+                conflict = not save_if_current(self.db, row, field, original, value)
+                if not conflict:
+                    self.inject_fault(row, field, value)
+        self.home(conflict=conflict)
+
+    def inject_fault(self, row: str, field: str, value: str) -> None:
+        update = "UPDATE data SET value=? WHERE record=? AND field=?"
+        if self.fault == "duplicate update":
+            self.db.execute(update, (value, row, field))
+        if self.fault in ("collateral change", "restored neighbor"):
+            neighbor = next(key for key in self.rows if key != row)
+            prior = load(self.db, neighbor, field)
+            if prior is None:
+                raise RuntimeError("Missing control record")
+            self.db.execute(update, (value, neighbor, field))
+            if self.fault == "restored neighbor":
+                self.db.execute(update, (prior.value, neighbor, field))
 
 
 if __name__ == "__main__":

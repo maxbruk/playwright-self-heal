@@ -12,6 +12,8 @@
 !evidence
 !evidence/results.json
 !evidence/controls.json
+!evidence/races.json
+!evidence/races-before.json
 !evidence/rotation.json
 !evidence/mousepad.json
 !evidence/positions.svg
