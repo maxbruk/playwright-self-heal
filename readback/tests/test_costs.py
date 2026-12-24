@@ -29,7 +29,7 @@ def test_ranker_only_starts_at_first_unresolved_menu(monkeypatch):
     router = Router("reuse", model)
     choices = ("Finance", "Tailoring")
     router.learned["Fabric", choices] = "Tailoring"
-    assert router.route("Finance", choices) == ("exact", ["Finance"])
+    assert router.route("Finance", choices) == ("exact", ["Finance", "Tailoring"])
     assert router.route("Fabric", choices) == ("memory", ["Tailoring", "Finance"])
     assert model.usage() == {"loaded": False, "calls": 0, "tokens": 0, "load_ms": 0, "rank_ms": 0}
     assert not starts

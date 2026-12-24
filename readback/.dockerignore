@@ -3,6 +3,7 @@
 !pyproject.toml
 !example.json
 !example-stale.json
+!example-sections.json
 !report.html
 !explorer.js
 !explorer.css

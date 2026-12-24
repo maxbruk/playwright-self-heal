@@ -13,7 +13,17 @@ if ($LASTEXITCODE) { throw "Benchmark failed. Inspect rerun.json for evidence." 
 Get-Content -Raw rerun.json | docker @guest -i --entrypoint python readback:local -c 'import sys,json,audit; print(*audit.audit(json.load(sys.stdin)),sep=chr(10))'
 ```
 
-The 41 cases are ordered deliberately. Every policy starts empty. Memory uses only route names observed in earlier verified transactions during the same policy run. The `always` baseline asks Qwen even on literal matches when a unique record and valid menu exist. `reuse` starts with exact matching, then tries a remembered section or the model's first choice. It checks any remaining sections in display order on a mismatch. `index` uses the same search and memory without inference. `scan` probes in display order without memory on a literal miss.
+The 41 cases are ordered deliberately. Every policy starts empty. Memory uses only route names observed in earlier verified transactions during the same policy run.
+
+| Policy | First choice | If the section opens a different field |
+| --- | --- | --- |
+| `exact` | A label matching the field, otherwise stop | Stop |
+| `always` | Ask Qwen even on literal matches | Stop |
+| `scan` | Matching label, otherwise display order | Try remaining sections in display order |
+| `index` | Remembered section, then matching label, then display order | Try the matching label if still unvisited, then the remaining sections in display order |
+| `reuse` | Same as `index`, with one Qwen prediction when neither memory nor a label matches | Same as `index` |
+
+The receipt's `route` records how the first choice was made. Check `trace` to see which editor actually contained the requested field. An unexpected record or previous value stops the edit. A [separate example](README.md#when-a-section-name-matches-the-wrong-field) exercises a misleading label and a remembered alternative.
 
 ## Check the judge
 

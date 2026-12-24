@@ -72,18 +72,22 @@ class Router:
     def route(self, target: str, options: tuple[str, ...]) -> tuple[str, list[str]]:
         require(1 <= len(options) <= 8 and len(set(options)) == len(options), "Ambiguous menu")
         require(all(0 < len(x) <= 48 and x.isprintable() for x in options), "Malformed menu")
-        if target in options and self.mode != "always":
-            return "exact", [target]
         if self.mode == "exact":
-            raise Stop("No literal match")
-        if self.mode == "scan":
-            return "scan", list(options)
-        key = (target, tuple(sorted(options)))
-        if self.mode in ("reuse", "index") and key in self.learned:
-            first = self.learned[key]
-            return "memory", [first, *(x for x in options if x != first)]
-        if self.mode == "index":
-            return "scan", list(options)
+            require(target in options, "No literal match")
+            return "exact", [target]
+        if self.mode in ("scan", "index", "reuse"):
+            # A section called Room can contain Floor. Keep the other views reachable.
+            preferred = [target] if target in options else []
+            if self.mode in ("index", "reuse"):
+                known = self.learned.get((target, tuple(sorted(options))))
+                if known is not None and known != target:
+                    require(known in options, "Unknown remembered section")
+                    preferred.insert(0, known)
+            if preferred:
+                route = "exact" if preferred[0] == target else "memory"
+                return route, [*preferred, *(x for x in options if x not in preferred)]
+            if self.mode != "reuse":
+                return "scan", list(options)
         if self.mode not in ("always", "reuse") or self.pick is None:
             raise Stop("No planner")
         index = self.pick(target, options)
@@ -152,12 +156,21 @@ def transact(ui: Port, goal: Request, router: Router) -> Receipt:
         for choice in order:
             ui.press(menu, choice)
             editor = ui.read("Editor")
-            r.trace.append(f"Opened {choice} → {editor.label('Field · ')}")
+            field_name = editor.label("Field · ")
+            r.trace.append(f"Opened {choice} → {field_name}")
             require(editor.label("Record · ") == goal.record, "Different record")
-            observed[editor.label("Field · ")] = choice
-            if editor.label("Field · ") == goal.field:
+            require(field_name and field_name not in observed, "Ambiguous section field")
+            observed[field_name] = choice
+            if field_name == goal.field:
                 break
             require(len(order) > 1, "Section did not lead to requested field")
+            require(
+                len(editor.entries) == 1
+                and editor.entries[0][0] == field_name
+                and editor.buttons == ("Review", "Back")
+                and not editor.options,
+                "Unexpected controls in alternate section",
+            )
             ui.press(editor, "Back")
             require(ui.read("Sections") == menu, "Menu changed")
         else:

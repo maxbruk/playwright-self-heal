@@ -1,0 +1,12 @@
+{
+  "sections": {"Room": "Floor", "Booking": "Room", "Guests": "Occupants", "Billing": "Rate"},
+  "records": {
+    "STAY-27": {"Floor": "3", "Room": "3", "Occupants": "2", "Rate": "120"},
+    "STAY-72": {"Floor": "5", "Room": "5", "Occupants": "1", "Rate": "90"}
+  },
+  "edits": [
+    {"record": "STAY-27", "field": "Room", "before": "3", "after": "4"},
+    {"record": "STAY-72", "field": "Room", "before": "5", "after": "7"},
+    {"record": "STAY-27", "field": "Rate", "before": "120", "after": "105"}
+  ]
+}

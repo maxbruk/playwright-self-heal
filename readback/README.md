@@ -152,6 +152,24 @@ Get-Content -Raw example.json | docker @guest -i readback-rules:local batch
 
 [The sample](example.json) changes two similar records. Supply up to four records with one to four uniquely mapped sections and up to sixteen distinct edits. Each request specifies `record`, `field`, `before` and `after` as literal strings. The launcher streams a copy through standard input. It returns a replacement set only if every change passes both UI verification and the database check. The original file stays untouched. Full receipts include supplied values, so use non-sensitive data.
 
+### When a section name matches the wrong field
+
+Change the room from 3 to 4. The **Room** button opens **Floor**, which also reads 3. The actual **Room** field lives under **Booking**. In [this three-edit example](example-sections.json), both the rules and Qwen configurations [previously stopped](https://github.com/maxbruk/playwright-self-heal/tree/301bdfe6209d4d587e81d0aed8305c0108d9ecd2/readback) at the first editor without making a change.
+
+```powershell
+Get-Content -Raw example-sections.json | docker @guest -i readback-rules:local batch
+```
+
+| Request | Sections inspected by the rules | UI actions |
+| --- | --- | ---: |
+| STAY-27 · Room 3 → 4 | Room → **Booking** | 10 |
+| STAY-72 · Room 5 → 7 | **Booking** from memory | 8 |
+| STAY-27 · Rate 120 → 105 | Room → Booking → Guests → **Billing** | 14 |
+
+Readback checks the record and the editor controls before going back, then checks that the menu is unchanged. Each section gets at most one visit during search. A matching field with the wrong previous value still stops the edit.
+
+Each configuration verified all three edits in 32 actions and left both floor values intact. With `batch --qwen`, the only prediction was **Guests** for Rate. It cost 81 tokens and saved no actions. This is one [regression example](tests/test_sections.py) per configuration. A separate replay of the original 205 attempts preserved all outcomes, traces, action counts and writes.
+
 ### Check a batch before opening the desktop
 
 ```powershell
