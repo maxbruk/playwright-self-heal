@@ -63,12 +63,12 @@ Use `editor --frames` in place of `editor` for a capture run. It emits lines of 
 
 ## Rebuild the report from published inputs
 
-The report image uses this repository's [field benchmark Dockerfile](../benchmarks/field/Dockerfile) for Playwright and Chromium. Run the following in a fresh working copy. The last two steps write the named screenshots and report files into `evidence`.
+The report image uses this repository's [field benchmark Dockerfile](../benchmarks/field/Dockerfile) for Playwright and Chromium. Run the following in a fresh working copy. The capture and report commands write the named screenshots and ZIP to `evidence`. Skip the capture command to rebuild the report from the recorded frames.
 
 ```powershell
 function Receive-ReadbackArtifact {
     process {
-        if ($_ -match '^OUTPUT ((?:fault-08-(?:Records|Sections|Editor|Draft|Review)|overview)\.png|readback\.zip) ([A-Za-z0-9+/=]+)$') {
+        if ($_ -match '^OUTPUT ((?:fault-08-(?:Records|Sections|Editor|Draft|Review)|overview|explorer)\.png|readback\.zip) ([A-Za-z0-9+/=]+)$') {
             $path = Join-Path (Resolve-Path evidence) $Matches[1]
             [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($Matches[2]))
         }
@@ -78,8 +78,15 @@ docker --context desktop-linux build -t browser-field:local ../benchmarks/field
 docker @guest readback:local capture fault-08 | Receive-ReadbackArtifact
 docker --context desktop-linux build -f Report.Dockerfile -t readback-report:local .
 docker @guest readback-report:local | Receive-ReadbackArtifact
+if ($LASTEXITCODE) { throw "Report validation failed." }
+docker --context desktop-linux build --target rules -t readback-rules:local .
+docker @guest --entrypoint python readback-rules:local bundle.py
 ```
 
-`capture` repeats the literal Quantity route using the deterministic scanner. It captures five new frames without a model. The report joins them to the published run data from `evidence/results.json`. Rendering includes Chromium assertions on the matrix, controls, image decoding, decision details and mobile viewport. The embedded page has no external resources.
+`capture` repeats the literal Quantity route using the deterministic scanner. It captures five new frames without a model. The [packager](bundle.py) joins them to the saved results of eight studies. It validates the inputs and all three charts before embedding the traces, ten screenshots, CSS and JavaScript in one HTML file. The report reads no external resources.
 
-To publish a different run, examine `rerun.json` first. Replace the evidence file only after checking the complete audit, the traces, the claims in both READMEs and the expectations in `render.py`. Retain failure observations. Rebuild the report and rerun the tests before publishing. Timings should change between runs.
+The [renderer](render.py) opens the actual packaged page in offline Chromium. It checks the source record behind every one of the 205 matrix cells, steps through 121 additional selections across the other seven studies and checks layouts down to 320 CSS pixels. A single selection can show a pair of runs or a group of three batches. The two generated previews are `overview.png` and `explorer.png`.
+
+Rebuilding the rules image includes the updated ZIP for verification. The last command compares the uncompressed HTML with a fresh build and checks that the ZIP contains exactly one file. The same check runs in GitHub Actions. An edit to the template, styles, script, charts, screenshots or evidence requires a matching rebuild.
+
+To publish a different run, examine `rerun.json` first. Replace the evidence file only after checking the complete audit, the traces, the claims in both READMEs and the expectations in `bundle.py` and `render.py`. Retain failure observations. Rebuild the report and rerun the tests before publishing. Timings should change between runs.

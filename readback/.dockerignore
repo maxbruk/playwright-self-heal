@@ -3,6 +3,8 @@
 !pyproject.toml
 !example.json
 !report.html
+!explorer.js
+!explorer.css
 !tests
 !tests/*.py
 !lab
@@ -10,6 +12,7 @@
 !agent
 !agent/*.py
 !evidence
+!evidence/readback.zip
 !evidence/results.json
 !evidence/controls.json
 !evidence/readiness.json

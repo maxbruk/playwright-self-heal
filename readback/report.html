@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
-<title>Readback — Computer use, audited</title>
+<title>Readback · Desktop evidence explorer</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#112b37;--muted:#506575;--ok:#087565;--stop:#dce3ed;--warn:#fba74a;--edge:#ccd7d8;--paper:#f5f6f2}
@@ -64,8 +64,11 @@ img{display:block;width:100%}
 #note{border-left:4px solid var(--warn);padding:6px 14px;font-weight:bold;margin-top:14px}
 footer{color:var(--muted);font-size:14px;padding:6px 2px 30px}
 @media(max-width:820px){main{padding:16px}.grid,.split{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.metric,section{padding:15px}.metric b{font-size:34px}.metric span,.small{font-size:11px}.lead{font-size:16px}.legend{gap:7px}nav{max-width:100%}.tag{display:none}}
+__EXPLORER_CSS__
 </style>
 <main>
+<nav id="rail" aria-label="Study"></nav>
+<div id="matrixPane">
 <div id="poster">
 <header>
 <div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#087565"/><path d="M9 10H21V22H9M6 16H16M12 12L16 16L12 20" stroke="white" stroke-width="2.5" fill="none"/></svg>Readback</div>
@@ -95,6 +98,7 @@ footer{color:var(--muted);font-size:14px;padding:6px 2px 30px}
 <p id="why"></p><p id="cost" class="muted"></p><p id="write"></p></div>
 <ol id="trace"></ol>
 </div>
+<details class="source"><summary>Selected record · results.json</summary><pre id="matrixRaw"></pre></details>
 </section>
 <section>
 <div class="split" style="margin-top:0">
@@ -105,6 +109,26 @@ footer{color:var(--muted);font-size:14px;padding:6px 2px 30px}
 </div>
 </section>
 <footer id="method"></footer>
+</div>
+<div id="study" hidden>
+<div class="flex"><span class="small" id="kicker"></span><span class="small">Readback &nbsp; / &nbsp; Offline evidence</span></div>
+<h1 id="question"></h1>
+<p class="lead" id="finding"></p>
+<div id="bar">
+<label>Case<select id="sample"></select></label>
+<label id="choiceLabel">Navigation<select id="choice"></select></label>
+<div class="pager"><button id="previous" aria-label="Previous case">←</button><span id="progress"></span><button id="next" aria-label="Next case">→</button></div>
+</div>
+<section id="witness" aria-live="polite">
+<small id="context"></small>
+<h2 id="request"></h2>
+<div id="compare"></div>
+<div id="explanation"></div>
+</section>
+<details class="source" id="source"><summary id="filename"></summary><pre id="raw"></pre></details>
+<div id="illustrations"></div>
+<footer id="limits"></footer>
+</div>
 </main>
 <script id="evidence" type="application/json">__DATA__</script>
 <script>
@@ -145,6 +169,7 @@ function select(mode,key){
     const active=row.mode===mode&&row.case===key;
     b.setAttribute('aria-pressed',String(active));
     if(!active)continue;
+    put('matrixRaw',JSON.stringify({scenario:c,attempt:row},null,2));
     put('record',g.record+' / '+g.field);put('change',g.before+' → '+g.after);
     put('status',row.state+' · '+row.route);$('status').className='tag '+row.outcome;
     put('why',row.detail||'Reopened value matches the request');
@@ -163,5 +188,9 @@ for(const [name,note] of Object.entries(notes)){
 }
 $('steps').lastChild.click();
 put('method','Public development suite · Synthetic records in a single GTK app · SQLite side-effect checks · Qwen2.5-0.5B-Instruct Q4_K_M on two CPU threads. Time sums decision and UI work including inference, excluding app startup and the shared '+load_ms+' ms model load. A held task earns no completion. These results do not estimate reliability on other applications.');
+</script>
+<script id="studies" type="application/json">__STUDIES__</script>
+<script>
+__EXPLORER_JS__
 </script>
 </html>

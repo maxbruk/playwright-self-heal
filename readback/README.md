@@ -2,11 +2,35 @@
 
 **When does a half-billion-parameter model deserve a place in a desktop agent?** I built a native Linux work-order app and gave five navigation policies the same job. Find a record, change one value and prove what actually persisted. One policy uses a local Qwen model to pick a section with a single generated token.
 
-[**Download the interactive replay**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip) · [Inspect the results](evidence/results.json) · [Read the controller](agent/controller.py) · [Run a batch](#run-a-batch)
+[**Explore all eight studies offline (ZIP)**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip) · [Inspect the results](evidence/results.json) · [Read the controller](agent/controller.py) · [Run a batch](#run-a-batch)
 
 ![Five navigation policies on 41 tasks each. Rules with memory and Qwen with memory both finished 31. Qwen saved 10 UI actions, while rules finished sooner.](evidence/overview.png)
 
-Extract the ZIP and open `Readback.html` offline. Select any of the 205 cells to inspect which sections opened, the model budget, the reason for stopping and the write outcome. The report contains only recorded evidence.
+**Extract the ZIP and open `Readback.html` offline.** Start with **Review scope** and select **Bulk checkbox selected**. The earlier agent reported success while two other rows changed. Switch to **Harmless status message** to see the cost of the fix. The stricter controller also refused a valid edit.
+
+## Explore the evidence
+
+Choose a study, then a case. Expand the record below the comparison to inspect the underlying JSON. The report uses recorded traces and screenshots. It runs without a model, a server or access to a desktop.
+
+| Study | What to look for | Evidence |
+| --- | --- | ---: |
+| [Main study](#what-earned-its-compute) | Rules and Qwen both completed 31 of 41 tasks. Which used fewer actions? | 205 attempts |
+| [Review scope](SCOPE.md) | One Save changed three records. What did the agent miss? | 48 attempts |
+| [Save timing](READINESS.md) | Six more edits completed after a bounded wait. | 40 attempts |
+| [Other writers](CONCURRENCY.md) | A record changed during review, then changed back. | 12 attempts |
+| [Write audit](#could-the-app-still-write-the-wrong-data) | The final database can hide an extra update. | 5 controls |
+| [Text editor](#does-it-work-outside-the-test-app) | A stock Linux editor replaced the purpose-built app. | 18 attempts |
+| [Menu order](#can-qwen-find-a-field-when-the-menu-moves) | The correct answer moves through four menu positions. | 96 attempts |
+| [CPU cost](COSTS.md) | Loading a model took memory even when it made zero predictions. | 27 batches |
+
+The studies use different task sets, app versions and units. Each tab keeps its own counts. [Rebuild the explorer](REPRODUCE.md#rebuild-the-report-from-published-inputs) or [inspect the packaging checks](bundle.py).
+
+<details>
+<summary>Preview the review comparison</summary>
+
+![An earlier controller changed three rows. The updated controller declined Save on the same request. The two guest screenshots show the checkbox that controls the scope.](evidence/explorer.png)
+
+</details>
 
 ## The mistake that motivated it
 
