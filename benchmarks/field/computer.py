@@ -9,6 +9,7 @@ import re
 import time
 
 from .capture import digest
+from .contract import valid
 from .tasks import TASKS, goal
 from .vm import guest
 
@@ -41,20 +42,6 @@ SETTINGS = {
     "reasoning_effort": "none",
     "response_format": FORMAT,
 }
-
-
-def valid(action):
-    if not isinstance(action, dict) or set(action) != {"verb", "x", "y", "text"}:
-        return False
-    if not all(type(action[k]) is int and 0 <= action[k] <= 1000 for k in ("x", "y")):
-        return False
-    if action["verb"] == "click":
-        return action["text"] == ""
-    return (
-        action["verb"] == "type"
-        and isinstance(action["text"], str)
-        and bool(re.fullmatch("[0-9]{1,4}", action["text"]))
-    )
 
 
 def vision(client, alias, png, task, history):

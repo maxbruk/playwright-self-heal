@@ -66,6 +66,27 @@ uv run pytest benchmarks/field/test_field.py -q
 
 To recapture the authored fixtures, install Chromium with `uv run playwright install chromium` and run `uv run python -m benchmarks.field.capture`. This executes fixed synthetic controls with no model input. It compares hashes and refuses to overwrite the published dataset. With Chromium installed, run `uv run pytest benchmarks/field` to check every frame and the phone layout in the actual downloadable report.
 
+### Replay saved desktop actions without a model
+
+Did typing **37** actually update the record? The [replay verifier](verify_desktop.py) starts the real Tk app from scratch for each episode. It compares the captured PNG to the original 18-character SHA-256 prefix **before every action** and once more at the end. It checks the app's saved record and verdict separately. If the screen differs, replay stops before dispatching the next action.
+
+From the repository root in PowerShell 7 with Docker Desktop's WSL2 engine, build the guest once and pipe in the [traces](data/desktop.json). The build needs package downloads on first use. Replay runs offline with no mounts, model, GPU or host display.
+
+```powershell
+docker --context desktop-linux build -t browser-field:local benchmarks/field
+$guest = @(
+    '--context', 'desktop-linux', 'run', '--rm', '--init', '--network', 'none',
+    '--read-only', '--cap-drop=ALL', '--security-opt=no-new-privileges',
+    '--pids-limit', '160', '--memory', '2g', '--cpus', '2', '--shm-size', '128m',
+    '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777', '--user', '10001:10001'
+)
+Get-Content -Raw benchmarks/field/data/desktop.json | docker @guest -i browser-field:local verify-desktop
+```
+
+The original guest matched **181 frame checks** across 149 actions and 32 final screens. Repeated screens count each time. Replay reproduced 19 correct saves, both wrong saves, seven exhausted action budgets and four early stops. Moving the first click in the rules trace for D01 to the middle column caused a mismatch before action two.
+
+This checks what the recorded actions did. It cannot recover rejected model replies, verify inference timing or establish that a model would choose the same actions again. Replay preserves up to one second of the recorded pause before a click with the number field focused because Tk can interpret rapid clicks as a double-click. Changes to fonts or screenshot tooling can also change the PNG bytes. Investigate the first mismatch before comparing results.
+
 ### Run new trials on Windows
 
 Use a Basalt installation with its Python environment and the three exact pack files listed in [packs.json](packs.json) in its models folder. The GPU must support the NVML total-energy counter. Docker Desktop must be running with its WSL2 engine. Setup needs network access for the image build. Trials have networking disabled inside the guest.

@@ -19,7 +19,7 @@ Extract the ZIP and open the HTML file. Select any of the 48 controlled failures
 
 ![Qwen4 clicks the numeric input for Cobalt in the guest application before typing 37 and saving.](docs/assets/desktop-replay.png)
 
-In task D03, Qwen4 clicked the number field and saved 37. Inkling clicked above the field, tried to type 37 and saved the unchanged value of 10. The grader checks the record after Save. These eight tasks use one purpose-built Linux app in a network-disabled guest container inside a WSL2 VM.
+In task D03, Qwen4 clicked the number field and saved 37. Inkling clicked above the field, tried to type 37 and saved the unchanged value of 10. The grader checks the record after Save. These eight tasks use one purpose-built Linux app in a network-disabled guest container inside a WSL2 VM. [Replay all 149 actions without a GPU](benchmarks/field/README.md#replay-saved-desktop-actions-without-a-model) to check the 181 screenshots and the records the app saved.
 
 </details>
 

@@ -2,6 +2,8 @@
 !scenarios.py
 !targets.py
 !guest.py
+!contract.py
+!verify_desktop.py
 !desktop.py
 !tasks.py
 !Dockerfile

@@ -11,13 +11,14 @@ from statistics import median
 
 from .basalt import OPTIONS, PACKS
 from .capture import DATA, digest, encode, load
-from .computer import INSTRUCTIONS, SETTINGS, valid
+from .computer import INSTRUCTIONS, SETTINGS
+from .contract import ENTRANTS, check_episode
 from .inference import CONFIG, PROMPT
 from .scenarios import TRUTH, suite
 from .tasks import TASKS, goal
 from .vm import guest
 
-IDS = ("rules", "qwen", "gemma", "inkling")
+IDS = ENTRANTS
 NAMES = {m: p["name"] for m, p in PACKS.items()} | {"rules": "Rules"}
 KINDS = {
     "rename": "Renamed control",
@@ -174,29 +175,7 @@ def desktop_scores(runs):
         episodes = run["episodes"]
         ensure(set(episodes) == set(TASKS), "Missing desktop task")
         for k, e in episodes.items():
-            ensure(
-                len(e["trace"]) <= 7 and all(valid(s["action"]) for s in e["trace"]),
-                "Unexpected action",
-            )
-            if m != "rules":
-                ensure(
-                    all(s["input"] > 0 and s["output"] > 0 for s in e["trace"]),
-                    "Invalid model usage",
-                )
-            if e["saved"]:
-                saved = tuple(e["saved"])
-                expected = (
-                    "completed"
-                    if saved == TASKS[k]
-                    else "wrong record"
-                    if saved[:2] != TASKS[k][:2]
-                    else "wrong value"
-                )
-                ensure(e["verdict"] == expected, "Incorrect saved state")
-            else:
-                ensure(
-                    e["verdict"] in {"unfinished", "no match", "invalid action"}, "Missing commit"
-                )
+            check_episode(m, k, e)
         summary[m] = {
             "episodes": episodes,
             "ok": sum(e["verdict"] == "completed" for e in episodes.values()),
