@@ -2,6 +2,7 @@
 !*.py
 !pyproject.toml
 !example.json
+!example-stale.json
 !report.html
 !explorer.js
 !explorer.css

@@ -1,7 +1,9 @@
 """Create a private display only after the outer environment passes inspection."""
 
 import base64
+import json
 import os
+import signal
 import socket
 import subprocess
 import sys
@@ -41,6 +43,20 @@ def require_guest() -> None:
 
 def main() -> None:
     require_guest()
+    batch_input = None
+    if sys.argv[1:2] == ["batch"]:
+        from .batch import screen_input
+
+        signal.alarm(600)
+        batch_input = sys.stdin.buffer.read(65537)
+        signal.alarm(0)
+        try:
+            decision = screen_input(batch_input, sys.argv[2:])
+        except (ValueError, RecursionError) as error:
+            raise SystemExit(f"Invalid input: {error}") from None
+        if decision is not None:
+            print(json.dumps(decision))
+            raise SystemExit(0 if decision.get("ready") else 2)
     Path("/tmp/.X11-unix").mkdir(mode=0o700, exist_ok=True)
     args = ["python", "-m", "lab.run", *sys.argv[1:]]
     if sys.argv[1:] == ["profile"]:
@@ -76,7 +92,7 @@ def main() -> None:
         "readiness",
     }
     if len(sys.argv) > 1 and sys.argv[1] in structured and "--frames" not in sys.argv[2:]:
-        result = subprocess.run(command, stdout=subprocess.PIPE, check=False)
+        result = subprocess.run(command, input=batch_input, stdout=subprocess.PIPE, check=False)
         for line in result.stdout.splitlines():
             if line.startswith(b"BATCH "):
                 print(line[6:].decode())

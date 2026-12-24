@@ -197,20 +197,20 @@ def controls() -> None:
 
 
 def main() -> None:
-    if sys.argv[1:] in (["batch"], ["batch", "--qwen"]):
+    if sys.argv[1:2] == ["batch"]:
         from agent.ondemand import OnDemand
 
-        from .batch import rehearse
+        from .batch import output, rehearse, validate_execution_flags
 
         model = OnDemand() if "--qwen" in sys.argv else None
         router = Router("reuse", model) if model else Router("index")
         try:
+            validate_execution_flags(sys.argv[2:])
             result = rehearse(sys.stdin.buffer.read(65537), router, once)
         except (ValueError, RecursionError) as error:
             raise SystemExit(f"Invalid input: {error}") from error
-        if model:
-            result["model"] = model.usage()
-        print("BATCH " + json.dumps(result))
+        response = output(result, summary_only="--summary" in sys.argv, model=model)
+        print("BATCH " + json.dumps(response))
         if not result["released"]:
             raise SystemExit(2)
     elif sys.argv[1:] in (["editor"], ["editor", "--frames"]):
@@ -233,7 +233,7 @@ def main() -> None:
         capture_case(sys.argv[2])
     else:
         raise SystemExit(
-            "Expected test, bench, rotate, controls, races, profile, readiness, scope [--frames], editor [--frames], batch [--qwen] or capture <case>"
+            "Expected test, bench, rotate, controls, races, profile, readiness, scope [--frames], editor [--frames], batch --check, batch [--qwen] [--summary] or capture <case>"
         )
 
 

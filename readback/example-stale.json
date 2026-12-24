@@ -1,0 +1,12 @@
+{
+  "sections": {"Rates": "Price", "Stock": "Quantity", "Shipping": "Destination"},
+  "records": {
+    "COBALT-18": {"Price": "25", "Quantity": "10", "Destination": "Rome"},
+    "COBALT-81": {"Price": "39", "Quantity": "15", "Destination": "Lyon"}
+  },
+  "edits": [
+    {"record": "COBALT-18", "field": "Quantity", "before": "10", "after": "37"},
+    {"record": "COBALT-81", "field": "Quantity", "before": "14", "after": "21"},
+    {"record": "COBALT-18", "field": "Price", "before": "24", "after": "25"}
+  ]
+}

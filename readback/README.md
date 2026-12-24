@@ -150,7 +150,31 @@ docker @guest readback-rules:local test
 Get-Content -Raw example.json | docker @guest -i readback-rules:local batch
 ```
 
-[The sample](example.json) changes two similar records. Supply up to four records with one to four uniquely mapped sections and up to sixteen distinct edits. Each request specifies `record`, `field`, `before` and `after` as literal strings. The launcher streams a copy through standard input. It returns a replacement set only if every change passes both UI verification and the database check. A conflict returns receipts and exit code 2. The original file stays untouched. Receipts include supplied values, so use non-sensitive data.
+[The sample](example.json) changes two similar records. Supply up to four records with one to four uniquely mapped sections and up to sixteen distinct edits. Each request specifies `record`, `field`, `before` and `after` as literal strings. The launcher streams a copy through standard input. It returns a replacement set only if every change passes both UI verification and the database check. The original file stays untouched. Full receipts include supplied values, so use non-sensitive data.
+
+### Check a batch before opening the desktop
+
+```powershell
+Get-Content -Raw example-stale.json | docker @guest -i readback-rules:local batch --check
+Get-Content -Raw example.json | docker @guest -i readback-rules:local batch --summary
+```
+
+The first command returns `{"ready": false, "requested": 3, "stale_edits": [2, 3]}` and exits with code 2. In [this fixture](example-stale.json), edit 2 expects a quantity of 14 and finds 15. Edit 3 already has the desired price, but its expected previous price is wrong. Neither counts as a verified edit.
+
+Every batch checks all initial values before starting GTK or loading Qwen. Each target is distinct, so edit 1 could never fix the later mismatches. Here is one run of `batch --qwen` per version on that same three-edit input in the offline VM.
+
+| Version | UI actions | Save attempts | Guest row changes | Model calls | Tokens | Output records |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Before](https://github.com/maxbruk/playwright-self-heal/tree/7195e9db1cb5174b6e92335275c56a97e719183f/readback) | 12 | 1 | 1 | 1 | 74 | Withheld |
+| With input checks | 0 | 0 | 0 | 0 | 0 | Withheld |
+
+Both versions exited with code 2. The earlier version saved edit 1 in a disposable copy before detecting edit 2. The new version reports both stale positions with empty receipts. This example measures avoidable work on one known conflict.
+
+- `--check` alone checks the schema and supplied snapshot. Exit 0 means ready for rehearsal. Live checks still run during rehearsal. Malformed input or invalid flags exit with code 1.
+- `--summary` runs the rehearsal and omits records, request literals and traces. It also works with `--qwen`. A successful rehearsal returns `released: true` and exits with code 0. Omit `--summary` to receive the updated records.
+- A stopped rehearsal exits with code 2. `summary.status` distinguishes `stale_input`, a hold before Save (`held`), a rejected conditional write (`conflict`), an uncertain Save (`unconfirmed`) and an unexpected database change (`effect_mismatch`). Save is never retried.
+
+`stopped_at` identifies the failed desktop edit, or is null if none failed. `not_run` lists unstarted edits. All positions start at 1. If a later edit fails, `verified` counts earlier successes in the disposable copy. The batch withholds both the replacement records and newly learned routes.
 
 ### Reproduce the model run
 
