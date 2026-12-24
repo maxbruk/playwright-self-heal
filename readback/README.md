@@ -2,7 +2,7 @@
 
 **When does a half-billion-parameter model deserve a place in a desktop agent?** I built a native Linux work-order app and gave five navigation policies the same job. Find a record, change one value and prove what actually persisted. One policy uses a local Qwen model to pick a section with a single generated token.
 
-[**Explore all eight studies offline (ZIP)**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip) · [Inspect the results](evidence/results.json) · [Read the controller](agent/controller.py) · [Run a batch](#run-a-batch)
+[**Explore eight studies offline (ZIP)**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip) · [Inspect the results](evidence/results.json) · [Read the controller](agent/controller.py) · [Run a batch](#run-a-batch)
 
 ![Five navigation policies on 41 tasks each. Rules with memory and Qwen with memory both finished 31. Qwen saved 10 UI actions, while rules finished sooner.](evidence/overview.png)
 
@@ -164,11 +164,13 @@ Get-Content -Raw example-sections.json | docker @guest -i readback-rules:local b
 | --- | --- | ---: |
 | STAY-27 · Room 3 → 4 | Room → **Booking** | 10 |
 | STAY-72 · Room 5 → 7 | **Booking** from memory | 8 |
-| STAY-27 · Rate 120 → 105 | Room → Booking → Guests → **Billing** | 14 |
+| STAY-27 · Rate 120 → 105 | Guests → **Billing** | 10 |
 
 Readback checks the record and the editor controls before going back, then checks that the menu is unchanged. Each section gets at most one visit during search. A matching field with the wrong previous value still stops the edit.
 
-Each configuration verified all three edits in 32 actions and left both floor values intact. With `batch --qwen`, the only prediction was **Guests** for Rate. It cost 81 tokens and saved no actions. This is one [regression example](tests/test_sections.py) per configuration. A separate replay of the original 205 attempts preserved all outcomes, traces, action counts and writes.
+Each configuration verified all three edits in **28 actions** and left both floor values intact. [Earlier runs](https://github.com/maxbruk/playwright-self-heal/tree/208e42334ec307d1a2e0aa212b756624cd04bb00/readback#when-a-section-name-matches-the-wrong-field) used 32 actions. Readback now checks unexplored sections first when searching for Rate. Qwen still chose Guests first, but the shorter menu reduced its single call from 81 to 69 tokens. This is one [regression example](tests/test_sections.py) per configuration.
+
+**[What if the field moves?](ORDERING.md)** Across 12 edits on stable menus, the new search saved 28 actions for rules. Moving the target into a previously inspected section cost 42 extra actions. See the separate [comparison chart](evidence/ordering.svg) and [raw receipts](evidence/ordering.json) for both policies.
 
 ### Check a batch before opening the desktop
 

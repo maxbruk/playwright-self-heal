@@ -68,6 +68,18 @@ class Router:
     mode: str
     pick: Pick | None = None
     learned: dict[Signature, str] = field(default_factory=dict)
+    prefer_unseen: bool = False
+
+    def candidates(self, options: tuple[str, ...]) -> tuple[tuple[str, ...], list[str]]:
+        """Defer earlier nonmatches, but keep them reachable after a remapping."""
+        if not self.prefer_unseen or self.mode not in ("index", "reuse"):
+            return options, []
+        menu = tuple(sorted(options))
+        seen = {name for (_, labels), name in self.learned.items() if labels == menu}
+        fresh = tuple(name for name in options if name not in seen)
+        if not fresh:
+            return options, []
+        return fresh, [name for name in options if name in seen]
 
     def route(self, target: str, options: tuple[str, ...]) -> tuple[str, list[str]]:
         require(1 <= len(options) <= 8 and len(set(options)) == len(options), "Ambiguous menu")
@@ -86,16 +98,19 @@ class Router:
             if preferred:
                 route = "exact" if preferred[0] == target else "memory"
                 return route, [*preferred, *(x for x in options if x not in preferred)]
-            if self.mode != "reuse":
-                return "scan", list(options)
+        choices, fallback = self.candidates(options)
+        if self.mode in ("scan", "index"):
+            return "unseen" if fallback else "scan", [*choices, *fallback]
+        if self.mode == "reuse" and self.prefer_unseen and len(choices) == 1:
+            return "unseen" if fallback else "single", [*choices, *fallback]
         if self.mode not in ("always", "reuse") or self.pick is None:
             raise Stop("No planner")
-        index = self.pick(target, options)
-        require(type(index) is int and 0 <= index < len(options), "Unknown choice")
-        first = options[index]
+        index = self.pick(target, choices)
+        require(type(index) is int and 0 <= index < len(choices), "Unknown choice")
+        first = choices[index]
         if self.mode == "always":
             return "model", [first]
-        return "model", [first, *(x for x in options if x != first)]
+        return "model", [first, *(x for x in choices if x != first), *fallback]
 
 
 @dataclass

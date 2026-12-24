@@ -8,7 +8,7 @@
 
 ## What changed in the agent
 
-Readback first looks for a literal section name, then a route learned from a verified edit. With `--qwen`, it now imports the native library and initializes the model only if both lookups miss. The worker keeps that instance for the rest of the batch. Its receipt reports `loaded`, `calls`, `tokens`, `load_ms` and `rank_ms` under `model`. The model image still includes the checkpoint on disk.
+The profiler uses the original search order to isolate the cost of loading Qwen. With on-demand loading, a matching label or remembered route avoids a model call. The current `batch --qwen` command also [checks unexplored sections first](ORDERING.md) and skips inference when only one candidate remains. After the first call, the worker keeps the model in memory for the rest of the batch. Its receipt reports `loaded`, `calls`, `tokens`, `load_ms` and `rank_ms` under `model`. The model image still includes the checkpoint on disk.
 
 **Rules remain the default.** On these menus all three policies took the same number of actions per workload. Once inference ran, both Qwen configurations used about 650 MiB of driver memory and more CPU time than rules. Delaying the load simply moves that cost to the first unresolved menu. In the separate [menu rotation study](README.md#can-qwen-find-a-field-when-the-menu-moves), Qwen did save actions.
 

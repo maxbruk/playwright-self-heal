@@ -33,9 +33,9 @@ In task D03, Qwen4 clicked the number field and saved 37. Inkling clicked above 
 
 [**A later test caught an error the original benchmark missed.**](readback/SCOPE.md) A preselected checkbox let one Save change three records. In the new study, the updated controller stopped all 12 bulk edits across both policies. It also declined two safe edits.
 
-[**Download all eight desktop studies**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip) · [Compare peak driver memory](readback/COSTS.md) · [Inspect the controller](readback/agent/controller.py) · [Run the VM demo](readback#run-a-batch)
+[**Download eight desktop studies**](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip) · [Compare peak driver memory](readback/COSTS.md) · [Inspect the controller](readback/agent/controller.py) · [Run the VM demo](readback#run-a-batch)
 
-Open `Readback.html` from the extracted ZIP. Choose **Review scope** to inspect the extra writes, **CPU cost** for the resource measurements or **Text editor** for the stock Mousepad trial. [Browse the studies on GitHub](readback#explore-the-evidence).
+Open `Readback.html` from the extracted ZIP. Choose **Review scope** to inspect the extra writes, **CPU cost** for the resource measurements or **Text editor** for the stock Mousepad trial. [Browse the studies on GitHub](readback#explore-the-evidence). A separate [section ordering experiment](readback/ORDERING.md) shows when reusing prior observations saves work and when it costs extra clicks.
 
 ## Try the browser loop locally
 

@@ -25,6 +25,10 @@ The 41 cases are ordered deliberately. Every policy starts empty. Memory uses on
 
 The receipt's `route` records how the first choice was made. Check `trace` to see which editor actually contained the requested field. An unexpected record or previous value stops the edit. A [separate example](README.md#when-a-section-name-matches-the-wrong-field) exercises a misleading label and a remembered alternative.
 
+## Check the batch search order
+
+`bench` and `profile` retain the policies used for their original measurements. The current `batch` command also defers previously inspected sections when there is no literal match or known route. The [paired experiment](ORDERING.md#reproduce-the-comparison) compares both orders on fixed and remapped menus. Its receipts and chart are separate from the eight studies in the offline ZIP.
+
 ## Check the judge
 
 Run five instrumented controls without loading the model. The GTK app performs deliberate extra writes in three cases. The test harness creates a fresh SQLite database in the guest for each run.

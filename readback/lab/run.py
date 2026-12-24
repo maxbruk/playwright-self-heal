@@ -203,7 +203,7 @@ def main() -> None:
         from .batch import output, rehearse, validate_execution_flags
 
         model = OnDemand() if "--qwen" in sys.argv else None
-        router = Router("reuse", model) if model else Router("index")
+        router = Router("reuse" if model else "index", model, prefer_unseen=True)
         try:
             validate_execution_flags(sys.argv[2:])
             result = rehearse(sys.stdin.buffer.read(65537), router, once)
@@ -221,6 +221,10 @@ def main() -> None:
         from .scope import experiment
 
         experiment("--frames" in sys.argv)
+    elif sys.argv[1:] == ["ordering"]:
+        from .ordering import experiment
+
+        experiment()
     elif sys.argv[1:] == ["controls"]:
         controls()
     elif sys.argv[1:] == ["rotate"]:
@@ -233,7 +237,7 @@ def main() -> None:
         capture_case(sys.argv[2])
     else:
         raise SystemExit(
-            "Expected test, bench, rotate, controls, races, profile, readiness, scope [--frames], editor [--frames], batch --check, batch [--qwen] [--summary] or capture <case>"
+            "Expected test, bench, rotate, controls, races, profile, readiness, ordering, scope [--frames], editor [--frames], batch --check, batch [--qwen] [--summary] or capture <case>"
         )
 
 

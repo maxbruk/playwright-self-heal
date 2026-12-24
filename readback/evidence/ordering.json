@@ -1,0 +1,4490 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "runs": [
+    {
+      "case": "position-1-known-1-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Priority",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Priority → Priority",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-1-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-1-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-1-stable",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-1-stable",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Shift → Shift",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-1-moved",
+      "mode": "index",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Priority",
+        "Opened Depot → Depot",
+        "Opened Shift → Shift",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-1-moved",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-1-moved",
+      "mode": "reuse",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Shift → Shift",
+        "Opened Freight → Priority",
+        "Opened Depot → Depot",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-1-moved",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-1-stale",
+      "mode": "reuse",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-1-stale",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Shift → Shift",
+        "Opened Freight → Priority",
+        "Opened Depot → Depot",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-1-stale",
+      "mode": "index",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-1-stale",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Priority",
+        "Opened Depot → Depot",
+        "Opened Shift → Shift",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-2-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Depot",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Depot → Depot",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-2-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-2-stable",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-2-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-2-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-2-moved",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-2-moved",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Freight → Priority",
+        "Opened Shift → Shift",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-2-moved",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-2-moved",
+      "mode": "index",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Priority",
+        "Opened Shift → Shift",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-2-stale",
+      "mode": "reuse",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Freight → Priority",
+        "Opened Shift → Shift",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-2-stale",
+      "mode": "index",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-2-stale",
+      "mode": "index",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Priority",
+        "Opened Shift → Shift",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-2-stale",
+      "mode": "reuse",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-3-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Shift",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Shift → Shift",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-stable",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-3-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-moved",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-moved",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-moved",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Crates",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-3-stale",
+      "mode": "index",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-stale",
+      "mode": "index",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-1-known-3-stale",
+      "mode": "reuse",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Depot → Depot",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-1-known-3-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Freight → Priority",
+        "Opened Priority → Crates"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-1-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Surface",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Surface → Surface",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-1-stable",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Width → Width",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 74,
+          "completion_tokens": 1,
+          "total_tokens": 75
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-1-stable",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Surface",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-1-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-1-stable",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Surface",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-1-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-1-moved",
+      "mode": "index",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Surface",
+        "Opened Pattern → Pattern",
+        "Opened Width → Width",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-1-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-1-moved",
+      "mode": "reuse",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Width → Width",
+        "Opened Finish → Surface",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 74,
+          "completion_tokens": 1,
+          "total_tokens": 75
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-1-stale",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Surface",
+        "Opened Pattern → Pattern",
+        "Opened Width → Width",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-1-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-1-stale",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Width → Width",
+        "Opened Finish → Surface",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 74,
+          "completion_tokens": 1,
+          "total_tokens": 75
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-1-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-2-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Pattern",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Pattern → Pattern",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-2-stable",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Surface",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-2-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-2-stable",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Surface",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-2-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 68,
+          "completion_tokens": 1,
+          "total_tokens": 69
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-2-moved",
+      "mode": "index",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Surface",
+        "Opened Width → Width",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-2-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-2-moved",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Finish → Surface",
+        "Opened Width → Width",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 68,
+          "completion_tokens": 1,
+          "total_tokens": 69
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-2-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-2-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-2-stale",
+      "mode": "reuse",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Finish → Surface",
+        "Opened Width → Width",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 68,
+          "completion_tokens": 1,
+          "total_tokens": 69
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-2-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-2-stale",
+      "mode": "index",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Surface",
+        "Opened Width → Width",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Width",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Width → Width",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-stable",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Surface",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-3-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-stable",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Surface",
+        "Opened Finish → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-2-known-3-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Surface",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-moved",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Coating",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Surface",
+        "Opened Surface → Coating",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Surface",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-stale",
+      "mode": "index",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Finish → Surface",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-2-known-3-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Pattern → Pattern",
+        "Opened Surface → Coating"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 80,
+          "completion_tokens": 1,
+          "total_tokens": 81
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-1-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Section",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Section → Section",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-1-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-1-stable",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Margin → Margin",
+        "Opened Font → Font",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 75,
+          "completion_tokens": 1,
+          "total_tokens": 76
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-1-stable",
+      "mode": "index",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Section",
+        "Opened Font → Font",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-1-stable",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Font → Font",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-1-moved",
+      "mode": "reuse",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Margin → Margin",
+        "Opened Font → Font",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 75,
+          "completion_tokens": 1,
+          "total_tokens": 76
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-1-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-1-moved",
+      "mode": "index",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Font → Font",
+        "Opened Typesetting → Section",
+        "Opened Margin → Margin",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-1-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-1-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-1-stale",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Font → Font",
+        "Opened Typesetting → Section",
+        "Opened Margin → Margin",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-1-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-1-stale",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Margin → Margin",
+        "Opened Font → Font",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 75,
+          "completion_tokens": 1,
+          "total_tokens": 76
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-2-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Font",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Font → Font",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-2-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-2-stable",
+      "mode": "index",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Section",
+        "Opened Font → Font",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-2-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-2-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-2-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-2-moved",
+      "mode": "index",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Section",
+        "Opened Margin → Margin",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-2-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-2-moved",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Section",
+        "Opened Margin → Margin",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-2-stale",
+      "mode": "index",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Section",
+        "Opened Margin → Margin",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-2-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-2-stale",
+      "mode": "reuse",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Section",
+        "Opened Margin → Margin",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-2-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Margin",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Margin → Margin",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-stable",
+      "mode": "index",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Section",
+        "Opened Font → Font",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-3-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-moved",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-3-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Line spacing",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Line spacing",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 81,
+          "completion_tokens": 1,
+          "total_tokens": 82
+        }
+      ]
+    },
+    {
+      "case": "position-3-known-3-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-3-known-3-stale",
+      "mode": "index",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Typesetting → Section",
+        "Opened Section → Line spacing"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-1-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Condition",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Condition → Condition",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-1-stable",
+      "mode": "index",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Village → Village",
+        "Opened Collector → Collector",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-1-stable",
+      "mode": "reuse",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Condition",
+        "Opened Village → Village",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-1-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-1-stable",
+      "mode": "index",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Condition",
+        "Opened Village → Village",
+        "Opened Collector → Collector",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-1-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-1-moved",
+      "mode": "reuse",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Excavation → Condition",
+        "Opened Village → Village",
+        "Opened Collector → Collector",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-1-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-1-moved",
+      "mode": "index",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Village → Village",
+        "Opened Collector → Collector",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-1-stale",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Excavation → Condition",
+        "Opened Village → Village",
+        "Opened Collector → Collector",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 76,
+          "completion_tokens": 1,
+          "total_tokens": 77
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-1-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-1-stale",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Village → Village",
+        "Opened Collector → Collector",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-1-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-2-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Village",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Village → Village",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-2-stable",
+      "mode": "reuse",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Condition",
+        "Opened Village → Village",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-2-stable",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-2-stable",
+      "mode": "index",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Condition",
+        "Opened Village → Village",
+        "Opened Collector → Collector",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-2-stable",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Collector → Collector",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-2-moved",
+      "mode": "reuse",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-2-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-2-moved",
+      "mode": "index",
+      "actions": 12,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Collector → Collector",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-2-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-2-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-2-stale",
+      "mode": "index",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Collector → Collector",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-2-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-2-stale",
+      "mode": "reuse",
+      "actions": 6,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": true,
+      "calls": [
+        {
+          "choice": "1",
+          "prompt_tokens": 69,
+          "completion_tokens": 1,
+          "total_tokens": 70
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-3-seed",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-96",
+          "Collector",
+          "6"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "exact",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-96 · exact",
+        "Opened Collector → Collector",
+        "Read back 4 → 6",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-stable",
+      "mode": "reuse",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-stable",
+      "mode": "index",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Condition",
+        "Opened Village → Village",
+        "Opened Collector → Collector",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-stable",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-stable",
+      "mode": "reuse",
+      "actions": 14,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Condition",
+        "Opened Village → Village",
+        "Opened Excavation → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-3-moved",
+      "mode": "index",
+      "actions": 8,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "scan",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-moved",
+      "mode": "index",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "model",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-3-moved",
+      "mode": "reuse",
+      "actions": 10,
+      "outcome": "completed",
+      "writes": [
+        [
+          "TILE-69",
+          "Depth",
+          "23"
+        ]
+      ],
+      "mutation_count": 1,
+      "state": "verified",
+      "route": "unseen",
+      "detail": "",
+      "attempts": 1,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth",
+        "Read back 11 → 23",
+        "Confirmed all four review values",
+        "Sent Save once",
+        "Reopened and checked stored value"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-stale",
+      "mode": "index",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "model",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · model",
+        "Opened Collector → Collector",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": false,
+      "calls": [
+        {
+          "choice": "3",
+          "prompt_tokens": 82,
+          "completion_tokens": 1,
+          "total_tokens": 83
+        }
+      ]
+    },
+    {
+      "case": "position-4-known-3-stale",
+      "mode": "reuse",
+      "actions": 4,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "unseen",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · unseen",
+        "Opened Excavation → Condition",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": true,
+      "calls": []
+    },
+    {
+      "case": "position-4-known-3-stale",
+      "mode": "index",
+      "actions": 2,
+      "outcome": "held",
+      "writes": [],
+      "mutation_count": 0,
+      "state": "deferred",
+      "route": "scan",
+      "detail": "Unexpected field or value",
+      "attempts": 0,
+      "trace": [
+        "Selected TILE-69 · scan",
+        "Opened Condition → Depth"
+      ],
+      "prefer_unseen": false,
+      "calls": []
+    }
+  ]
+}

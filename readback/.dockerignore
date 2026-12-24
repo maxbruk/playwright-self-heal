@@ -16,6 +16,7 @@
 !evidence
 !evidence/readback.zip
 !evidence/results.json
+!evidence/ordering.json
 !evidence/controls.json
 !evidence/readiness.json
 !evidence/readiness.svg

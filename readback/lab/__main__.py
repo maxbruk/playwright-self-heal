@@ -90,6 +90,7 @@ def main() -> None:
         "scope",
         "editor",
         "readiness",
+        "ordering",
     }
     if len(sys.argv) > 1 and sys.argv[1] in structured and "--frames" not in sys.argv[2:]:
         result = subprocess.run(command, input=batch_input, stdout=subprocess.PIPE, check=False)

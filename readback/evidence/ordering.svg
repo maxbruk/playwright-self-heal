@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="548" viewBox="0 0 1040 548" role="img">
+<title>Actions saved per twelve valid edits by checking new sections first</title>
+<rect width="1040" height="548" rx="18" fill="#112b37"/>
+<text x="34.0" y="39.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#54e2c1" font-weight="600">READBACK    /    SECTION ORDER</text>
+<text x="34.0" y="80.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="32" fill="#f5fcfc" font-weight="600">When does checking new sections first help?</text>
+<text x="34.0" y="114.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#b2cbd4" font-weight="600">UI actions saved per 12 valid edits relative to the original search order.</text>
+<text x="70.0" y="166.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#f5fcfc" font-weight="600">Rules</text>
+<path d="M70 300 H470" stroke="#7795a2" stroke-width="1.5"/>
+<path d="M230.0 300 V455" stroke="#7795a2" stroke-dasharray="4 5"/>
+<text x="56.0" y="306.0" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="600">0</text>
+<path d="M70 216 L230.0 300" stroke="#54e2c1" stroke-width="4"/>
+<circle cx="70" cy="216" r="6" fill="#54e2c1"/>
+<path d="M470 426 L230.0 300" stroke="#ffac84" stroke-width="4"/>
+<circle cx="470" cy="426" r="6" fill="#ffac84"/>
+<circle cx="230.0" cy="300" r="6" fill="#f5fcfc"/>
+<text x="88.0" y="209.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#54e2c1" font-weight="600">28 saved</text>
+<text x="452.0" y="444.0" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#ffac84" font-weight="600">42 extra</text>
+<text x="234.0" y="282.0" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#f5fcfc" font-weight="600">40%</text>
+<text x="70.0" y="478.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="600">All stable</text>
+<text x="470.0" y="478.0" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="600">All moved</text>
+<text x="230.0" y="478.0" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#f5fcfc" font-weight="600">Break-even</text>
+<text x="570.0" y="166.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#f5fcfc" font-weight="600">Qwen + rules</text>
+<path d="M570 300 H970" stroke="#7795a2" stroke-width="1.5"/>
+<path d="M806.4 300 V455" stroke="#7795a2" stroke-dasharray="4 5"/>
+<text x="556.0" y="306.0" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="600">0</text>
+<path d="M570 222 L806.4 300" stroke="#54e2c1" stroke-width="4"/>
+<circle cx="570" cy="222" r="6" fill="#54e2c1"/>
+<path d="M970 354 L806.4 300" stroke="#ffac84" stroke-width="4"/>
+<circle cx="970" cy="354" r="6" fill="#ffac84"/>
+<circle cx="806.4" cy="300" r="6" fill="#f5fcfc"/>
+<text x="588.0" y="215.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#54e2c1" font-weight="600">26 saved</text>
+<text x="952.0" y="372.0" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#ffac84" font-weight="600">18 extra</text>
+<text x="810.4" y="282.0" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#f5fcfc" font-weight="600">59%</text>
+<text x="570.0" y="478.0" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="600">All stable</text>
+<text x="970.0" y="478.0" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#b2cbd4" font-weight="600">All moved</text>
+<text x="806.4" y="478.0" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#f5fcfc" font-weight="600">Break-even</text>
+<text x="520.0" y="521.0" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#b2cbd4" font-weight="500">Dots at the ends are measured. Lines mix the two scenarios in different proportions.</text>
+</svg>
