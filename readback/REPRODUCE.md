@@ -27,7 +27,7 @@ The receipt's `route` records how the first choice was made. Check `trace` to se
 
 ## Check the batch search order
 
-`bench` and `profile` retain the policies used for their original measurements. The current `batch` command also defers previously inspected sections when there is no literal match or known route. The [paired experiment](ORDERING.md#reproduce-the-comparison) compares both orders on fixed and remapped menus. Its receipts and chart are separate from the eight studies in the offline ZIP.
+`bench` and `profile` retain the policies used for their original measurements. The current `batch` command also defers previously inspected sections when there is no literal match or known route. The [paired experiment](ORDERING.md#reproduce-the-comparison) compares both orders on fixed and remapped menus. Choose **Route memory** in the offline ZIP to step through the paired receipts and see which earlier edits informed the search.
 
 ## Check the judge
 
@@ -82,7 +82,7 @@ The report image uses this repository's [field benchmark Dockerfile](../benchmar
 ```powershell
 function Receive-ReadbackArtifact {
     process {
-        if ($_ -match '^OUTPUT ((?:fault-08-(?:Records|Sections|Editor|Draft|Review)|overview|explorer)\.png|readback\.zip) ([A-Za-z0-9+/=]+)$') {
+        if ($_ -match '^OUTPUT ((?:fault-08-(?:Records|Sections|Editor|Draft|Review)|overview|explorer|search)\.png|readback\.zip) ([A-Za-z0-9+/=]+)$') {
             $path = Join-Path (Resolve-Path evidence) $Matches[1]
             [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($Matches[2]))
         }
@@ -97,9 +97,9 @@ docker --context desktop-linux build --target rules -t readback-rules:local .
 docker @guest --entrypoint python readback-rules:local bundle.py
 ```
 
-`capture` repeats the literal Quantity route using the deterministic scanner. It captures five new frames without a model. The [packager](bundle.py) joins them to the saved results of eight studies. It validates the inputs and all three charts before embedding the traces, ten screenshots, CSS and JavaScript in one HTML file. The report reads no external resources.
+`capture` repeats the literal Quantity route using the deterministic scanner. It captures five new frames without a model. The [packager](bundle.py) joins them to the saved results of nine studies. It validates the inputs and all four charts before embedding the traces, ten screenshots, CSS and JavaScript in one HTML file. The report reads no external resources.
 
-The [renderer](render.py) opens the actual packaged page in offline Chromium. It checks the source record behind every one of the 205 matrix cells, steps through 121 additional selections across the other seven studies and checks layouts down to 320 CSS pixels. A single selection can show a pair of runs or a group of three batches. The two generated previews are `overview.png` and `explorer.png`.
+The [renderer](render.py) opens the actual packaged page in offline Chromium. It checks the source record behind every one of the 205 matrix cells, steps through 121 selections across seven studies and verifies all 72 route memory comparisons. Those pairs account for 144 recorded attempts and share 12 warmup receipts. The renderer compares every displayed route with the recorded visits and checks chart enlargement on layouts down to 320 CSS pixels. The three previews are `overview.png`, `explorer.png` and `search.png`.
 
 Rebuilding the rules image includes the updated ZIP for verification. The last command compares the uncompressed HTML with a fresh build and checks that the ZIP contains exactly one file. The same check runs in GitHub Actions. An edit to the template, styles, script, charts, screenshots or evidence requires a matching rebuild.
 

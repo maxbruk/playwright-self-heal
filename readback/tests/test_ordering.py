@@ -90,7 +90,7 @@ def test_evidence_checks_disjoint_pairs_and_effects(evidence):
     assert len(groups) == 12
     assert savings(groups, "index") == (28, -42)
     assert savings(groups, "reuse") == (26, -18)
-    assert chart(groups) == Path("evidence/ordering.svg").read_text().strip()
+    assert chart(groups) == Path("evidence/ordering.svg").read_text()
     for (variant, mode, prefer), totals in groups.items():
         assert totals["verified"] == totals["updates"] == (0 if variant == "stale" else 12)
         assert totals["held"] == (12 if variant == "stale" else 0)

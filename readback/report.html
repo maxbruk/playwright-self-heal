@@ -115,9 +115,15 @@ __EXPLORER_CSS__
 <h1 id="question"></h1>
 <p class="lead" id="finding"></p>
 <div id="bar">
-<label>Case<select id="sample"></select></label>
+<label><span id="sampleLabel">Case</span><select id="sample"></select></label>
+<label id="depthLabel" hidden>Prior edits<select id="depth"></select></label>
 <label id="choiceLabel">Navigation<select id="choice"></select></label>
 <div class="pager"><button id="previous" aria-label="Previous case">←</button><span id="progress"></span><button id="next" aria-label="Next case">→</button></div>
+</div>
+<div id="conditions" role="group" aria-label="Menu condition" hidden>
+<button value="stable" aria-pressed="true">Stable menu<span></span></button>
+<button value="moved" aria-pressed="false">Field moved<span></span></button>
+<button value="stale" aria-pressed="false">Moved + stale<span></span></button>
 </div>
 <section id="witness" aria-live="polite">
 <small id="context"></small>

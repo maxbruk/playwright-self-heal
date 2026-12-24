@@ -126,15 +126,114 @@ def inspect_studies(page: Page) -> bytes:
     return preview
 
 
+def inspect_ordering(page: Page) -> bytes:
+    go(page, "ordering")
+    assert page.locator("#sample").input_value() == "Depth"
+    assert page.locator("#depth").input_value() == "3"
+    assert page.locator("#compare h3").all_text_contents() == ["14 UI actions", "8 UI actions"]
+    bottom = page.locator("#witness").evaluate("el=>Math.ceil(el.getBoundingClientRect().bottom)")
+    preview = page.screenshot(clip={"x": 0, "y": 0, "width": 1232, "height": bottom + 10})
+    page.locator('#conditions button[value="moved"]').click()
+    assert page.locator("#compare h3").all_text_contents() == ["8 UI actions", "10 UI actions"]
+    page.locator("#depth").select_option("1")
+    assert page.locator("#compare h3").all_text_contents() == ["8 UI actions", "14 UI actions"]
+    page.locator('#conditions button[value="stale"]').click()
+    assert page.locator(".visits li.stale").count() == 2
+    assert "without saving" in page.locator("#explanation").inner_text()
+    page.locator("#choice").select_option("reuse")
+    page.locator("#depth").select_option("3")
+    assert "0 model calls" in page.locator("#compare article").last.inner_text()
+    page.locator("#next").click()
+    assert page.locator("#sample").input_value() == "Crates"
+    page.locator("#source summary").click()
+    records = page.evaluate("""() => {
+      const get = id => document.getElementById(id);
+      const rows = new Map();
+      const save = row => rows.set([row.case,row.mode,row.prefer_unseen].join('/'),row);
+      const select = (id,value) => {
+        get(id).value=value;
+        get(id).dispatchEvent(new Event('change'));
+      };
+      const fields = Array.from(get('sample').options, x=>x.value);
+      const buttons = Array.from(get('conditions').children);
+      for(const [i,field] of fields.entries()){
+        select('sample',field);
+        for(const mode of ['index','reuse']){
+          select('choice',mode);
+          for(const depth of [1,2,3]){
+            select('depth',depth);
+            for(const button of buttons){
+              button.click();
+              const pair = JSON.parse(get('raw').textContent);
+              const key = 'position-'+(i+1)+'-known-'+depth+'-'+button.value;
+              if(!get('request').textContent.includes(field) || pair.warmups.length!==depth ||
+                 button.getAttribute('aria-pressed')!=='true') throw Error('Incorrect context');
+              const delta=pair.earlier.actions-pair.updated.actions;
+              const expectedLabel=delta===0 ? "Same action count" :
+                Math.abs(delta)+(delta>0 ? " fewer actions" : " extra actions");
+              if(button.querySelector("span").textContent!==expectedLabel) throw Error('Wrong delta');
+              for(const [j,seed] of pair.warmups.entries()){
+                if(seed.case!=='position-'+(i+1)+'-known-'+(j+1)+'-seed') throw Error('Wrong seed');
+                save(seed);
+              }
+              for(const [j,row] of [pair.earlier,pair.updated].entries()){
+                const card=get('compare').children[j];
+                const path=Array.from(card.querySelectorAll('li strong'),el=>el.textContent);
+                const expected=row.trace.filter(t=>t.startsWith('Opened ')).map(t=>t.slice(7).split(' → ')[0]);
+                const tokens=row.calls.reduce((sum,c)=>sum+c.total_tokens,0);
+                if(row.case!==key || row.mode!==mode || row.prefer_unseen!==Boolean(j) ||
+                   card.querySelector('h3').textContent!==row.actions+' UI actions' ||
+                   card.querySelector('p').textContent.split('·').at(-1).trim()!==tokens+' tokens' ||
+                   !card.querySelector('footer').textContent.includes(row.mutation_count+' row update') ||
+                   path.join('/')!==expected.join('/')) throw Error('Incorrect path for '+key);
+                save(row);
+              }
+            }
+          }
+        }
+      }
+      return Array.from(rows.values());
+    }""")
+    original = json.loads(Path("evidence/ordering.json").read_bytes())["runs"]
+
+    def key(row):
+        return row["case"], row["mode"], row["prefer_unseen"]
+
+    assert len(records) == 156
+    assert sorted(records, key=key) == sorted(original, key=key)
+    print("ordering 72 pairs and 12 warmups verified", file=sys.stderr)
+    page.locator("#choice").select_option("index")
+    page.locator('#conditions button[value="stable"]').click()
+    return preview
+
+
 def inspect_layout(page: Page) -> None:
     for width in (390, 768, 320):
         page.set_viewport_size({"width": width, "height": 850})
-        for key in ("matrix", *SAMPLES):
+        for key in ("matrix", *SAMPLES, "ordering"):
             go(page, key)
             if key != "matrix":
                 page.locator("#source summary").click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (key, width)
-            assert page.locator("#rail a").count() == 8
+            assert page.locator("#rail a").count() == 9
+            if key in ("ordering", "rotation", "costs", "readiness"):
+                zoom = page.locator(".chart .zoom")
+                scroll = page.locator(".chart .scroll")
+                overflowing = "el=>el.scrollWidth>el.clientWidth"
+                assert not scroll.evaluate(overflowing)
+                page.locator(".chart img").evaluate("img=>img.decode()")
+                zoom.click()
+                assert scroll.evaluate(overflowing)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                zoom.click()
+                assert not scroll.evaluate(overflowing)
+            if key == "ordering":
+                for state in ("moved", "stale", "stable"):
+                    page.locator(f'#conditions button[value="{state}"]').click()
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                if width == 390 and "--preview" in sys.argv:
+                    page.locator("#source summary").click()
+                    send("mobile-order.png", page.locator("main").screenshot())
         if width == 390 and "--preview" in sys.argv:
             go(page, "scope")
             send("mobile.png", page.locator("main").screenshot())
@@ -171,12 +270,14 @@ def main() -> None:
         page.goto(path.as_uri())
         poster = inspect_matrix(page)
         preview = inspect_studies(page)
+        ordering = inspect_ordering(page)
         inspect_layout(page)
         assert not errors, errors
         chrome.close()
     send("readback.zip", archive)
     send("overview.png", poster)
     send("explorer.png", preview)
+    send("search.png", ordering)
 
 
 if __name__ == "__main__":

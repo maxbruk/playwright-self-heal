@@ -155,7 +155,7 @@ def chart(groups: dict) -> str:
         "middle",
         500,
     )
-    return "\n".join([*lines, "</svg>"])
+    return "\n".join([*lines, "</svg>", ""])
 
 
 if __name__ == "__main__":
@@ -166,7 +166,7 @@ if __name__ == "__main__":
     )
     groups = summarize(json.loads(data))
     if sys.argv[1:] == ["--chart"]:
-        print(chart(groups))
+        print(chart(groups), end="")
     else:
         for label, counts in groups.items():
             print(*label, dict(counts))

@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-#rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;background:#e2e9e6;
+#rail{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;background:#e2e9e6;
   border-radius:12px;padding:5px;margin:0 0 28px}
 #rail a{text-decoration:none;padding:10px 4px;border-radius:8px;text-align:center;
   color:#324c57;font-size:15px;font-weight:bold;line-height:1.25}
@@ -38,9 +38,9 @@
 .readout.good h3{color:#076451}
 .readout p{color:#425860;font-size:15px;overflow-wrap:anywhere}
 .readout ul{margin:13px 0 0;padding:0;list-style:none}
-.readout li{padding:6px 0;border-top:1px solid #193d4b28;display:flex;gap:8px;align-items:baseline;
+.readout ul li{padding:6px 0;border-top:1px solid #193d4b28;display:flex;gap:8px;align-items:baseline;
   flex-wrap:wrap;justify-content:space-between;font-size:15px}
-.readout li:last-child{padding-bottom:0}
+.readout ul li:last-child{padding-bottom:0}
 .readout li b{text-align:right;font-variant-numeric:tabular-nums}
 .readout li.alert{color:#932d1d}
 #explanation{margin-top:18px;line-height:1.5;font-size:16px}
@@ -49,12 +49,34 @@
 #illustrations figure{padding:0;background:white;border-radius:11px;align-self:start}
 #illustrations figcaption{padding:10px 15px;font-size:15px;font-weight:bold}
 #illustrations .chart{max-width:1040px;justify-self:center;width:100%;background:transparent;border:none}
-#illustrations .chart img{min-width:760px}
 #illustrations .chart .scroll{overflow:auto}
+#illustrations .chart .enlarged img{min-width:1040px}
+.chart .zoom{display:none;font-weight:bold;color:var(--ok);padding:8px;margin:2px 4px 8px}
+@media(max-width:1111px){.chart .zoom{display:inline-block}}
 #illustrations .chart figcaption{background:transparent;color:var(--muted);font-weight:normal;padding-left:0}
 #limits{font-size:15px;margin-top:18px;padding:15px 0 22px;border-top:1px solid var(--edge)}
 #case .split>*{min-width:0;overflow-wrap:anywhere}
-@media(max-width:1000px){#rail{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#conditions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#conditions button{padding:12px 8px;border:1px solid var(--edge);border-radius:10px;
+  font-size:17px;font-weight:700;background:white;line-height:1.25;overflow-wrap:anywhere}
+#conditions button span{display:block;margin-top:4px;color:var(--muted);font-size:15px;font-weight:500}
+#conditions button:hover{border-color:#087565}
+#conditions button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#conditions button[aria-pressed=true] span{color:#94ebd5}
+.path{display:flex;flex-direction:column}
+.path .visits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:14px 0;
+  list-style:none;gap:6px;flex-grow:1;align-content:start}
+.visits li{padding:10px 8px;border:1px solid var(--edge);border-radius:8px;background:white;
+  font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.visits span,.visits strong{display:block}
+.visits span{font-size:12px;color:var(--muted);margin-bottom:6px}
+.visits li.found{background:#087565;color:white;border-color:#087565}
+.visits li.found span{color:white}
+.visits li.stale{background:#fce1a9;color:#683804;border-color:#e3bc73}
+.visits li.stale span{color:#683804}
+.path footer{border-top:1px solid #193d4b30;padding:10px 0 0;font-size:15px;color:var(--ink);font-weight:bold}
+@media(max-width:1080px){#rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .path .visits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){
   #status{display:inline-block}
   #rail{gap:3px;margin-bottom:20px}
@@ -70,4 +92,12 @@
   #illustrations .scroll{border-radius:10px}
   .metric b{font-size:clamp(23px,6.8vw,35px);letter-spacing:-1px}
 }
-@media(max-width:580px){#rail{grid-template-columns:repeat(2,minmax(0,1fr))}#rail a{padding:8px 1px}}
+@media(max-width:580px){
+  #rail a{padding:9px 1px;font-size:13px;align-content:center;height:100%}
+  #conditions{gap:4px}
+  #conditions button{font-size:14px;padding:10px 3px}
+  #conditions button span{font-size:13px}
+  .path .visits{grid-template-columns:1fr}
+  .visits li{display:flex;gap:12px;padding:7px 10px;align-items:baseline}
+  .visits span{margin-bottom:0;min-width:64px}
+}

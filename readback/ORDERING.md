@@ -6,6 +6,18 @@
 
 [Inspect the 156 receipts](evidence/ordering.json) · [See the scenarios](lab/ordering.py) · [Read the routing policy](agent/controller.py) · [Check the arithmetic](ordering.py)
 
+## Try one request
+
+[Download the offline explorer](https://github.com/maxbruk/playwright-self-heal/raw/refs/heads/master/readback/evidence/readback.zip), extract `Readback.html` and choose **Route memory**. Select **Depth**, **3** prior edits and **Rules**.
+
+- **Stable menu** puts Depth in the only new section. Checking it first saves six actions.
+- **Field moved** puts Depth in Condition. Checking the new section first now costs two extra actions.
+- **Moved + stale** changes the previous value too. Both searches stop without saving.
+
+Switch to **Qwen** to see which search needed a model call. Expand the selected records to check both attempts and the three edits that taught the agent where to look.
+
+![Two real navigation paths to Depth. The original rules open four sections and use 14 actions. The new rules go directly to Excavation and use eight.](evidence/search.png)
+
 ## Why use it in batches?
 
 In [the hotel example](example-sections.json), a verified edit has already shown that **Room** opens Floor and **Booking** opens Room. When asked for Rate, the old search opened both again. The new search tries Guests and Billing first. If the field moved, Room and Booking are still reachable.

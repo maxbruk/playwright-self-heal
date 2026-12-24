@@ -5,13 +5,16 @@ import io
 import json
 import re
 import zipfile
+from dataclasses import asdict
 from pathlib import Path
 
 import audit
 import costs
+import ordering
 import positions
 import timelines
 from audit import ensure
+from lab.ordering import VARIANTS, scenarios
 
 EVIDENCE = Path("evidence")
 TABLES = (
@@ -24,10 +27,11 @@ TABLES = (
     "controls",
     "mousepad",
     "rotation",
+    "ordering",
     "costs",
 )
 PICTURES = ("scope-on", "scope-off", "mousepad-before", "mousepad-draft", "mousepad-reopened")
-CHARTS = ("costs", "readiness", "positions")
+CHARTS = ("costs", "readiness", "positions", "ordering")
 
 
 def picture(name: str, extension: str = "png") -> str:
@@ -62,6 +66,26 @@ def paired_editor(rows: list[dict]) -> None:
             )
 
 
+def search_cases(groups: dict) -> dict:
+    """Index the audited receipts by field, prior edits and menu condition."""
+    fields = {}
+    for seed, probes in scenarios():
+        goal = probes[0].goal
+        field = fields.setdefault(goal.field, {"goal": asdict(goal), "levels": []})
+        keys = {name: probe.key for name, probe in zip(VARIANTS, probes, strict=True)}
+        field["levels"].append({"seed": seed.key, **keys})
+    return {
+        "fields": fields,
+        "actions": {
+            mode: {
+                variant: [groups[variant, mode, prefer]["actions"] for prefer in (False, True)]
+                for variant in VARIANTS
+            }
+            for mode in ("index", "reuse")
+        },
+    }
+
+
 def summaries(studies: dict) -> dict:
     paired_editor(studies["mousepad"]["runs"])
     audit.audit_controls(studies["controls"])
@@ -70,7 +94,9 @@ def summaries(studies: dict) -> dict:
     scope = audit.compare_scope(studies["scope-before"], studies["scope"])
     timing = timelines.compare(studies["readiness-before"], studies["readiness"])
     choices, menu = positions.inspect(studies["rotation"])
+    groups = ordering.summarize(studies["ordering"])
     charts = {
+        "ordering": ordering.chart(groups),
         "positions": positions.draw(choices, menu),
         "costs": costs.draw(studies["costs"]),
         "readiness": timelines.draw(studies["readiness-before"], studies["readiness"]),
@@ -81,6 +107,7 @@ def summaries(studies: dict) -> dict:
         "scope": scope,
         "readiness": timing,
         "rotation": menu,
+        "ordering": search_cases(groups),
         "costs": costs.summary(studies["costs"]),
     }
 

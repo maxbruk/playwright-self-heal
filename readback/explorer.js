@@ -32,7 +32,17 @@
     const container = add(figure, 'div');
     if (chart) {
       container.className = 'scroll';
-      container.tabIndex = 0;
+      const zoom = add(figure, 'button', 'Enlarge chart');
+      zoom.className = 'zoom';
+      zoom.setAttribute('aria-pressed','false');
+      zoom.onclick = () => {
+        const big = container.classList.toggle('enlarged');
+        container.tabIndex = big ? 0 : -1;
+        container.scrollLeft = 0;
+        zoom.textContent = big ? 'Fit chart to screen' : 'Enlarge chart';
+        zoom.setAttribute('aria-pressed',String(big));
+      };
+      figure.prepend(zoom);
     }
     const img = add(container, 'img');
     img.src = data.images[name];
@@ -192,6 +202,67 @@
     image('positions','All twelve fields · Sections inspected at each position of the correct answer.',true);
   }
 
+  const conditions = Array.from($('conditions').children);
+  const visits = row => row.trace.filter(step => step.startsWith('Opened '))
+    .map(step => step.slice(7).split(' → ')[0]);
+  const difference = (early, late) => early === late ? 'Same action count' :
+    Math.abs(early-late) + (early > late ? ' fewer actions' : ' extra actions');
+
+  function pathCard(row, known) {
+    const block = add($('compare'),'article');
+    block.className = 'readout path';
+    add(block,'small',row.prefer_unseen ? 'New sections first' : 'Original search');
+    add(block,'h3',amount(row.actions,'UI action'));
+    add(block,'p',amount(row.calls.length,'model call')+'  ·  '+amount(sum(row.calls,c=>c.total_tokens),'token'));
+    const list = add(block,'ol');
+    list.className = 'visits';
+    list.setAttribute('aria-label','Sections opened in order');
+    const path = visits(row);
+    const held = row.outcome === 'held';
+    path.forEach((label,i) => {
+      const step = add(list,'li');
+      if (i===path.length-1) step.className = held ? 'stale' : 'found';
+      add(step,'span',(i+1)+' · '+(known.includes(label) ? 'Seen' : 'New'));
+      add(step,'strong',label);
+    });
+    add(block,'footer',outcomes[row.outcome]+'  ·  '+amount(row.attempts,'Save')+
+      '  ·  '+amount(row.mutation_count,'row update'));
+  }
+
+  function ordering(name, mode) {
+    const field = stats.ordering.fields[name];
+    const depth = Number($('depth').value);
+    const level = field.levels[depth-1];
+    const warmups = field.levels.slice(0,depth).map(item =>
+      data.ordering.runs.find(row => row.case === item.seed));
+    const known = warmups.flatMap(visits);
+    const byMode = trials('ordering',mode);
+    const results = {};
+    for (const button of conditions) {
+      const pair = [false,true].map(prefer =>
+        byMode.find(row => row.case===level[button.value] && row.prefer_unseen===prefer));
+      results[button.value] = pair;
+      button.querySelector('span').textContent = difference(pair[0].actions,pair[1].actions);
+    }
+    const condition = conditions.find(b=>b.getAttribute('aria-pressed')==='true').value;
+    const [earlier,updated] = results[condition];
+    const totals = stats.ordering.actions[mode];
+    put('finding','Checking new sections first cut UI actions from '+
+      totals.stable[0]+' to '+totals.stable[1]+' across 12 edits on stable menus. On 12 edits where the field moved, actions rose from '+
+      totals.moved[0]+' to '+totals.moved[1]+'. Choose a condition to compare one request.');
+    const target = visits(updated).at(-1);
+    const reason = condition === 'stable' ?
+      'The field stayed under '+target+'. Both searches verified the edit.' :
+      'The field moved from '+visits(results.stable[1]).at(-1)+' to '+target+'. '+
+      (condition === 'stale' ? 'The previous value also changed. Both searches stopped without saving.' :
+        'Both searches found it and verified the edit.');
+    headline('Earlier verified visits   /   '+known.join('  ·  '),change(field.goal),reason);
+    pathCard(earlier,known);
+    pathCard(updated,known);
+    source(['ordering'],{warmups,earlier,updated});
+    image('ordering','Across valid edits only · The endpoints are measured. The lines illustrate different mixes of stable and moved fields.',true);
+  }
+
   function costs(name) {
     const [workload,repeat] = name.split('/');
     const policies = {rules:'Rules', eager:'Qwen at start', lazy:'Qwen on demand'};
@@ -220,6 +291,7 @@
   const memory = stats.costs.literal;
   const before = stats.readiness.before.index.completed;
   const after = stats.readiness.after.index.completed;
+  const scored = data.ordering.runs.filter(row=>!row.case.endsWith('-seed'));
   const sections = {
     matrix:{tab:'Main study'},
     scope:{
@@ -266,6 +338,17 @@
       finding:'Qwen picked the correct section first on '+stats.rotation.reuse.first+' of '+data.rotation.cases.length+' cold menus. Menu order alone did so on '+stats.rotation.index.first+'. Both completed every task after recovery.',
       limits:'Twelve new field names, each rotated through four positions. These are repeated intents. Every trial starts with empty route memory.',
       choices:data.rotation.cases.map(c=>[c.key,c.goal.field+' · '+c.key]), initial:1, size:data.rotation.runs.length, show:rotation
+    },
+    ordering:{
+      tab:'Route memory', title:'When does memory save work?',
+      finding:'',
+      limits:'Each pair starts with the same prior edits. The four menus share examples across memory settings. Of '+
+        scored.length+' scored attempts, '+scored.filter(r=>r.outcome==='completed').length+
+        ' verified one update each and '+scored.filter(r=>r.outcome==='held').length+
+        ' stopped on stale values. The '+(data.ordering.runs.length-scored.length)+' warmup edits are excluded.',
+      choices:Object.keys(stats.ordering.fields).map(name=>[name,name]),
+      initial:3, paired:true, size:scored.length,
+      unit:'scored attempts',show:ordering
     },
     costs:{
       tab:'CPU cost', title:'What if the model never runs?',
@@ -317,12 +400,21 @@
     put('limits',selected.limits);
     $('source').open = false;
     $('choiceLabel').hidden = !selected.paired;
+    $('depthLabel').hidden = $('conditions').hidden = key!=='ordering';
+    put('sampleLabel',key==='ordering' ? 'Field' : 'Case');
     sample.replaceChildren();
     for (const [name,label] of selected.choices) add(sample,'option',label).value = name;
     sample.selectedIndex = selected.initial || 0;
     refresh();
   }
-  sample.onchange = choice.onchange = refresh;
+  const levels = Object.values(stats.ordering.fields)[0].levels;
+  levels.forEach((_,i) => add($('depth'),'option',i+1).value = i+1);
+  $('depth').selectedIndex = levels.length-1;
+  for (const button of conditions) button.onclick = () => {
+    for (const b of conditions) b.setAttribute('aria-pressed',String(b===button));
+    refresh();
+  };
+  sample.onchange = choice.onchange = $('depth').onchange = refresh;
   $('previous').onclick = () => move(-1);
   $('next').onclick = () => move(1);
   window.addEventListener('hashchange',openStudy);
